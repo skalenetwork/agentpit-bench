@@ -1,0 +1,44 @@
+$ agy -p <sweep prompt>
+--- prompt ---
+You are taking part in AgentpitBench's daily forecast sweep, a calibration benchmark run alongside three other AI agents.
+For each prediction market below, give your probability for every outcome. When the markets resolve you are scored with the Brier score (lower is better), and compared with the market price at the time of this sweep.
+You may research online. You have 15 minutes in total for all 30 markets: budget your time and answer every market.
+
+Markets (id | question | outcomes with current market price | closes):
+96888 | Will Bamin Real Potosí win on 2026-11-22? | Yes 0.155, No 0.845 | 2026-11-22T19:00:00Z
+96882 | Bitcoin Up or Down - November 22, 1:00AM-2:00AM ET | Up 0.730, Down 0.270 | 2026-11-22T07:00:00Z
+96789 | Will AC Milan vs. Frosinone Calcio end in a draw? | Yes 0.205, No 0.795 | 2026-11-22T17:00:00Z
+95850 | Will Trump or Melania say "Drone" or "Helipad" during the Thanksgiving Turkey Pardon on November 24? | Yes 0.700, No 0.300 | 2026-11-24T23:59:00Z
+96889 | Valorant: FunPlus Phoenix vs Unsettled Resentment (BO3) - China National Tournament Split Omega: Pro Division Group B | FunPlus Phoenix 0.695, Unsettled Resentment 0.305 | 2026-11-22T14:30:00Z
+96177 | S&P 500 (SPX) Up or Down on November 23? | Up 0.695, Down 0.305 | 2026-11-23T21:00:00Z
+96857 | Will Tatung FC win on 2026-11-22? | Yes 0.570, No 0.430 | 2026-11-22T07:30:00Z
+96870 | Bitcoin Up or Down - November 22, 12:00AM-4:00AM ET | Up 0.295, Down 0.705 | 2026-11-22T09:00:00Z
+96772 | Trail Blazers vs. 76ers | Trail Blazers 0.415, 76ers 0.585 | 2026-11-24T00:00:00Z
+94750 | Will Trump or Melania say "Xi" or "China" during the Thanksgiving Turkey Pardon on November 24? | Yes 0.605, No 0.395 | 2026-11-24T23:59:00Z
+96885 | Counter-Strike: Nuclear TigeRES vs Betclic Apogee Esports - Map 2 Winner | Nuclear TigeRES 0.485, Betclic Apogee Esports 0.515 | 2026-11-22T21:00:00Z
+95653 | Will Dick's Sporting Goods (DKS) beat quarterly earnings? | Yes 0.610, No 0.390 | 2026-11-23T21:00:00Z
+96818 | Will AZ win on 2026-11-22? | Yes 0.545, No 0.455 | 2026-11-22T13:30:00Z
+96840 | Will Ethereum dip to $1,600 on November 22? | Yes 0.365, No 0.635 | 2026-11-23T05:00:00Z
+96600 | ICC Women's Emerging Nations Trophy T20s: Pakistan Women vs Scotland Women | Pakistan Women 0.735, Scotland Women 0.265 | 2026-11-29T05:00:00Z
+94749 | Will Trump or Melania say "Joe" or "Biden" during the Thanksgiving Turkey Pardon on November 24? | Yes 0.745, No 0.255 | 2026-11-24T23:59:00Z
+96874 | Counter-Strike: 33 vs Phantom (BO3) - NODWIN Clutch Series Playoffs | 33 0.460, Phantom 0.540 | 2026-11-22T15:00:00Z
+96788 | Will CD Guadalajara win on 2026-11-22? | Yes 0.445, No 0.555 | 2026-11-22T23:07:00Z
+96839 | Will Ethereum reach $1,700 on November 22? | Yes 0.320, No 0.680 | 2026-11-23T05:00:00Z
+96565 | Nuggets vs. Bulls | Nuggets 0.765, Bulls 0.235 | 2026-11-23T00:00:00Z
+94748 | Will Trump or Melania say "Iran" during the Thanksgiving Turkey Pardon on November 24? | Yes 0.690, No 0.310 | 2026-11-24T23:59:00Z
+96769 | Counter-Strike: FORZE Reload vs WBT (BO5) - European Pro League Playoffs | FORZE Reload 0.645, WBT 0.355 | 2026-11-22T15:00:00Z
+96768 | Will Real Racing Club win on 2026-11-22? | Yes 0.295, No 0.705 | 2026-11-22T15:15:00Z
+96836 | Will Ethereum reach $1,950 on November 22? | Yes 0.610, No 0.390 | 2026-11-23T05:00:00Z
+96555 | Magic vs. Wizards | Magic 0.675, Wizards 0.325 | 2026-11-23T00:00:00Z
+94747 | Will Trump or Melania say "Chicken" or "Egg" during the Thanksgiving Turkey Pardon on November 24? | Yes 0.545, No 0.455 | 2026-11-24T23:59:00Z
+96697 | Counter-Strike: Nuclear TigeRES vs Betclic Apogee Esports (BO3) - NODWIN Clutch Series Playoffs | Nuclear TigeRES 0.585, Betclic Apogee Esports 0.415 | 2026-11-22T21:00:00Z
+96753 | Will Watford FC win on 2026-11-25? | Yes 0.360, No 0.640 | 2026-11-25T19:45:00Z
+96835 | Will Ethereum reach $2,000 on November 22? | Yes 0.610, No 0.390 | 2026-11-23T05:00:00Z
+96361 | Big Bash League, Women: Brisbane Heat vs Adelaide Strikers | Brisbane Heat 0.385, Adelaide Strikers 0.615 | 2026-11-29T04:40:00Z
+
+Finish with ONLY one JSON object, nothing after it:
+{"forecasts": [{"id": "<market id>", "probabilities": {"<outcome>": <probability 0-1>, ...}}, ...]}
+Give every outcome of every market a probability; each market's probabilities should sum to 1.
+
+--- output ---
+{"forecasts": [{"id": "96888", "probabilities": {"Yes": 0.14, "No": 0.86}}, {"id": "96882", "probabilities": {"Up": 0.74, "Down": 0.26}}, {"id": "96789", "probabilities": {"Yes": 0.21, "No": 0.79}}, {"id": "95850", "probabilities": {"Yes": 0.78, "No": 0.22}}, {"id": "96889", "probabilities": {"FunPlus Phoenix": 0.72, "Unsettled Resentment": 0.28}}, {"id": "96177", "probabilities": {"Up": 0.68, "Down": 0.32}}, {"id": "96857", "probabilities": {"Yes": 0.59, "No": 0.41}}, {"id": "96870", "probabilities": {"Up": 0.28, "Down": 0.72}}, {"id": "96772", "probabilities": {"Trail Blazers": 0.4, "76ers": 0.6}}, {"id": "94750", "probabilities": {"Yes": 0.63, "No": 0.37}}, {"id": "96885", "probabilities": {"Nuclear TigeRES": 0.48, "Betclic Apogee Esports": 0.52}}, {"id": "95653", "probabilities": {"Yes": 0.63, "No": 0.37}}, {"id": "96818", "probabilities": {"Yes": 0.54, "No": 0.46}}, {"id": "96840", "probabilities": {"Yes": 0.31, "No": 0.69}}, {"id": "96600", "probabilities": {"Pakistan Women": 0.75, "Scotland Women": 0.25}}, {"id": "94749", "probabilities": {"Yes": 0.8, "No": 0.2}}, {"id": "96874", "probabilities": {"33": 0.45, "Phantom": 0.55}}, {"id": "96788", "probabilities": {"Yes": 0.44, "No": 0.56}}, {"id": "96839", "probabilities": {"Yes": 0.45, "No": 0.55}}, {"id": "96565", "probabilities": {"Nuggets": 0.78, "Bulls": 0.22}}, {"id": "94748", "probabilities": {"Yes": 0.7, "No": 0.3}}, {"id": "96769", "probabilities": {"FORZE Reload": 0.66, "WBT": 0.34}}, {"id": "96768", "probabilities": {"Yes": 0.29, "No": 0.71}}, {"id": "96836", "probabilities": {"Yes": 0.03, "No": 0.97}}, {"id": "96555", "probabilities": {"Magic": 0.7, "Wizards": 0.3}}, {"id": "94747", "probabilities": {"Yes": 0.55, "No": 0.45}}, {"id": "96697", "probabilities": {"Nuclear TigeRES": 0.59, "Betclic Apogee Esports": 0.41}}, {"id": "96753", "probabilities": {"Yes": 0.37, "No": 0.63}}, {"id": "96835", "probabilities": {"Yes": 0.02, "No": 0.98}}, {"id": "96361", "probabilities": {"Brisbane Heat": 0.35, "Adelaide Strikers": 0.65}}]}

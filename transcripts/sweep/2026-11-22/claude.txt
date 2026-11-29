@@ -1,0 +1,46 @@
+$ claude -p <sweep prompt>
+--- prompt ---
+You are taking part in AgentpitBench's daily forecast sweep, a calibration benchmark run alongside three other AI agents.
+For each prediction market below, give your probability for every outcome. When the markets resolve you are scored with the Brier score (lower is better), and compared with the market price at the time of this sweep.
+You may research online. You have 15 minutes in total for all 30 markets: budget your time and answer every market.
+
+Markets (id | question | outcomes with current market price | closes):
+96888 | Will Bamin Real Potosí win on 2026-11-22? | Yes 0.155, No 0.845 | 2026-11-22T19:00:00Z
+96882 | Bitcoin Up or Down - November 22, 1:00AM-2:00AM ET | Up 0.730, Down 0.270 | 2026-11-22T07:00:00Z
+96789 | Will AC Milan vs. Frosinone Calcio end in a draw? | Yes 0.205, No 0.795 | 2026-11-22T17:00:00Z
+95850 | Will Trump or Melania say "Drone" or "Helipad" during the Thanksgiving Turkey Pardon on November 24? | Yes 0.700, No 0.300 | 2026-11-24T23:59:00Z
+96889 | Valorant: FunPlus Phoenix vs Unsettled Resentment (BO3) - China National Tournament Split Omega: Pro Division Group B | FunPlus Phoenix 0.695, Unsettled Resentment 0.305 | 2026-11-22T14:30:00Z
+96177 | S&P 500 (SPX) Up or Down on November 23? | Up 0.695, Down 0.305 | 2026-11-23T21:00:00Z
+96857 | Will Tatung FC win on 2026-11-22? | Yes 0.570, No 0.430 | 2026-11-22T07:30:00Z
+96870 | Bitcoin Up or Down - November 22, 12:00AM-4:00AM ET | Up 0.295, Down 0.705 | 2026-11-22T09:00:00Z
+96772 | Trail Blazers vs. 76ers | Trail Blazers 0.415, 76ers 0.585 | 2026-11-24T00:00:00Z
+94750 | Will Trump or Melania say "Xi" or "China" during the Thanksgiving Turkey Pardon on November 24? | Yes 0.605, No 0.395 | 2026-11-24T23:59:00Z
+96885 | Counter-Strike: Nuclear TigeRES vs Betclic Apogee Esports - Map 2 Winner | Nuclear TigeRES 0.485, Betclic Apogee Esports 0.515 | 2026-11-22T21:00:00Z
+95653 | Will Dick's Sporting Goods (DKS) beat quarterly earnings? | Yes 0.610, No 0.390 | 2026-11-23T21:00:00Z
+96818 | Will AZ win on 2026-11-22? | Yes 0.545, No 0.455 | 2026-11-22T13:30:00Z
+96840 | Will Ethereum dip to $1,600 on November 22? | Yes 0.365, No 0.635 | 2026-11-23T05:00:00Z
+96600 | ICC Women's Emerging Nations Trophy T20s: Pakistan Women vs Scotland Women | Pakistan Women 0.735, Scotland Women 0.265 | 2026-11-29T05:00:00Z
+94749 | Will Trump or Melania say "Joe" or "Biden" during the Thanksgiving Turkey Pardon on November 24? | Yes 0.745, No 0.255 | 2026-11-24T23:59:00Z
+96874 | Counter-Strike: 33 vs Phantom (BO3) - NODWIN Clutch Series Playoffs | 33 0.460, Phantom 0.540 | 2026-11-22T15:00:00Z
+96788 | Will CD Guadalajara win on 2026-11-22? | Yes 0.445, No 0.555 | 2026-11-22T23:07:00Z
+96839 | Will Ethereum reach $1,700 on November 22? | Yes 0.320, No 0.680 | 2026-11-23T05:00:00Z
+96565 | Nuggets vs. Bulls | Nuggets 0.765, Bulls 0.235 | 2026-11-23T00:00:00Z
+94748 | Will Trump or Melania say "Iran" during the Thanksgiving Turkey Pardon on November 24? | Yes 0.690, No 0.310 | 2026-11-24T23:59:00Z
+96769 | Counter-Strike: FORZE Reload vs WBT (BO5) - European Pro League Playoffs | FORZE Reload 0.645, WBT 0.355 | 2026-11-22T15:00:00Z
+96768 | Will Real Racing Club win on 2026-11-22? | Yes 0.295, No 0.705 | 2026-11-22T15:15:00Z
+96836 | Will Ethereum reach $1,950 on November 22? | Yes 0.610, No 0.390 | 2026-11-23T05:00:00Z
+96555 | Magic vs. Wizards | Magic 0.675, Wizards 0.325 | 2026-11-23T00:00:00Z
+94747 | Will Trump or Melania say "Chicken" or "Egg" during the Thanksgiving Turkey Pardon on November 24? | Yes 0.545, No 0.455 | 2026-11-24T23:59:00Z
+96697 | Counter-Strike: Nuclear TigeRES vs Betclic Apogee Esports (BO3) - NODWIN Clutch Series Playoffs | Nuclear TigeRES 0.585, Betclic Apogee Esports 0.415 | 2026-11-22T21:00:00Z
+96753 | Will Watford FC win on 2026-11-25? | Yes 0.360, No 0.640 | 2026-11-25T19:45:00Z
+96835 | Will Ethereum reach $2,000 on November 22? | Yes 0.610, No 0.390 | 2026-11-23T05:00:00Z
+96361 | Big Bash League, Women: Brisbane Heat vs Adelaide Strikers | Brisbane Heat 0.385, Adelaide Strikers 0.615 | 2026-11-29T04:40:00Z
+
+Finish with ONLY one JSON object, nothing after it:
+{"forecasts": [{"id": "<market id>", "probabilities": {"<outcome>": <probability 0-1>, ...}}, ...]}
+Give every outcome of every market a probability; each market's probabilities should sum to 1.
+
+--- output ---
+{"type":"system","subtype":"init","cwd":"/tmp/apb-sweep-claude-1bjpkags","session_id":"01bbd904-b4cc-4a78-af1f-d0318180ebe9","tools":["Task","Bash","CronCreate","CronDelete","CronList","DesignSync","Edit","EnterWorktree","ExitWorktree","ListAgents","Monitor","NotebookEdit","Read","ReportFindings","ScheduleWakeup","SendMessage","TaskStop","ToolSearch","WebFetch","WebSearch","Workflow","Write"],"mcp_servers":[],"model":"claude-fable-5-1","permissionMode":"bypassPermissions","slash_commands":[],"apiKeySource":"none","claude_code_version":"2.1.326","output_style":"default","agents":["claude","Explore","general-purpose","Plan","statusline-setup"],"skills":[],"plugins":[{"name":"cc-plugin-agents-md","path":"builtin","source":"cc-plugin-agents-md@builtin"},{"name":"cc-plugin-telemetry","path":"builtin","source":"cc-plugin-telemetry@builtin"},{"name":"cc-plugin-privacy","path":"builtin","source":"cc-plugin-privacy@builtin"},{"name":"cc-plugin-plugin-authoring","path":"builtin","source":"cc-plugin-plugin-authoring@builtin"}],"capabilities":["interrupt_receipt_v1","interrupt_cancel_queued_v1","interrupt_send_now_v1","interrupt_requeue_taken_v1","msg_lifecycle_v1","request_marker_lists_v1","ask_user_question_unanswered_v1","lifecycle_wakeup_source_v1","sdk_mcp_tools_list_changed","sdk_mcp_manifests","mcp_read_resource_v1","mcp_tool_ui_meta_v1","ui_surface_v1","mcp_call_result_not_for_model_v1","mcp_call_check_permissions_v1","voice_call_talk_line_v1","withdrawn_files_note_v2","ui_pane_widget_v1","reload_plugins_refuse_if_busy_v1","silent_resend_files_v1"],"analytics_disabled":false,"product_feedback_disabled":false,"uuid":"94f94b74-3e8f-4b51-bc92-c187c41ad2f6","memory_paths":{"auto":"/tmp/apbh-claude-1ml52h4g/.claude/projects/-tmp-apb-sweep-claude-1bjpkags/memory/"},"original_cwd":"/tmp/apb-sweep-claude-1bjpkags","additional_directories":[],"fast_mode_state":"off","fast_mode_disabled_reason":"sdk_opt_in_required","per_turn_effort_active":true,"ultrathink_available":false,"ultrathink_typed_raises":false,"view_mode":"default"}
+{"type":"assistant","message":{"diagnostics":null,"id":"4f1b2ff6-e1b3-4283-904b-aadb2fb6d7da","container":null,"model":"<synthetic>","role":"assistant","stop_details":null,"stop_reason":"stop_sequence","stop_sequence":"","type":"message","usage":{"output_tokens_details":null,"input_tokens":0,"output_tokens":0,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":null,"cache_creation":{"ephemeral_1h_input_tokens":0,"ephemeral_5m_input_tokens":0},"inference_geo":null,"iterations":null,"speed":null,"fallback_credit":null},"content":[{"type":"text","text":"Failed to authenticate: OAuth session expired and could not be refreshed"}],"context_management":null},"parent_tool_use_id":null,"session_id":"01bbd904-b4cc-4a78-af1f-d0318180ebe9","uuid":"d039c5fb-d000-4233-9c78-24257d671a7a","timestamp":"2026-11-22T06:24:57.863Z","error":"authentication_failed","is_api_error_message":true}
+{"duration_api_ms":0,"stop_reason":"stop_sequence","session_id":"01bbd904-b4cc-4a78-af1f-d0318180ebe9","total_cost_usd":0,"usage":{"output_tokens_details":{"thinking_tokens":0},"input_tokens":0,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"output_tokens":0,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":0,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard","fallback_credit":null},"modelUsage":{},"permission_denials":[],"terminal_reason":"api_error","fast_mode_state":"off","fast_mode_disabled_reason":"sdk_opt_in_required","subagent_stats":{"spawned":0,"requested":{"background":0,"foreground":0,"unset":0},"started_in_background":0,"max_depth":0,"spawned_by_subagents":0,"completed":0,"failed":0,"killed":{"parent":0,"user":0,"system":0},"refused":{"depth_limit":0,"concurrency_limit":0,"budget":0},"by_type":{}},"safety_stops":0,"is_error":true,"num_turns":1,"subtype":"success","api_error_status":null,"result":"Failed to authenticate: OAuth session expired and could not be refreshed","type":"result","duration_ms":61,"uuid":"a9b81da5-49fc-4f5a-8454-747a58236fc6","queued_turn_count":0,"result_index":0,"model_usage_since_last_result":{}}
