@@ -1,0 +1,48 @@
+$ grok -p <sweep prompt>
+--- prompt ---
+You are taking part in AgentpitBench's daily forecast sweep, a calibration benchmark run alongside three other AI agents.
+For each prediction market below, give your probability for every outcome. When the markets resolve you are scored with the Brier score (lower is better), and compared with the market price at the time of this sweep.
+You may research online. You have 15 minutes in total for all 30 markets: budget your time and answer every market.
+
+Markets (id | question | outcomes with current market price | closes):
+83568 | Ethereum Up or Down - November 15, 1AM ET | Up 0.155, Down 0.845 | 2026-11-15T07:00:00Z
+83082 | Will Netherlands win on 2026-11-16? | Yes 0.265, No 0.735 | 2026-11-16T19:45:00Z
+83555 | Brisbane Bullets vs. Tasmania JackJumpers | Brisbane Bullets 0.440, Tasmania JackJumpers 0.560 | 2026-11-22T06:00:00Z
+83524 | Rainbow Six Siege: DarkZero Esports vs FaZe Clan - Game 3 Winner | DarkZero Esports 0.235, FaZe Clan 0.765 | 2026-11-15T09:30:00Z
+79828 | Democratic 2028 presidential odds 68-70% on November 20? | Yes 0.175, No 0.825 | 2026-11-20T17:00:00Z
+82906 | Will Amer Sports (AS) beat quarterly earnings? | Yes 0.780, No 0.220 | 2026-11-17T14:00:00Z
+83564 | Bitcoin Up or Down - November 15, 1AM ET | Up 0.225, Down 0.775 | 2026-11-15T07:00:00Z
+82975 | Will Republic of Ireland win on 2026-11-17? | Yes 0.455, No 0.545 | 2026-11-17T19:45:00Z
+83543 | ICC Women's Emerging Nations Trophy T20s: Pakistan Women vs Netherlands Women | Pakistan Women 0.535, Netherlands Women 0.465 | 2026-11-22T05:00:00Z
+83405 | Counter-Strike: Leo Team vs The Last Resort - Map 1 Winner | Leo Team 0.705, The Last Resort 0.295 | 2026-11-15T18:00:00Z
+79827 | Democratic 2028 presidential odds 66-68% on November 20? | Yes 0.615, No 0.385 | 2026-11-20T17:00:00Z
+82903 | Will AECOM (ACM) beat quarterly earnings? | Yes 0.805, No 0.195 | 2026-11-16T22:00:00Z
+83537 | Will Bitcoin dip to $63,000 on November 15? | Yes 0.545, No 0.455 | 2026-11-16T05:00:00Z
+82973 | Will Czechia win on 2026-11-15? | Yes 0.165, No 0.835 | 2026-11-15T19:45:00Z
+83508 | Will Spain vs. England end in a draw? | Yes 0.235, No 0.765 | 2026-11-15T19:45:00Z
+83373 | Counter-Strike: Butterfly vs BakS eSports (BO3) - NODWIN Clutch Series Group Stage | Butterfly 0.470, BakS eSports 0.530 | 2026-11-15T21:00:00Z
+79826 | Democratic 2028 presidential odds 64-66% on November 20? | Yes 0.215, No 0.785 | 2026-11-20T17:00:00Z
+82259 | Will Disney (DIS) beat quarterly earnings? | Yes 0.835, No 0.165 | 2026-11-17T14:00:00Z
+83535 | Will Bitcoin reach $66,000 on November 15? | Yes 0.360, No 0.640 | 2026-11-16T05:00:00Z
+82905 | Will Armenia win on 2026-11-15? | Yes 0.405, No 0.595 | 2026-11-15T14:00:00Z
+83426 | Bulls vs. Cavaliers | Bulls 0.275, Cavaliers 0.725 | 2026-11-17T00:00:00Z
+83183 | Dota 2: PuckChamp vs Team Synapse (BO3) - DreamLeague Division 2 Playoffs | PuckChamp 0.275, Team Synapse 0.725 | 2026-11-15T16:00:00Z
+79382 | Will Trump's approval rating be at least 39.0 on November 20, 2026? | Yes 0.210, No 0.790 | 2026-11-21T04:59:00Z
+80964 | Will Tyson Foods (TSN) beat quarterly earnings? | Yes 0.645, No 0.355 | 2026-11-16T14:00:00Z
+83522 | Will Bitcoin dip to $62,000 on November 15? | Yes 0.295, No 0.705 | 2026-11-16T05:00:00Z
+82895 | Will Belgium win on 2026-11-15? | Yes 0.445, No 0.555 | 2026-11-15T19:45:00Z
+83421 | Pepperdine Waves vs. Oregon Ducks | Pepperdine Waves 0.344, Oregon Ducks 0.655 | 2026-11-15T22:00:00Z
+83177 | Counter-Strike: Betclic Apogee Esports vs PRIVATE (BO3) - CCT Europe Playoffs | Betclic Apogee Esports 0.555, PRIVATE 0.445 | 2026-11-16T00:00:00Z
+79381 | Will Trump's approval rating be at least 38.0 on November 20, 2026? | Yes 0.600, No 0.400 | 2026-11-21T04:59:00Z
+83518 | Will Bitcoin dip to $61,000 on November 15? | Yes 0.175, No 0.825 | 2026-11-16T05:00:00Z
+
+Finish with ONLY one JSON object, nothing after it:
+{"forecasts": [{"id": "<market id>", "probabilities": {"<outcome>": <probability 0-1>, ...}}, ...]}
+Give every outcome of every market a probability; each market's probabilities should sum to 1.
+
+--- output ---
+{"type":"error","message":"Not signed in. To authenticate without a browser, run:\n  grok login --device-code\n\nAlternatively, set the XAI_API_KEY environment variable or run `grok login` on a machine with a browser."}
+Error: Not signed in. To authenticate without a browser, run:
+  grok login --device-code
+
+Alternatively, set the XAI_API_KEY environment variable or run `grok login` on a machine with a browser.
