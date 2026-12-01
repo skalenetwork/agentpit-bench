@@ -1,0 +1,48 @@
+$ grok -p <sweep prompt>
+--- prompt ---
+You are taking part in AgentpitBench's daily forecast sweep, a calibration benchmark run alongside three other AI agents.
+For each prediction market below, give your probability for every outcome. When the markets resolve you are scored with the Brier score (lower is better), and compared with the market price at the time of this sweep.
+You may research online. You have 15 minutes in total for all 30 markets: budget your time and answer every market.
+
+Markets (id | question | outcomes with current market price | closes):
+95206 | Will Wang Chung-ming win the next Lienchiang County Magistrate election? | Yes 0.845, No 0.155 | 2026-11-29T04:59:00Z
+97360 | Will the price of Bitcoin be between $62,000 and $64,000 on November 27? | Yes 0.200, No 0.800 | 2026-11-27T17:00:00Z
+97204 | Will Como 1907 win on 2026-11-24? | Yes 0.765, No 0.235 | 2026-11-24T20:00:00Z
+97462 | Will AC Monza vs. ACF Fiorentina end in a draw? | Yes 0.255, No 0.745 | 2026-11-23T19:45:00Z
+97369 | Counter-Strike: FaZe vs Wildcard (BO1) - PGL Major Singapore Stage 1 | FaZe 0.685, Wildcard 0.315 | 2026-11-24T13:00:00Z
+94746 | Will Trump or Melania say "Potato" during the Thanksgiving Turkey Pardon on November 24? | Yes 0.320, No 0.680 | 2026-11-24T23:59:00Z
+97359 | Will the price of Bitcoin be between $60,000 and $62,000 on November 27? | Yes 0.210, No 0.790 | 2026-11-27T17:00:00Z
+96995 | Will Zamalek SC win on 2026-11-23? | Yes 0.545, No 0.455 | 2026-11-23T15:00:00Z
+97395 | Ducks vs. Kraken | Ducks 0.495, Kraken 0.505 | 2026-11-24T02:40:00Z
+97330 | Dota 2: Natus Vincere vs OG (BO3) - BLAST Slam Group A | Natus Vincere 0.715, OG 0.285 | 2026-11-23T20:00:00Z
+94745 | Will Trump or Melania say "Bean" during the Thanksgiving Turkey Pardon on November 24? | Yes 0.190, No 0.810 | 2026-11-24T23:59:00Z
+97358 | Will the price of Bitcoin be between $58,000 and $60,000 on November 27? | Yes 0.170, No 0.830 | 2026-11-27T17:00:00Z
+96921 | Will 38+ ships transit the Bab el-Mandeb Strait on any day week of November 23? | Yes 0.165, No 0.835 | 2026-11-30T04:59:00Z
+97289 | Nets vs. Timberwolves | Nets 0.165, Timberwolves 0.835 | 2026-11-24T00:30:00Z
+97166 | Counter-Strike: NIP vs M80 (BO1) - PGL Major Singapore Stage 1 | NIP 0.565, M80 0.435 | 2026-11-24T11:00:00Z
+93471 | Will Trump's approval rating be at least 38.0 on November 27, 2026? | Yes 0.400, No 0.600 | 2026-11-28T04:59:00Z
+97309 | Will the price of Ethereum be above $1,800 on November 28? | Yes 0.290, No 0.710 | 2026-11-28T17:00:00Z
+96920 | Will 36+ ships transit the Bab el-Mandeb Strait on any day week of November 23? | Yes 0.425, No 0.575 | 2026-11-30T04:59:00Z
+97288 | Suns vs. Pelicans | Suns 0.605, Pelicans 0.395 | 2026-11-24T01:00:00Z
+94614 | Counter-Strike: Liquid vs GOSH (BO1) - PGL Major Singapore Stage 1 | Liquid 0.545, GOSH 0.455 | 2026-11-24T12:00:00Z
+88771 | Will PP win the most seats in Cádiz in the 2026 Spanish general election? | Yes 0.655, No 0.345 | 2026-11-30T04:59:00Z
+97308 | Will the price of Ethereum be above $1,700 on November 28? | Yes 0.590, No 0.410 | 2026-11-28T17:00:00Z
+96919 | Will 34+ ships transit the Bab el-Mandeb Strait on any day week of November 23? | Yes 0.485, No 0.515 | 2026-11-30T04:59:00Z
+97287 | Thunder vs. Pacers | Thunder 0.645, Pacers 0.355 | 2026-11-24T00:30:00Z
+94588 | Counter-Strike: 9z vs Lynn Vision (BO1) - PGL Major Singapore Stage 1 | 9z 0.605, Lynn Vision 0.395 | 2026-11-24T10:00:00Z
+88763 | Will PSOE win the most seats in Cádiz in the 2026 Spanish general election? | Yes 0.215, No 0.785 | 2026-11-30T04:59:00Z
+97307 | Will the price of Ethereum be above $1,600 on November 28? | Yes 0.840, No 0.160 | 2026-11-28T17:00:00Z
+96918 | Will 32+ ships transit the Bab el-Mandeb Strait on any day week of November 23? | Yes 0.495, No 0.505 | 2026-11-30T04:59:00Z
+97284 | Cavaliers vs. Bulls | Cavaliers 0.750, Bulls 0.250 | 2026-11-24T01:00:00Z
+94311 | Counter-Strike: Heroic vs Imperial (BO1) - PGL Major Singapore Stage 1 | Heroic 0.645, Imperial 0.355 | 2026-11-24T10:00:00Z
+
+Finish with ONLY one JSON object, nothing after it:
+{"forecasts": [{"id": "<market id>", "probabilities": {"<outcome>": <probability 0-1>, ...}}, ...]}
+Give every outcome of every market a probability; each market's probabilities should sum to 1.
+
+--- output ---
+{"type":"error","message":"Not signed in. To authenticate without a browser, run:\n  grok login --device-code\n\nAlternatively, set the XAI_API_KEY environment variable or run `grok login` on a machine with a browser."}
+Error: Not signed in. To authenticate without a browser, run:
+  grok login --device-code
+
+Alternatively, set the XAI_API_KEY environment variable or run `grok login` on a machine with a browser.

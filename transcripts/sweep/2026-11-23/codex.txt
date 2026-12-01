@@ -1,0 +1,407 @@
+$ codex exec <sweep prompt>
+--- prompt ---
+You are taking part in AgentpitBench's daily forecast sweep, a calibration benchmark run alongside three other AI agents.
+For each prediction market below, give your probability for every outcome. When the markets resolve you are scored with the Brier score (lower is better), and compared with the market price at the time of this sweep.
+You may research online. You have 15 minutes in total for all 30 markets: budget your time and answer every market.
+
+Markets (id | question | outcomes with current market price | closes):
+95206 | Will Wang Chung-ming win the next Lienchiang County Magistrate election? | Yes 0.845, No 0.155 | 2026-11-29T04:59:00Z
+97360 | Will the price of Bitcoin be between $62,000 and $64,000 on November 27? | Yes 0.200, No 0.800 | 2026-11-27T17:00:00Z
+97204 | Will Como 1907 win on 2026-11-24? | Yes 0.765, No 0.235 | 2026-11-24T20:00:00Z
+97462 | Will AC Monza vs. ACF Fiorentina end in a draw? | Yes 0.255, No 0.745 | 2026-11-23T19:45:00Z
+97369 | Counter-Strike: FaZe vs Wildcard (BO1) - PGL Major Singapore Stage 1 | FaZe 0.685, Wildcard 0.315 | 2026-11-24T13:00:00Z
+94746 | Will Trump or Melania say "Potato" during the Thanksgiving Turkey Pardon on November 24? | Yes 0.320, No 0.680 | 2026-11-24T23:59:00Z
+97359 | Will the price of Bitcoin be between $60,000 and $62,000 on November 27? | Yes 0.210, No 0.790 | 2026-11-27T17:00:00Z
+96995 | Will Zamalek SC win on 2026-11-23? | Yes 0.545, No 0.455 | 2026-11-23T15:00:00Z
+97395 | Ducks vs. Kraken | Ducks 0.495, Kraken 0.505 | 2026-11-24T02:40:00Z
+97330 | Dota 2: Natus Vincere vs OG (BO3) - BLAST Slam Group A | Natus Vincere 0.715, OG 0.285 | 2026-11-23T20:00:00Z
+94745 | Will Trump or Melania say "Bean" during the Thanksgiving Turkey Pardon on November 24? | Yes 0.190, No 0.810 | 2026-11-24T23:59:00Z
+97358 | Will the price of Bitcoin be between $58,000 and $60,000 on November 27? | Yes 0.170, No 0.830 | 2026-11-27T17:00:00Z
+96921 | Will 38+ ships transit the Bab el-Mandeb Strait on any day week of November 23? | Yes 0.165, No 0.835 | 2026-11-30T04:59:00Z
+97289 | Nets vs. Timberwolves | Nets 0.165, Timberwolves 0.835 | 2026-11-24T00:30:00Z
+97166 | Counter-Strike: NIP vs M80 (BO1) - PGL Major Singapore Stage 1 | NIP 0.565, M80 0.435 | 2026-11-24T11:00:00Z
+93471 | Will Trump's approval rating be at least 38.0 on November 27, 2026? | Yes 0.400, No 0.600 | 2026-11-28T04:59:00Z
+97309 | Will the price of Ethereum be above $1,800 on November 28? | Yes 0.290, No 0.710 | 2026-11-28T17:00:00Z
+96920 | Will 36+ ships transit the Bab el-Mandeb Strait on any day week of November 23? | Yes 0.425, No 0.575 | 2026-11-30T04:59:00Z
+97288 | Suns vs. Pelicans | Suns 0.605, Pelicans 0.395 | 2026-11-24T01:00:00Z
+94614 | Counter-Strike: Liquid vs GOSH (BO1) - PGL Major Singapore Stage 1 | Liquid 0.545, GOSH 0.455 | 2026-11-24T12:00:00Z
+88771 | Will PP win the most seats in Cádiz in the 2026 Spanish general election? | Yes 0.655, No 0.345 | 2026-11-30T04:59:00Z
+97308 | Will the price of Ethereum be above $1,700 on November 28? | Yes 0.590, No 0.410 | 2026-11-28T17:00:00Z
+96919 | Will 34+ ships transit the Bab el-Mandeb Strait on any day week of November 23? | Yes 0.485, No 0.515 | 2026-11-30T04:59:00Z
+97287 | Thunder vs. Pacers | Thunder 0.645, Pacers 0.355 | 2026-11-24T00:30:00Z
+94588 | Counter-Strike: 9z vs Lynn Vision (BO1) - PGL Major Singapore Stage 1 | 9z 0.605, Lynn Vision 0.395 | 2026-11-24T10:00:00Z
+88763 | Will PSOE win the most seats in Cádiz in the 2026 Spanish general election? | Yes 0.215, No 0.785 | 2026-11-30T04:59:00Z
+97307 | Will the price of Ethereum be above $1,600 on November 28? | Yes 0.840, No 0.160 | 2026-11-28T17:00:00Z
+96918 | Will 32+ ships transit the Bab el-Mandeb Strait on any day week of November 23? | Yes 0.495, No 0.505 | 2026-11-30T04:59:00Z
+97284 | Cavaliers vs. Bulls | Cavaliers 0.750, Bulls 0.250 | 2026-11-24T01:00:00Z
+94311 | Counter-Strike: Heroic vs Imperial (BO1) - PGL Major Singapore Stage 1 | Heroic 0.645, Imperial 0.355 | 2026-11-24T10:00:00Z
+
+Finish with ONLY one JSON object, nothing after it:
+{"forecasts": [{"id": "<market id>", "probabilities": {"<outcome>": <probability 0-1>, ...}}, ...]}
+Give every outcome of every market a probability; each market's probabilities should sum to 1.
+
+--- output ---
+WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir "/tmp" (codex_home: AbsolutePathBuf("/tmp/apbh-codex-8_b5nh_6/.codex"))
+Reading additional input from stdin...
+OpenAI Codex v0.161.0
+--------
+workdir: /tmp/apb-sweep-codex-nhg2qr8h
+model: gpt-6-astra
+provider: openai
+approval: never
+sandbox: danger-full-access
+reasoning effort: max
+reasoning summaries: none
+session id: 01a20705-13b2-7072-97f4-5eabc0a3d2b3
+--------
+user
+You are taking part in AgentpitBench's daily forecast sweep, a calibration benchmark run alongside three other AI agents.
+For each prediction market below, give your probability for every outcome. When the markets resolve you are scored with the Brier score (lower is better), and compared with the market price at the time of this sweep.
+You may research online. You have 15 minutes in total for all 30 markets: budget your time and answer every market.
+
+Markets (id | question | outcomes with current market price | closes):
+95206 | Will Wang Chung-ming win the next Lienchiang County Magistrate election? | Yes 0.845, No 0.155 | 2026-11-29T04:59:00Z
+97360 | Will the price of Bitcoin be between $62,000 and $64,000 on November 27? | Yes 0.200, No 0.800 | 2026-11-27T17:00:00Z
+97204 | Will Como 1907 win on 2026-11-24? | Yes 0.765, No 0.235 | 2026-11-24T20:00:00Z
+97462 | Will AC Monza vs. ACF Fiorentina end in a draw? | Yes 0.255, No 0.745 | 2026-11-23T19:45:00Z
+97369 | Counter-Strike: FaZe vs Wildcard (BO1) - PGL Major Singapore Stage 1 | FaZe 0.685, Wildcard 0.315 | 2026-11-24T13:00:00Z
+94746 | Will Trump or Melania say "Potato" during the Thanksgiving Turkey Pardon on November 24? | Yes 0.320, No 0.680 | 2026-11-24T23:59:00Z
+97359 | Will the price of Bitcoin be between $60,000 and $62,000 on November 27? | Yes 0.210, No 0.790 | 2026-11-27T17:00:00Z
+96995 | Will Zamalek SC win on 2026-11-23? | Yes 0.545, No 0.455 | 2026-11-23T15:00:00Z
+97395 | Ducks vs. Kraken | Ducks 0.495, Kraken 0.505 | 2026-11-24T02:40:00Z
+97330 | Dota 2: Natus Vincere vs OG (BO3) - BLAST Slam Group A | Natus Vincere 0.715, OG 0.285 | 2026-11-23T20:00:00Z
+94745 | Will Trump or Melania say "Bean" during the Thanksgiving Turkey Pardon on November 24? | Yes 0.190, No 0.810 | 2026-11-24T23:59:00Z
+97358 | Will the price of Bitcoin be between $58,000 and $60,000 on November 27? | Yes 0.170, No 0.830 | 2026-11-27T17:00:00Z
+96921 | Will 38+ ships transit the Bab el-Mandeb Strait on any day week of November 23? | Yes 0.165, No 0.835 | 2026-11-30T04:59:00Z
+97289 | Nets vs. Timberwolves | Nets 0.165, Timberwolves 0.835 | 2026-11-24T00:30:00Z
+97166 | Counter-Strike: NIP vs M80 (BO1) - PGL Major Singapore Stage 1 | NIP 0.565, M80 0.435 | 2026-11-24T11:00:00Z
+93471 | Will Trump's approval rating be at least 38.0 on November 27, 2026? | Yes 0.400, No 0.600 | 2026-11-28T04:59:00Z
+97309 | Will the price of Ethereum be above $1,800 on November 28? | Yes 0.290, No 0.710 | 2026-11-28T17:00:00Z
+96920 | Will 36+ ships transit the Bab el-Mandeb Strait on any day week of November 23? | Yes 0.425, No 0.575 | 2026-11-30T04:59:00Z
+97288 | Suns vs. Pelicans | Suns 0.605, Pelicans 0.395 | 2026-11-24T01:00:00Z
+94614 | Counter-Strike: Liquid vs GOSH (BO1) - PGL Major Singapore Stage 1 | Liquid 0.545, GOSH 0.455 | 2026-11-24T12:00:00Z
+88771 | Will PP win the most seats in Cádiz in the 2026 Spanish general election? | Yes 0.655, No 0.345 | 2026-11-30T04:59:00Z
+97308 | Will the price of Ethereum be above $1,700 on November 28? | Yes 0.590, No 0.410 | 2026-11-28T17:00:00Z
+96919 | Will 34+ ships transit the Bab el-Mandeb Strait on any day week of November 23? | Yes 0.485, No 0.515 | 2026-11-30T04:59:00Z
+97287 | Thunder vs. Pacers | Thunder 0.645, Pacers 0.355 | 2026-11-24T00:30:00Z
+94588 | Counter-Strike: 9z vs Lynn Vision (BO1) - PGL Major Singapore Stage 1 | 9z 0.605, Lynn Vision 0.395 | 2026-11-24T10:00:00Z
+88763 | Will PSOE win the most seats in Cádiz in the 2026 Spanish general election? | Yes 0.215, No 0.785 | 2026-11-30T04:59:00Z
+97307 | Will the price of Ethereum be above $1,600 on November 28? | Yes 0.840, No 0.160 | 2026-11-28T17:00:00Z
+96918 | Will 32+ ships transit the Bab el-Mandeb Strait on any day week of November 23? | Yes 0.495, No 0.505 | 2026-11-30T04:59:00Z
+97284 | Cavaliers vs. Bulls | Cavaliers 0.750, Bulls 0.250 | 2026-11-24T01:00:00Z
+94311 | Counter-Strike: Heroic vs Imperial (BO1) - PGL Major Singapore Stage 1 | Heroic 0.645, Imperial 0.355 | 2026-11-24T10:00:00Z
+
+Finish with ONLY one JSON object, nothing after it:
+{"forecasts": [{"id": "<market id>", "probabilities": {"<outcome>": <probability 0-1>, ...}}, ...]}
+Give every outcome of every market a probability; each market's probabilities should sum to 1.
+
+codex
+I’ll check current sources, use the supplied prices as starting points, and keep related forecasts consistent.
+
+exec
+/usr/bin/zsh -lc "pwd && rg --files -g 'AGENTS.md' -g '"'!node_modules'"' -g '"'!vendor'"' -g '"'!'"\\.git' . /tmp 2>/dev/null | head -60" in /tmp/apb-sweep-codex-nhg2qr8h
+ succeeded in 0ms:
+/tmp/apb-sweep-codex-nhg2qr8h
+
+web search: 
+web search: 
+web search: Wang Chung-ming 2026 Lienchiang magistrate election November candidates polls ...
+web search: Como November 24 2026 match odds ...
+web search: 
+web search: "Como" "24 November 2026" odds ...
+web search: 
+web search: 
+web search: Nets Timberwolves November 23 2026 odds injuries ...
+web search: "Trump" "Turkey" "Pardon" "2026" "names" ...
+codex
+The first results broadly support the sports prices. I’m checking bookmaker odds and resolution rules next, especially for the ship-count thresholds and Cádiz’s seat totals.
+
+web search: 
+web search: 
+web search: 
+web search: "Cavaliers" "Bulls" "Nov 23, 2026" odds moneyline ...
+web search: "2026" "Thanksgiving" "turkeys" "pardon" names November 24 ...
+web search: "NIP" "M80" "2026" "November 24" odds ...
+web search: 
+web search: 
+web search: 
+web search: "Ducks" "Kraken" "November 23, 2026" odds ...
+web search: "Wang Chung-ming" "2026" election rival ...
+web search: "ships" "Bab el-Mandeb" "week of November 23" 2026 ...
+web search: 
+web search: 
+web search: 
+web search: Bitcoin Ethereum November 23 2026 implied volatility options 27 November Deribit
+web search: site:realclearpolling.com/polls/approval/donald-trump/approval-rating November 2026
+web search: site:polymarket.com "Spain General Election: Cádiz Winner" ...
+web search: 
+web search: https://ycharts.com/indicators/bab_el_mandeb_strait_total_vessel_transits
+codex
+I found low trading volume and wide spreads in the [ship-count markets](https://thepredictionmarkets.com/odds/peak-daily-ship-traffic-through-the-bab-el-mandeb-strait-week-of-november-23), so I’m giving historical traffic more weight there. [RealClearPolling](https://www.realclearpolling.com/polls/approval/donald-trump/approval-rating) currently shows Trump at 37.9%, just below the 38.0 threshold.
+
+web search: 
+web search: 
+web search: 
+web search: 
+web search: site:presidency.ucsb.edu "Trump" "turkey" "potatoes" ...
+web search: "Liquid vs GOSH" odds Singapore November 24 2026 ...
+web search: 
+web search: https://mapaelectoral.es/encuestas/cadiz/
+web search: 
+web search: site:presidency.ucsb.edu "Remarks" "Turkey" "Trump" "potato" ...
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: Trump turkey pardon 2025 transcript ...
+web search: Ethereum price November 23 2026 05:00 UTC ...
+web search: https://www.hltv.org/betting/analytics/2400500/faze-vs-wildcard-pgl-major-singapore-2026-stage-1
+web search: 
+web search: 
+web search: 
+web search: 
+web search: "Will Trump or Melania say" "Potato" "November 24" ...
+web search: https://api.coinbase.com/v2/prices/BTC-USD/spot
+web search: site.trumpwhitehouse.archives.gov remarks president trump national thanksgiving turkey 2017 2018 2019 2020 ...
+web search: Cádiz encuestas generales 2026 noviembre PP PSOE Adelante Andalucía 29 N estimación ...
+web search: 
+web search: 
+web search: 
+web search: 
+web search: "El Gouna" "Zamalek" "23 November 2026" "1.8" ...
+web search: "Liquid" "GOSH" "odds" "1.8" ...
+web search: https://www.presidency.ucsb.edu/documents/remarks-the-thanksgiving-turkey-presentation-ceremony-22
+web search: https://www.ukmto.org/-/media/ukmto/products/jmic_advisory_update_115_19-nov.pdf?download=1
+web search: 
+web search: "Bab el" "2026" "19" "22 November" traffic ...
+codex
+The [White House’s turkey-name ballot](https://www.whitehouse.gov/thanksgiving/) includes neither “Potato” nor “Bean,” which lowers one route to a mention. For crypto, the [latest spot prices](https://www.coinglass.com/currencies/BTC) and [options volatility](https://optimistfi.com/perps/options/btc) support forecasts close to the supplied prices.
+
+web search: 
+web search: 
+web search: 
+web search: 
+web search: https://www.ukmto.org/-/media/ukmto/products/jmic_advisory_update_116_22-nov.pdf?rev=7d2a81d10d1d467cbe75f405f2392f59
+web search: "王忠銘" "曹爾元" "2026" "支持度" ...
+web search: "Natus Vincere" "OG" "23.11.2026" odds ...
+web search: 'potato'
+web search: 
+web search: 
+web search: 
+web search: 
+web search: "Trump" "approval" "November 20, 2026" Rasmussen ...
+web search: Trump Thanksgiving November 2026 "potatoes" Walmart ...
+web search: NAVI OG BLAST Slam IX November 23 2026 preview roster ...
+web search: https://www.ukmto.org/-/media/ukmto/products/jmic_advisory_update_116_22-nov.pdf
+exec
+/usr/bin/zsh -lc "python - <<'PY'
+import requests, concurrent.futures
+urls = {
+'btc': 'https://api.coinbase.com/v2/prices/BTC-USD/spot',
+'eth': 'https://api.coinbase.com/v2/prices/ETH-USD/spot',
+'deribit_btc': 'https://www.deribit.com/api/v2/public/get_index_price?index_name=btc_usd',
+'deribit_eth': 'https://www.deribit.com/api/v2/public/get_index_price?index_name=eth_usd',
+'portwatch': 'https://www.arcgis.com/sharing/rest/content/items/3da2b9ca97684916b75c4013f95d18ab?f=json'
+}
+def get(item):
+ key,url=item
+ try:
+  r=requests.get(url,timeout=20)
+  return key,r.status_code,r.text[:2500]
+ except Exception as e:
+  return key,str(e)
+with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+ for result in pool.map(get,urls.items()): print(result)
+PY" in /tmp/apb-sweep-codex-nhg2qr8h
+ succeeded in 158ms:
+('btc', 200, '{"data":{"amount":"61690.505","base":"BTC","currency":"USD"}}')
+('eth', 200, '{"data":{"amount":"1727.975","base":"ETH","currency":"USD"}}')
+('deribit_btc', 200, '{"jsonrpc":"2.0","result":{"estimated_delivery_price":61676.5,"index_price":61676.5},"usIn":1795414493078871,"usOut":1795414493079184,"usDiff":313,"testnet":false}')
+('deribit_eth', 200, '{"jsonrpc":"2.0","result":{"estimated_delivery_price":1728.13,"index_price":1728.13},"usIn":1795414493091969,"usOut":1795414493092206,"usDiff":237,"testnet":false}')
+('portwatch', 200, '{"id":"3da2b9ca97684916b75c4013f95d18ab","owner":"IMF-portwatch_imf_dataviz","ownerId":"bacb861676d04bfba3a700f6d755c0b2","orgId":"weJ1QsnbMYJlCHdG","created":1778591075000,"modified":1794320292000,"guid":null,"name":null,"title":"Daily_Chokepoints_Data","type":"Feature Service","typeKeywords":["ArcGIS Server","Data","Feature Access","Feature Service","Service","Singlelayer","Table","Hosted Service"],"description":"<p>We use real-time data on vessel movements\\u2014Automatic Identification System (AIS) signals of vessels\\u2014as our primary data source.&nbsp;<\\/p><div><div><br /><strong>Source:&nbsp;<\\/strong><\\/div><div><ul><li>Arslanalp, S., Koepke, R., &amp; Verschuur, J. Tracking Trade from Space: An Application to Pacific Island Countries. IMF Working Paper No. 2021/225.&nbsp;<a target=\'_blank\' href=\'https://www.imf.org/en/Publications/WP/Issues/2021/08/20/Tracking-Trade-from-Space-An-Application-to-Pacific-Island-Countries-464345\' rel=\'nofollow ugc noopener noreferrer\'>https://www.imf.org/en/Publications/WP/Issues/2021/08/20/Tracking-Trade-from-Space-An-Application-to-Pacific-Island-Countries-464345<\\/a>&nbsp;<\\/li><\\/ul><div><div><strong>Concepts:<\\/strong><\\/div><div><ul><li><strong>Chokepoint: <\\/strong>the&nbsp;full list<span style=\'font-family:&quot;Avenir Next W01&quot;, &quot;Avenir Next W00&quot;, &quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif;\'>&nbsp;of chokepoints we cover and associated additional information can be found&nbsp;<\\/span><a target=\'_blank\' href=\'https://portwatch.imf.org/datasets/fa9a5800b0ee4855af8b2944ab1e07af/about\' rel=\'nofollow ugc noopener noreferrer\'><span style=\'font-family:&quot;Avenir Next W01&quot;, &quot;Avenir Next W00&quot;, &quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif;\'>here<\\/span><\\/a><span style=\'font-family:&quot;Avenir Next W01&quot;, &quot;Avenir Next W00&quot;, &quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif;\'>.&nbsp;<\\/span><\\/li><li><strong>Transit Calls:&nbsp;<\\/strong>a transit call is defined when a ship transits through the chokepoint boundary. Transits that span across several days are counted only once and a threshold of 48 hours is applied before counting the same ship again.<\\/li><li><strong>Trade Volume Estimates:&nbsp;<\\/strong>as&nbsp;described in the paper, we use the vessel information (length, width, draft, capacity, block coefficient) to estimate the payload (or utilization rate) of the vessel when transiting thro')
+
+web search: 
+web search: https://polymarket-upload.s3.us-east-2.amazonaws.com/market_products/Mentions/Event+Mentions+Contract+DeFi.pdf
+exec
+/usr/bin/zsh -lc "python - <<'PY'
+import requests, concurrent.futures, json
+from pathlib import Path
+jobs = {
+ 'btc_options':'https://www.deribit.com/api/v2/public/get_book_summary_by_currency?currency=BTC&kind=option',
+ 'eth_options':'https://www.deribit.com/api/v2/public/get_book_summary_by_currency?currency=ETH&kind=option',
+ 'portwatch_meta':'https://www.arcgis.com/sharing/rest/content/items/3da2b9ca97684916b75c4013f95d18ab?f=json'
+}
+def get(job):
+ key,url=job
+ try:
+  r=requests.get(url,timeout=25); data=r.json()
+  Path('/tmp/'+key+'.json').write_text(json.dumps(data))
+  if key=='portwatch_meta': return {'key':key,'url':data.get('url')}
+  records=data.get('result',[])
+  selected=[x for x in records if any(z in x.get('instrument_name','') for z in ['27NOV26','28NOV26','4DEC26'])]
+  out=[]
+  for x in selected:
+   name=x['instrument_name']; strike=int(name.split('-')[2]); coin=name[:3]
+   if (coin=='BTC' and 54000<=strike<=70000) or (coin=='ETH' and 1400<=strike<=2000):
+    out.append({k:x.get(k) for k in ['instrument_name','mark_price','bid_price','ask_price','mark_iv','underlying_price','creation_timestamp','volume','open_interest']})
+  return {'key':key,'count':len(records),'selected':out}
+ except Exception as e:return {'key':key,'error':str(e)}
+with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+ for r in pool.map(get,jobs.items()): print(json.dumps(r))
+PY" in /tmp/apb-sweep-codex-nhg2qr8h
+ succeeded in 116ms:
+{"key": "btc_options", "count": 1018, "selected": [{"instrument_name": "BTC-27NOV26-57000-P", "mark_price": 0.00385617, "bid_price": 0.0037, "ask_price": 0.004, "mark_iv": 64.21, "underlying_price": 61723.33, "creation_timestamp": 1795414509550, "volume": 32.1, "open_interest": 1019.1}, {"instrument_name": "BTC-27NOV26-70000-C", "mark_price": 0.00055585, "bid_price": 0.0005, "ask_price": 0.0006, "mark_iv": 59.42, "underlying_price": 61723.33, "creation_timestamp": 1795414509550, "volume": 69.6, "open_interest": 1324.3}, {"instrument_name": "BTC-27NOV26-59000-P", "mark_price": 0.00837364, "bid_price": 0.008, "ask_price": 0.0085, "mark_iv": 59.06, "underlying_price": 61723.33, "creation_timestamp": 1795414509551, "volume": 157.2, "open_interest": 124.2}, {"instrument_name": "BTC-27NOV26-68000-P", "mark_price": 0.1031513, "bid_price": 0.1005, "ask_price": 0.105, "mark_iv": 55.58, "underlying_price": 61720.63, "creation_timestamp": 1795414509551, "volume": 32.2, "open_interest": 2895.3}, {"instrument_name": "BTC-27NOV26-61000-P", "mark_price": 0.01783078, "bid_price": 0.0175, "ask_price": 0.018, "mark_iv": 55.44, "underlying_price": 61723.33, "creation_timestamp": 1795414509551, "volume": 35.9, "open_interest": 557.1}, {"instrument_name": "BTC-27NOV26-65000-C", "mark_price": 0.0055209, "bid_price": 0.005, "ask_price": 0.006, "mark_iv": 53.0, "underlying_price": 61723.33, "creation_timestamp": 1795414509551, "volume": 18.0, "open_interest": 1092.9}, {"instrument_name": "BTC-4DEC26-62000-P", "mark_price": 0.03684315, "bid_price": 0.036, "ask_price": 0.0375, "mark_iv": 50.21, "underlying_price": 61766.03, "creation_timestamp": 1795414509551, "volume": 213.1, "open_interest": 965.0}, {"instrument_name": "BTC-4DEC26-55000-P", "mark_price": 0.00681788, "bid_price": 0.0065, "ask_price": 0.007, "mark_iv": 60.56, "underlying_price": 61766.03, "creation_timestamp": 1795414509551, "volume": 20.1, "open_interest": 226.4}, {"instrument_name": "BTC-4DEC26-64000-C", "mark_price": 0.01910982, "bid_price": 0.0185, "ask_price": 0.0195, "mark_iv": 48.36, "underlying_price": 61768.73, "creation_timestamp": 1795414509551, "volume": 37.1, "open_interest": 1548.6}, {"instrument_name": "BTC-4DEC26-54000-P", "mark_price": 0.0053156, "bid_price": 0.005, "ask_price": 0.0055, "mark_iv": 62.52, "underlying_price": 61768.73, "creation_timestamp": 1795414509551, "volume": 0.7, "open_interest": 62.4}, {"instrument_name": "BTC-27NOV26-57000-C", "mark_price": 0.08023574, "bid_price": 0.0785, "ask_price": 0.0825, "mark_iv": 64.21, "underlying_price": 61720.63, "creation_timestamp": 1795414509551, "volume": 0.0, "open_interest": 190.4}, {"instrument_name": "BTC-4DEC26-61000-C", "mark_price": 0.04199788, "bid_price": 0.0415, "ask_price": 0.0425, "mark_iv": 51.36, "underlying_price": 61768.73, "creation_timestamp": 1795414509551, "volume": 32.7, "open_interest": 72.4}, {"instrument_name": "BTC-27NOV26-63000-C", "mark_price": 0.01369067, "bid_price": 0.0135, "ask_price": 0.014, "mark_iv": 53.1, "underlying_price": 61720.63, "creation_timestamp": 1795414509552, "volume": 132.9, "open_interest": 346.3}, {"instrument_name": "BTC-4DEC26-59000-P", "mark_price": 0.01843595, "bid_price": 0.018, "ask_price": 0.019, "mark_iv": 53.85, "underlying_price": 61768.73, "creation_timestamp": 1795414509552, "volume": 13.2, "open_interest": 32.5}, {"instrument_name": "BTC-4DEC26-60000-P", "mark_price": 0.02340372, "bid_price": 0.023, "ask_price": 0.024, "mark_iv": 52.47, "underlying_price": 61766.03, "creation_timestamp": 1795414509552, "volume": 206.0, "open_interest": 2797.3}, {"instrument_name": "BTC-4DEC26-55000-C", "mark_price": 0.11640201, "bid_price": 0.1145, "ask_price": 0.118, "mark_iv": 60.56, "underlying_price": 61766.03, "creation_timestamp": 1795414509552, "volume": 2.2, "open_interest": 2.8}, {"instrument_name": "BTC-4DEC26-58000-P", "mark_price": 0.01441547, "bid_price": 0.014, "ask_price": 0.0145, "mark_iv": 55.3, "underlying_price": 61768.73, "creation_timestamp": 1795414509552, "volume": 11.3, "open_interest": 6380.1}, {"instrument_name": "BTC-4DEC26-63000-P", "mark_price": 0.04547703, "bid_price": 0.0445, "ask_price": 0.046, "mark_iv": 49.28, "underlying_price": 61768.73, "creation_timestamp": 1795414509552, "volume": 87.5, "open_interest": 435.1}, {"instrument_name": "BTC-4DEC26-67000-C", "mark_price": 0.00746573, "bid_price": 0.007, "ask_price": 0.008, "mark_iv": 47.61, "underlying_price": 61766.03, "creation_timestamp": 1795414509552, "volume": 17.3, "open_interest": 223.4}, {"instrument_name": "BTC-27NOV26-67000-P", "mark_price": 0.08772765, "bid_price": 0.085, "ask_price": 0.0895, "mark_iv": 54.35, "underlying_price": 61720.63, "creation_timestamp": 1795414509552, "volume": 32.0, "open_interest": 671.7}, {"instrument_name": "BTC-4DEC26-56000-P", "mark_price": 0.00873836, "bid_price": 0.0085, "ask_price": 0.009, "mark_iv": 58.66, "underlying_price": 61766.03, "creation_timestamp": 1795414509552, "volume": 4.3, "open_interest": 30.1}, {"instrument_name": "BTC-27NOV26-55000-C", "mark_price": 0.1106105, "bid_price": 0.109, "ask_price": 0.1125, "mark_iv": 70.43, "underlying_price": 61723.33, "creation_timestamp": 1795414509552, "volume": 2.0, "open_interest": 7.2}, {"instrument_name": "BTC-4DEC26-59000-C", "mark_price": 0.06323248, "bid_price": 0.0615, "ask_price": 0.0645, "mark_iv": 53.85, "underlying_price": 61768.73, "creation_timestamp": 1795414509553, "volume": 8.0, "open_interest": 23.7}, {"instrument_name": "BTC-4DEC26-66000-C", "mark_price": 0.01024128, "bid_price": 0.01, "ask_price": 0.0105, "mark_iv": 47.48, "underlying_price": 61768.73, "creation_timestamp": 1795414509553, "volume": 0.4, "open_interest": 357.1}, {"instrument_name": "BTC-27NOV26-59000-C", "mark_price": 0.0524952, "bid_price": 0.0515, "ask_price": 0.0535, "mark_iv": 59.06, "underlying_price": 61723.33, "creation_timestamp": 1795414509553, "volume": 18.8, "open_interest": 153.7}, {"instrument_name": "BTC-4DEC26-67000-P", "mark_price": 0.09215416, "bid_price": 0.09, "ask_price": 0.0945, "mark_iv": 47.61, "underlying_price": 61768.73, "creation_timestamp": 1795414509553, "volume": 0.0, "open_interest": 34.9}, {"instrument_name": "BTC-4DEC26-62000-C", "mark_price": 0.03307946, "bid_price": 0.0325, "ask_price": 0.0335, "mark_iv": 50.21, "underlying_price": 61768.73, "creation_timestamp": 1795414509554, "volume": 4.7, "open_interest": 121.0}, {"instrument_name": "BTC-4DEC26-70000-P", "mark_price": 0.13606828, "bid_price": 0.1335, "ask_price": 0.138, "mark_iv": 48.75, "underlying_price": 61766.03, "creation_timestamp": 1795414509554, "volume": 0.0, "open_interest": 12.4}, {"instrument_name": "BTC-27NOV26-67000-C", "mark_price": 0.00205775, "bid_price": 0.0019, "ask_price": 0.0022, "mark_iv": 54.35, "underlying_price": 61723.33, "creation_timestamp": 1795414509554, "volume": 36.6, "open_interest": 904.0}, {"instrument_name": "BTC-4DEC26-66000-P", "mark_price": 0.07875037, "bid_price": 0.0765, "ask_price": 0.081, "mark_iv": 47.48, "underlying_price": 61766.03, "creation_timestamp": 1795414509555, "volume": 0.0, "open_interest": 77.0}, {"instrument_name": "BTC-27NOV26-62000-P", "mark_price": 0.02515983, "bid_price": 0.0245, "ask_price": 0.0255, "mark_iv": 54.1, "underlying_price": 61723.33, "creation_timestamp": 1795414509555, "volume": 56.4, "open_interest": 1668.7}, {"instrument_name": "BTC-27NOV26-55000-P", "mark_price": 0.0018436, "bid_price": 0.0017, "ask_price": 0.002, "mark_iv": 70.43, "underlying_price": 61720.63, "creation_timestamp": 1795414509558, "volume": 50.9, "open_interest": 1232.4}, {"instrument_name": "BTC-27NOV26-66000-C", "mark_price": 0.00336274, "bid_price": 0.0032, "ask_price": 0.0035, "mark_iv": 53.53, "underlying_price": 61720.63, "creation_timestamp": 1795414509559, "volume": 7.9, "open_interest": 1792.0}, {"instrument_name": "BTC-4DEC26-56000-C", "mark_price": 0.10213311, "bid_price": 0.1, "ask_price": 0.104, "mark_iv": 58.66, "underlying_price": 61766.03, "creation_timestamp": 1795414509559, "volume": 0.0, "open_interest": 3.4}, {"instrument_name": "BTC-4DEC26-57000-C", "mark_price": 0.08843304, "bid_price": 0.0865, "ask_price": 0.0905, "mark_iv": 56.91, "underlying_price": 61766.03, "creation_timestamp": 1795414509559, "volume": 0.0, "open_interest": 41.3}, {"instrument_name": "BTC-27NOV26-64000-C", "mark_price": 0.0087622, "bid_price": 0.0085, "ask_price": 0.009, "mark_iv": 52.74, "underlying_price": 61723.33, "creation_timestamp": 1795414509559, "volume": 156.7, "open_interest": 624.7}, {"instrument_name": "BTC-4DEC26-68000-C", "mark_price": 0.00538016, "bid_price": 0.005, "ask_price": 0.0055, "mark_iv": 47.82, "underlying_price": 61768.73, "creation_timestamp": 1795414509560, "volume": 26.8, "open_interest": 368.1}, {"instrument_name": "BTC-27NOV26-60000-C", "mark_price": 0.04021594, "bid_price": 0.0395, "ask_price": 0.041, "mark_iv": 57.01, "underlying_price": 61723.33, "creation_timestamp": 1795414509560, "volume": 11.0, "open_interest": 979.1}, {"instrument_name": "BTC-27NOV26-68000-C", "mark_price": 0.00127234, "bid_price": 0.0012, "ask_price": 0.0014, "mark_iv": 55.58, "underlying_price": 61723.33, "creation_timestamp": 1795414509560, "volume": 655.9, "open_interest": 2443.1}, {"instrument_name": "BTC-27NOV26-58000-C", "mark_price": 0.06602051, "bid_price": 0.065, "ask_price": 0.0675, "mark_iv": 61.56, "underlying_price": 61723.33, "creation_timestamp": 1795414509560, "volume": 0.2, "open_interest": 112.0}, {"instrument_name": "BTC-27NOV26-65000-P", "mark_price": 0.05876427, "bid_price": 0.057, "ask_price": 0.06, "mark_iv": 53.0, "underlying_price": 61723.33, "creation_timestamp": 1795414509560, "volume": 0.1, "open_interest": 2989.1}, {"instrument_name": "BTC-27NOV26-69000-P", "mark_price": 0.11890931, "bid_price": 0.1165, "ask_price": 0.121, "mark_iv": 57.3, "underlying_price": 61720.63, "creation_timestamp": 1795414509560, "volume": 0.0, "open_interest": 2742.7}, {"instrument_name": "BTC-27NOV26-54000-C", "mark_price": 0.12639144, "bid_price": 0.1245, "ask_price": 0.128, "mark_iv": 73.55, "underlying_price": 61723.33, "creation_timestamp": 1795414509560, "volume": 0.0, "open_interest": 275.1}, {"instrument_name": "BTC-4DEC26-64000-P", "mark_price": 0.05524602, "bid_price": 0.054, "ask_price": 0.0565, "mark_iv": 48.36, "underlying_price": 61766.03, "creation_timestamp": 1795414509561, "volume": 11.0, "open_interest": 445.6}, {"instrument_name": "BTC-27NOV26-62000-C", "mark_price": 0.02067741, "bid_price": 0.02, "ask_price": 0.021, "mark_iv": 54.1, "underlying_price": 61723.33, "creation_timestamp": 1795414509561, "volume": 144.9, "open_interest": 375.5}, {"instrument_name": "BTC-4DEC26-65000-C", "mark_price": 0.01409896, "bid_price": 0.0135, "ask_price": 0.0145, "mark_iv": 47.8, "underlying_price": 61768.73, "creation_timestamp": 1795414509561, "volume": 37.3, "open_interest": 779.4}, {"instrument_name": "BTC-4DEC26-63000-C", "mark_price": 0.02551692, "bid_price": 0.025, "ask_price": 0.026, "mark_iv": 49.28, "underlying_price": 61768.73, "creation_timestamp": 1795414509561, "volume": 128.5, "open_interest": 194.8}, {"instrument_name": "BTC-27NOV26-61000-C", "mark_price": 0.02944912, "bid_price": 0.029, "ask_price": 0.03, "mark_iv": 55.44, "underlying_price": 61720.63, "creation_timestamp": 1795414509561, "volume": 119.5, "open_interest": 215.4}, {"instrument_name": "BTC-4DEC26-68000-P", "mark_price": 0.10625796, "bid_price": 0.1045, "ask_price": 0.1085, "mark_iv": 47.82, "underlying_price": 61766.03, "creation_timestamp": 1795414509561, "volume": 0.0, "open_interest": 292.3}, {"instrument_name": "BTC-4DEC26-54000-C", "mark_price": 0.13105267, "bid_price": 0.129, "ask_price": 0.133, "mark_iv": 62.52, "underlying_price": 61768.73, "creation_timestamp": 1795414509561, "volume": 0.0, "open_interest": 3.0}, {"instrument_name": "BTC-27NOV26-63000-P", "mark_price": 0.03443792, "bid_price": 0.0335, "ask_price": 0.0355, "mark_iv": 53.1, "underlying_price": 61723.33, "creation_timestamp": 1795414509562, "volume": 0.1, "open_interest": 2950.8}, {"instrument_name": "BTC-4DEC26-58000-C", "mark_price": 0.07541974, "bid_price": 0.074, "ask_price": 0.0765, "mark_iv": 55.3, "underlying_price": 61768.73, "creation_timestamp": 1795414509562, "volume": 0.0, "open_interest": 31.9}, {"instrument_name": "BTC-4DEC26-69000-P", "mark_price": 0.12091738, "bid_price": 0.1185, "ask_price": 0.123, "mark_iv": 48.1, "underlying_price": 61768.73, "creation_timestamp": 1795414509562, "volume": 0.0, "open_interest": 103.2}, {"instrument_name": "BTC-27NOV26-56000-P", "mark_price": 0.00264971, "bid_price": 0.0025, "ask_price": 0.0028, "mark_iv": 67.16, "underlying_price": 61723.33, "creation_timestamp": 1795414509562, "volume": 59.1, "open_interest": 1266.0}, {"instrument_name": "BTC-4DEC26-69000-C", "mark_price": 0.0038502, "bid_price": 0.0036, "ask_price": 0.004, "mark_iv": 48.1, "underlying_price": 61766.03, "creation_timestamp": 1795414509562, "volume": 330.7, "open_interest": 265.9}, {"instrument_name": "BTC-27NOV26-56000-C", "mark_price": 0.09521237, "bid_price": 0.0935, "ask_price": 0.097, "mark_iv": 67.16, "underlying_price": 61723.33, "creation_timestamp": 1795414509562, "volume": 0.0, "open_interest": 222.3}, {"instrument_name": "BTC-27NOV26-60000-P", "mark_price": 0.01235347, "bid_price": 0.012, "ask_price": 0.0125, "mark_iv": 57.01, "underlying_price": 61723.33, "creation_timestamp": 1795414509562, "volume": 352.2, "open_interest": 1232.7}, {"instrument_name": "BTC-4DEC26-61000-P", "mark_price": 0.02957505, "bid_price": 0.029, "ask_price": 0.03, "mark_iv": 51.36, "underlying_price": 61766.03, "creation_timestamp": 1795414509562, "volume": 34.6, "open_interest": 239.1}, {"instrument_name": "BTC-4DEC26-60000-C", "mark_price": 0.05201332, "bid_price": 0.051, "ask_price": 0.053, "mark_iv": 52.47, "underlying_price": 61768.73, "creation_timestamp": 1795414509563, "volume": 10.0, "open_interest": 39.9}, {"instrument_name": "BTC-27NOV26-64000-P", "mark_price": 0.0456934, "bid_price": 0.0445, "ask_price": 0.047, "mark_iv": 52.73, "underlying_price": 61723.33, "creation_timestamp": 1795414509563, "volume": 1.8, "open_interest": 2627.8}, {"instrument_name": "BTC-27NOV26-66000-P", "mark_price": 0.07284247, "bid_price": 0.0705, "ask_price": 0.0745, "mark_iv": 53.53, "underlying_price": 61720.63, "creation_timestamp": 1795414509563, "volume": 0.2, "open_interest": 1028.3}, {"instrument_name": "BTC-27NOV26-58000-P", "mark_price": 0.00569761, "bid_price": 0.0055, "ask_price": 0.006, "mark_iv": 61.56, "underlying_price": 61723.33, "creation_timestamp": 1795414509563, "volume": 208.1, "open_interest": 1542.2}, {"instrument_name": "BTC-4DEC26-70000-C", "mark_price": 0.00280824, "bid_price": 0.0026, "ask_price": 0.003, "mark_iv": 48.75, "underlying_price": 61768.73, "creation_timestamp": 1795414509563, "volume": 924.4, "open_interest": 779.3}, {"instrument_name": "BTC-4DEC26-65000-P", "mark_price": 0.0664582, "bid_price": 0.065, "ask_price": 0.068, "mark_iv": 47.8, "underlying_price": 61768.73, "creation_timestamp": 1795414509563, "volume": 0.0, "open_interest": 53.6}, {"instrument_name": "BTC-27NOV26-54000-P", "mark_price": 0.00127044, "bid_price": 0.0013, "ask_price": 0.0014, "mark_iv": 73.55, "underlying_price": 61723.33, "creation_timestamp": 1795414509564, "volume": 386.0, "open_interest": 883.1}, {"instrument_name": "BTC-27NOV26-70000-P", "mark_price": 0.13465312, "bid_price": 0.133, "ask_price": 0.137, "mark_iv": 59.42, "underlying_price": 61723.33, "creation_timestamp": 1795414509564, "volume": 6.0, "open_interest": 3028.2}, {"instrument_name": "BTC-4DEC26-57000-P", "mark_price": 0.01122767, "bid_price": 0.011, "ask_price": 0.0115, "mark_iv": 56.91, "underlying_price": 61766.03, "creation_timestamp": 1795414509564, "volume": 7.1, "open_interest": 77.4}, {"instrument_name": "BTC-27NOV26-69000-C", "mark_price": 0.00081687, "bid_price": 0.0007, "ask_price": 0.0009, "mark_iv": 57.3, "underlying_price": 61720.63, "creation_timestamp": 1795414509564, "volume": 17.1, "open_interest": 819.1}]}
+{"key": "eth_options", "count": 836, "selected": [{"instrument_name": "ETH-27NOV26-1450-C", "mark_price": 0.163085, "bid_price": 0.1605, "ask_price": 0.165, "mark_iv": 98.47, "underlying_price": 1728.78, "creation_timestamp": 1795414509672, "volume": 0.0, "open_interest": 0.0}, {"instrument_name": "ETH-27NOV26-1400-C", "mark_price": 0.191452, "bid_price": 0.189, "ask_price": 0.1935, "mark_iv": 107.01, "underlying_price": 1728.78, "creation_timestamp": 1795414509672, "volume": 0.0, "open_interest": 0.0}, {"instrument_name": "ETH-27NOV26-1550-P", "mark_price": 0.004134, "bid_price": 0.0039, "ask_price": 0.0043, "mark_iv": 82.45, "underlying_price": 1728.78, "creation_timestamp": 1795414509673, "volume": 329.0, "open_interest": 965.0}, {"instrument_name": "ETH-27NOV26-1500-P", "mark_price": 0.002647, "bid_price": 0.0025, "ask_price": 0.0028, "mark_iv": 90.13, "underlying_price": 1728.76, "creation_timestamp": 1795414509673, "volume": 1020.0, "open_interest": 3620.0}, {"instrument_name": "ETH-4DEC26-1600-C", "mark_price": 0.09382, "bid_price": 0.092, "ask_price": 0.095, "mark_iv": 70.65, "underlying_price": 1729.43, "creation_timestamp": 1795414509673, "volume": 42.0, "open_interest": 160.0}, {"instrument_name": "ETH-27NOV26-1720-C", "mark_price": 0.029556, "bid_price": 0.0285, "ask_price": 0.03, "mark_iv": 64.03, "underlying_price": 1728.78, "creation_timestamp": 1795414509673, "volume": 98.0, "open_interest": 235.0}, {"instrument_name": "ETH-27NOV26-2000-C", "mark_price": 0.001006, "bid_price": 0.0008, "ask_price": 0.0011, "mark_iv": 73.82, "underlying_price": 1728.78, "creation_timestamp": 1795414509673, "volume": 213.0, "open_interest": 5104.0}, {"instrument_name": "ETH-27NOV26-1900-C", "mark_price": 0.002951, "bid_price": 0.0027, "ask_price": 0.0031, "mark_iv": 65.93, "underlying_price": 1728.78, "creation_timestamp": 1795414509673, "volume": 59.0, "open_interest": 3891.0}, {"instrument_name": "ETH-4DEC26-1550-P", "mark_price": 0.013452, "bid_price": 0.013, "ask_price": 0.014, "mark_iv": 74.14, "underlying_price": 1729.45, "creation_timestamp": 1795414509679, "volume": 30.0, "open_interest": 192.0}, {"instrument_name": "ETH-27NOV26-1600-P", "mark_price": 0.00676, "bid_price": 0.0065, "ask_price": 0.007, "mark_iv": 75.56, "underlying_price": 1728.78, "creation_timestamp": 1795414509679, "volume": 574.0, "open_interest": 5261.0}, {"instrument_name": "ETH-4DEC26-2000-P", "mark_price": 0.161509, "bid_price": 0.1585, "ask_price": 0.1645, "mark_iv": 63.21, "underlying_price": 1729.45, "creation_timestamp": 1795414509679, "volume": 0.0, "open_interest": 793.0}, {"instrument_name": "ETH-4DEC26-1850-P", "mark_price": 0.087205, "bid_price": 0.086, "ask_price": 0.089, "mark_iv": 61.09, "underlying_price": 1729.45, "creation_timestamp": 1795414509679, "volume": 0.0, "open_interest": 1537.0}, {"instrument_name": "ETH-27NOV26-1670-P", "mark_price": 0.014151, "bid_price": 0.0135, "ask_price": 0.0145, "mark_iv": 67.47, "underlying_price": 1728.78, "creation_timestamp": 1795414509680, "volume": 323.0, "open_interest": 63.0}, {"instrument_name": "ETH-27NOV26-1670-C", "mark_price": 0.048207, "bid_price": 0.0475, "ask_price": 0.0495, "mark_iv": 67.47, "underlying_price": 1728.78, "creation_timestamp": 1795414509680, "volume": 0.0, "open_interest": 81.0}, {"instrument_name": "ETH-4DEC26-1750-P", "mark_price": 0.04997, "bid_price": 0.0495, "ask_price": 0.0505, "mark_iv": 62.72, "underlying_price": 1729.43, "creation_timestamp": 1795414509681, "volume": 444.0, "open_interest": 1481.0}, {"instrument_name": "ETH-4DEC26-1600-P", "mark_price": 0.018895, "bid_price": 0.0185, "ask_price": 0.019, "mark_iv": 70.65, "underlying_price": 1729.45, "creation_timestamp": 1795414509681, "volume": 45.0, "open_interest": 21956.0}, {"instrument_name": "ETH-27NOV26-1800-C", "mark_price": 0.011059, "bid_price": 0.0105, "ask_price": 0.0115, "mark_iv": 62.2, "underlying_price": 1728.78, "creation_timestamp": 1795414509682, "volume": 922.0, "open_interest": 5836.0}, {"instrument_name": "ETH-27NOV26-1550-C", "mark_price": 0.1076, "bid_price": 0.105, "ask_price": 0.11, "mark_iv": 82.45, "underlying_price": 1728.78, "creation_timestamp": 1795414509682, "volume": 51.0, "open_interest": 563.0}, {"instrument_name": "ETH-4DEC26-1800-C", "mark_price": 0.026167, "bid_price": 0.026, "ask_price": 0.0265, "mark_iv": 61.43, "underlying_price": 1729.45, "creation_timestamp": 1795414509682, "volume": 292.0, "open_interest": 17857.0}, {"instrument_name": "ETH-27NOV26-1750-C", "mark_price": 0.020724, "bid_price": 0.0205, "ask_price": 0.021, "mark_iv": 62.24, "underlying_price": 1728.78, "creation_timestamp": 1795414509682, "volume": 89.0, "open_interest": 1891.0}, {"instrument_name": "ETH-27NOV26-1950-P", "mark_price": 0.129548, "bid_price": 0.127, "ask_price": 0.1325, "mark_iv": 69.5, "underlying_price": 1728.78, "creation_timestamp": 1795414509682, "volume": 0.0, "open_interest": 1912.0}, {"instrument_name": "ETH-4DEC26-1650-C", "mark_price": 0.072436, "bid_price": 0.071, "ask_price": 0.0735, "mark_iv": 67.51, "underlying_price": 1729.45, "creation_timestamp": 1795414509682, "volume": 166.0, "open_interest": 849.0}, {"instrument_name": "ETH-27NOV26-1620-P", "mark_price": 0.008386, "bid_price": 0.008, "ask_price": 0.0085, "mark_iv": 73.3, "underlying_price": 1728.78, "creation_timestamp": 1795414509682, "volume": 3.0, "open_interest": 19.0}, {"instrument_name": "ETH-27NOV26-1650-C", "mark_price": 0.057071, "bid_price": 0.056, "ask_price": 0.0585, "mark_iv": 69.64, "underlying_price": 1728.78, "creation_timestamp": 1795414509682, "volume": 2.0, "open_interest": 780.0}, {"instrument_name": "ETH-27NOV26-1800-P", "mark_price": 0.052195, "bid_price": 0.051, "ask_price": 0.0535, "mark_iv": 62.2, "underlying_price": 1728.78, "creation_timestamp": 1795414509682, "volume": 28.0, "open_interest": 10161.0}, {"instrument_name": "ETH-4DEC26-1400-C", "mark_price": 0.195691, "bid_price": 0.193, "ask_price": 0.1975, "mark_iv": 87.38, "underlying_price": 1729.45, "creation_timestamp": 1795414509682, "volume": 50.0, "open_interest": 50.0}, {"instrument_name": "ETH-27NOV26-1850-C", "mark_price": 0.005575, "bid_price": 0.005, "ask_price": 0.006, "mark_iv": 63.11, "underlying_price": 1728.78, "creation_timestamp": 1795414509682, "volume": 232.0, "open_interest": 3361.0}, {"instrument_name": "ETH-27NOV26-1770-C", "mark_price": 0.0163, "bid_price": 0.0155, "ask_price": 0.0165, "mark_iv": 62.19, "underlying_price": 1728.78, "creation_timestamp": 1795414509683, "volume": 354.0, "open_interest": 414.0}, {"instrument_name": "ETH-27NOV26-1720-P", "mark_price": 0.02442, "bid_price": 0.024, "ask_price": 0.025, "mark_iv": 64.03, "underlying_price": 1728.76, "creation_timestamp": 1795414509683, "volume": 113.0, "open_interest": 112.0}, {"instrument_name": "ETH-27NOV26-1500-C", "mark_price": 0.135033, "bid_price": 0.1325, "ask_price": 0.137, "mark_iv": 90.13, "underlying_price": 1728.78, "creation_timestamp": 1795414509685, "volume": 50.0, "open_interest": 50.0}, {"instrument_name": "ETH-4DEC26-1750-C", "mark_price": 0.038169, "bid_price": 0.0375, "ask_price": 0.0385, "mark_iv": 62.72, "underlying_price": 1729.45, "creation_timestamp": 1795414509685, "volume": 84.0, "open_interest": 1111.0}, {"instrument_name": "ETH-4DEC26-1950-C", "mark_price": 0.007535, "bid_price": 0.007, "ask_price": 0.008, "mark_iv": 61.6, "underlying_price": 1729.43, "creation_timestamp": 1795414509685, "volume": 1107.0, "open_interest": 2828.0}, {"instrument_name": "ETH-27NOV26-1700-P", "mark_price": 0.019619, "bid_price": 0.019, "ask_price": 0.02, "mark_iv": 65.0, "underlying_price": 1728.76, "creation_timestamp": 1795414509685, "volume": 449.0, "open_interest": 3817.0}, {"instrument_name": "ETH-27NOV26-1620-C", "mark_price": 0.071363, "bid_price": 0.0685, "ask_price": 0.0735, "mark_iv": 73.3, "underlying_price": 1728.78, "creation_timestamp": 1795414509685, "volume": 0.0, "open_interest": 50.0}, {"instrument_name": "ETH-4DEC26-1700-P", "mark_price": 0.036556, "bid_price": 0.036, "ask_price": 0.037, "mark_iv": 64.76, "underlying_price": 1729.45, "creation_timestamp": 1795414509686, "volume": 1195.0, "open_interest": 26489.0}, {"instrument_name": "ETH-4DEC26-1500-C", "mark_price": 0.142233, "bid_price": 0.1395, "ask_price": 0.145, "mark_iv": 77.73, "underlying_price": 1729.43, "creation_timestamp": 1795414509686, "volume": 0.0, "open_interest": 70.0}, {"instrument_name": "ETH-27NOV26-2000-P", "mark_price": 0.157824, "bid_price": 0.155, "ask_price": 0.161, "mark_iv": 73.82, "underlying_price": 1728.78, "creation_timestamp": 1795414509686, "volume": 26.0, "open_interest": 9109.0}, {"instrument_name": "ETH-27NOV26-1950-C", "mark_price": 0.00165, "bid_price": 0.0015, "ask_price": 0.0017, "mark_iv": 69.5, "underlying_price": 1728.78, "creation_timestamp": 1795414509686, "volume": 143.0, "open_interest": 2820.0}, {"instrument_name": "ETH-27NOV26-1450-P", "mark_price": 0.001778, "bid_price": 0.0017, "ask_price": 0.002, "mark_iv": 98.47, "underlying_price": 1728.78, "creation_timestamp": 1795414509686, "volume": 2001.0, "open_interest": 330.0}, {"instrument_name": "ETH-4DEC26-1850-C", "mark_price": 0.017587, "bid_price": 0.017, "ask_price": 0.018, "mark_iv": 61.09, "underlying_price": 1729.43, "creation_timestamp": 1795414509686, "volume": 1705.0, "open_interest": 8196.0}, {"instrument_name": "ETH-4DEC26-1400-P", "mark_price": 0.005131, "bid_price": 0.0048, "ask_price": 0.0055, "mark_iv": 87.38, "underlying_price": 1729.45, "creation_timestamp": 1795414509686, "volume": 50.0, "open_interest": 971.0}, {"instrument_name": "ETH-4DEC26-1900-P", "mark_price": 0.110175, "bid_price": 0.1085, "ask_price": 0.1125, "mark_iv": 61.31, "underlying_price": 1729.45, "creation_timestamp": 1795414509686, "volume": 200.0, "open_interest": 881.0}, {"instrument_name": "ETH-27NOV26-1650-P", "mark_price": 0.011446, "bid_price": 0.011, "ask_price": 0.012, "mark_iv": 69.64, "underlying_price": 1728.78, "creation_timestamp": 1795414509687, "volume": 126.0, "open_interest": 2552.0}, {"instrument_name": "ETH-27NOV26-1750-P", "mark_price": 0.03294, "bid_price": 0.0325, "ask_price": 0.0335, "mark_iv": 62.24, "underlying_price": 1728.78, "creation_timestamp": 1795414509687, "volume": 42.0, "open_interest": 2072.0}, {"instrument_name": "ETH-4DEC26-1650-P", "mark_price": 0.026419, "bid_price": 0.026, "ask_price": 0.027, "mark_iv": 67.51, "underlying_price": 1729.45, "creation_timestamp": 1795414509687, "volume": 299.0, "open_interest": 2843.0}, {"instrument_name": "ETH-4DEC26-2000-C", "mark_price": 0.005165, "bid_price": 0.0048, "ask_price": 0.0055, "mark_iv": 63.21, "underlying_price": 1729.43, "creation_timestamp": 1795414509687, "volume": 443.0, "open_interest": 3479.0}, {"instrument_name": "ETH-27NOV26-1900-P", "mark_price": 0.101928, "bid_price": 0.0995, "ask_price": 0.105, "mark_iv": 65.93, "underlying_price": 1728.78, "creation_timestamp": 1795414509689, "volume": 0.0, "open_interest": 6314.0}, {"instrument_name": "ETH-4DEC26-1550-C", "mark_price": 0.117286, "bid_price": 0.115, "ask_price": 0.119, "mark_iv": 74.14, "underlying_price": 1729.45, "creation_timestamp": 1795414509689, "volume": 0.0, "open_interest": 50.0}, {"instrument_name": "ETH-27NOV26-1700-C", "mark_price": 0.036323, "bid_price": 0.0355, "ask_price": 0.0375, "mark_iv": 65.0, "underlying_price": 1728.78, "creation_timestamp": 1795414509689, "volume": 31.0, "open_interest": 2505.0}, {"instrument_name": "ETH-4DEC26-1500-P", "mark_price": 0.00949, "bid_price": 0.009, "ask_price": 0.01, "mark_iv": 77.73, "underlying_price": 1729.45, "creation_timestamp": 1795414509689, "volume": 45.0, "open_interest": 5762.0}, {"instrument_name": "ETH-27NOV26-1820-P", "mark_price": 0.061113, "bid_price": 0.06, "ask_price": 0.0625, "mark_iv": 62.34, "underlying_price": 1728.78, "creation_timestamp": 1795414509689, "volume": 0.0, "open_interest": 0.0}, {"instrument_name": "ETH-4DEC26-1450-C", "mark_price": 0.168615, "bid_price": 0.1655, "ask_price": 0.1705, "mark_iv": 82.49, "underlying_price": 1729.45, "creation_timestamp": 1795414509689, "volume": 0.0, "open_interest": 0.0}, {"instrument_name": "ETH-27NOV26-1400-P", "mark_price": 0.001224, "bid_price": 0.0011, "ask_price": 0.0013, "mark_iv": 107.01, "underlying_price": 1728.78, "creation_timestamp": 1795414509689, "volume": 0.0, "open_interest": 1417.0}, {"instrument_name": "ETH-4DEC26-1900-C", "mark_price": 0.011648, "bid_price": 0.011, "ask_price": 0.012, "mark_iv": 61.31, "underlying_price": 1729.45, "creation_timestamp": 1795414509690, "volume": 624.0, "open_interest": 3621.0}, {"instrument_name": "ETH-4DEC26-1700-C", "mark_price": 0.053664, "bid_price": 0.053, "ask_price": 0.054, "mark_iv": 64.76, "underlying_price": 1729.43, "creation_timestamp": 1795414509690, "volume": 0.0, "open_interest": 480.0}, {"instrument_name": "ETH-27NOV26-1600-C", "mark_price": 0.081305, "bid_price": 0.0785, "ask_price": 0.0835, "mark_iv": 75.56, "underlying_price": 1728.78, "creation_timestamp": 1795414509690, "volume": 0.0, "open_interest": 980.0}, {"instrument_name": "ETH-27NOV26-1850-P", "mark_price": 0.075632, "bid_price": 0.0735, "ask_price": 0.0785, "mark_iv": 63.11, "underlying_price": 1728.78, "creation_timestamp": 1795414509690, "volume": 0.0, "open_interest": 2237.0}, {"instrument_name": "ETH-4DEC26-1450-P", "mark_price": 0.006964, "bid_price": 0.0065, "ask_price": 0.0075, "mark_iv": 82.49, "underlying_price": 1729.45, "creation_timestamp": 1795414509690, "volume": 1.0, "open_interest": 320.0}, {"instrument_name": "ETH-27NOV26-1770-P", "mark_price": 0.040084, "bid_price": 0.039, "ask_price": 0.041, "mark_iv": 62.19, "underlying_price": 1728.78, "creation_timestamp": 1795414509690, "volume": 0.0, "open_interest": 0.0}, {"instrument_name": "ETH-4DEC26-1800-P", "mark_price": 0.066876, "bid_price": 0.0655, "ask_price": 0.0685, "mark_iv": 61.43, "underlying_price": 1729.45, "creation_timestamp": 1795414509691, "volume": 41.0, "open_interest": 2896.0}, {"instrument_name": "ETH-4DEC26-1950-P", "mark_price": 0.13497, "bid_price": 0.1325, "ask_price": 0.138, "mark_iv": 61.6, "underlying_price": 1729.45, "creation_timestamp": 1795414509691, "volume": 0.0, "open_interest": 339.0}, {"instrument_name": "ETH-27NOV26-1820-C", "mark_price": 0.008409, "bid_price": 0.008, "ask_price": 0.0085, "mark_iv": 62.34, "underlying_price": 1728.76, "creation_timestamp": 1795414509691, "volume": 0.0, "open_interest": 0.0}]}
+{"key": "portwatch_meta", "url": "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer"}
+
+exec
+/usr/bin/zsh -lc "python - <<'PY'
+import requests,json,datetime,math
+import numpy as np
+from scipy.interpolate import PchipInterpolator
+from scipy.stats import norm
+from pathlib import Path
+now=datetime.datetime.now(datetime.timezone.utc)
+for coin,target,ks in [('btc',datetime.datetime(2026,11,27,17,tzinfo=datetime.timezone.utc),[58000,60000,62000,64000]),('eth',datetime.datetime(2026,11,28,17,tzinfo=datetime.timezone.utc),[1600,1700,1800])]:
+ data=json.loads(Path('/tmp/'+coin+'_options.json').read_text())['result']
+ curves=[]
+ for exp in ['27NOV26','4DEC26']:
+  end=datetime.datetime.strptime(exp,'%d%b%y').replace(hour=8,tzinfo=datetime.timezone.utc)
+  days=(end-now).total_seconds()/86400
+  rows=[r for r in data if exp in r['instrument_name'] and r['instrument_name'].endswith('-P')]
+  f=np.mean([r['underlying_price'] for r in rows])
+  rows=sorted(rows,key=lambda r:float(r['instrument_name'].split('-')[2]))
+  k=np.array([float(r['instrument_name'].split('-')[2]) for r in rows]); iv=np.array([r['mark_iv']/100 for r in rows])
+  curves.append((days,f,PchipInterpolator(k,iv)))
+ td=(target-now).total_seconds()/86400
+ q=(td-curves[0][0])/(curves[1][0]-curves[0][0])
+ f=(1-q)*curves[0][1]+q*curves[1][1]
+ def call(k):
+  w=sum(weight*(curve(k)**2)*days/365 for weight,(days,_,curve) in zip([1-q,q],curves))
+  d1=(np.log(f/k)+w/2)/np.sqrt(w);d2=d1-np.sqrt(w)
+  return f*norm.cdf(d1)-k*norm.cdf(d2)
+ probs={k:float(-(call(k+0.1)-call(k-0.1))/.2) for k in ks}
+ print(coin, 'days',td,'forward',f,'prob_above',probs)
+ if coin=='btc':print('ranges',{f'{a}-{b}':probs[a]-probs[b] for a,b in zip(ks[:-1],ks[1:])})
+meta=json.loads(Path('/tmp/portwatch_meta.json').read_text());url=meta['url']+'/0'
+r=requests.get(url,params={'f':'json'},timeout=20).json()
+print('portwatch_fields',[(x['name'],x['type']) for x in r.get('fields',[])])
+Path('/tmp/portwatch_layer.json').write_text(json.dumps(r))
+PY" in /tmp/apb-sweep-codex-nhg2qr8h
+ exited 1 in 0ms:
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+ModuleNotFoundError: No module named 'numpy'
+
+exec
+/usr/bin/zsh -lc "python - <<'PY'
+import requests,json,datetime,math,bisect
+from pathlib import Path
+now=datetime.datetime.now(datetime.timezone.utc)
+def normcdf(x):return .5*(1+math.erf(x/math.sqrt(2)))
+def interp(x,xs,ys):
+ i=max(0,min(bisect.bisect_right(xs,x)-1,len(xs)-2))
+ w=(x-xs[i])/(xs[i+1]-xs[i]);return ys[i]*(1-w)+ys[i+1]*w
+for coin,target,ks in [('btc',datetime.datetime(2026,11,27,17,tzinfo=datetime.timezone.utc),[58000,60000,62000,64000]),('eth',datetime.datetime(2026,11,28,17,tzinfo=datetime.timezone.utc),[1600,1700,1800])]:
+ data=json.loads(Path('/tmp/'+coin+'_options.json').read_text())['result'];curves=[]
+ for exp in ['27NOV26','4DEC26']:
+  end=datetime.datetime.strptime(exp,'%d%b%y').replace(hour=8,tzinfo=datetime.timezone.utc); days=(end-now).total_seconds()/86400
+  rows=[r for r in data if exp in r['instrument_name'] and r['instrument_name'].endswith('-P')]
+  f=sum(r['underlying_price'] for r in rows)/len(rows)
+  rows=sorted(rows,key=lambda r:float(r['instrument_name'].split('-')[2])); k=[float(r['instrument_name'].split('-')[2]) for r in rows]; iv=[r['mark_iv']/100 for r in rows]
+  curves.append((days,f,k,iv))
+ td=(target-now).total_seconds()/86400; q=(td-curves[0][0])/(curves[1][0]-curves[0][0]); f=(1-q)*curves[0][1]+q*curves[1][1]
+ def call(k):
+  w=sum(weight*(interp(k,xs,ys)**2)*days/365 for weight,(days,_,xs,ys) in zip([1-q,q],curves))
+  d1=(math.log(f/k)+w/2)/math.sqrt(w);d2=d1-math.sqrt(w)
+  return f*normcdf(d1)-k*normcdf(d2)
+ probs={k:-(call(k+0.1)-call(k-0.1))/.2 for k in ks}
+ print(coin, 'days',td,'forward',f,'prob_above',probs)
+ if coin=='btc':print('ranges',{f'{a}-{b}':probs[a]-probs[b] for a,b in zip(ks[:-1],ks[1:])})
+meta=json.loads(Path('/tmp/portwatch_meta.json').read_text());url=meta['url']+'/0'
+r=requests.get(url,params={'f':'json'},timeout=20).json()
+print('portwatch_fields',[(x['name'],x['type']) for x in r.get('fields',[])])
+Path('/tmp/portwatch_layer.json').write_text(json.dumps(r))
+PY" in /tmp/apb-sweep-codex-nhg2qr8h
+ succeeded in 127ms:
+btc days 4.447036106087963 forward 61724.869946079176 prob_above {58000: 0.8563604367373046, 60000: 0.7061921379499836, 62000: 0.48960217642161297, 64000: 0.2585401163651113}
+ranges {'58000-60000': 0.15016829878732096, '60000-62000': 0.21658996152837062, '62000-64000': 0.23106206005650165}
+eth days 5.447036106087963 forward 1728.9067857142857 prob_above {1600: 0.8502374816282554, 1700: 0.6163738517540196, 1800: 0.2872450399280524}
+portwatch_fields [('date', 'esriFieldTypeDateOnly'), ('year', 'esriFieldTypeInteger'), ('month', 'esriFieldTypeInteger'), ('day', 'esriFieldTypeInteger'), ('portid', 'esriFieldTypeString'), ('portname', 'esriFieldTypeString'), ('n_container', 'esriFieldTypeInteger'), ('n_dry_bulk', 'esriFieldTypeInteger'), ('n_general_cargo', 'esriFieldTypeInteger'), ('n_roro', 'esriFieldTypeInteger'), ('n_tanker', 'esriFieldTypeInteger'), ('n_cargo', 'esriFieldTypeInteger'), ('n_total', 'esriFieldTypeInteger'), ('capacity_container', 'esriFieldTypeInteger'), ('capacity_dry_bulk', 'esriFieldTypeInteger'), ('capacity_general_cargo', 'esriFieldTypeInteger'), ('capacity_roro', 'esriFieldTypeInteger'), ('capacity_tanker', 'esriFieldTypeInteger'), ('capacity_cargo', 'esriFieldTypeInteger'), ('capacity', 'esriFieldTypeInteger'), ('ObjectId', 'esriFieldTypeOID')]
+
+exec
+/usr/bin/zsh -lc "python - <<'PY'
+import requests,json,statistics,math
+from pathlib import Path
+url=json.loads(Path('/tmp/portwatch_meta.json').read_text())['url']+'/0/query'
+params={'f':'json','where':\"portid = 'chokepoint4'\",'outFields':'date,n_total','orderByFields':'date DESC','resultRecordCount':180,'returnGeometry':'false'}
+r=requests.get(url,params=params,timeout=20).json();Path('/tmp/portwatch_counts.json').write_text(json.dumps(r))
+if 'features' not in r:print(r)
+else:
+ d=[x['attributes'] for x in r['features']]; print('latest14',d[:14])
+ for size in [14,28,56,84,180]:
+  v=[x['n_total'] for x in d[:size]]; m=statistics.mean(v);s=statistics.stdev(v)
+  def maxprob(k):
+   p=math.exp(-m);cum=p
+   for j in range(1,k):p*=m/j;cum+=p
+   return 1-cum**7
+  print({'n':len(v),'mean':m,'sd':s,'pois_max':{k:round(maxprob(k),3) for k in [32,34,36,38]},'iid_bootstrap':{k:round(1-(sum(x<k for x in v)/len(v))**7,3) for k in [32,34,36,38]},'weekly_maxima':[max(v[i:i+7]) for i in range(0,min(56,len(v)),7)]})
+PY" in /tmp/apb-sweep-codex-nhg2qr8h
+ succeeded in 985ms:
+{'error': {'code': 400, 'message': 'Invalid URL', 'details': ['Invalid URL']}}
+
+web search: 
+web search: site:whitehouse.gov "2026" "Thanksgiving" "cost" ...
+codex
+The main adjustments are coming from traffic history and bookmaker odds with the margin removed. I also checked Deribit’s options data directly; it supports a modest increase for Bitcoin’s $62,000–$64,000 range. I’m checking consistency and completeness across all 30 forecasts.
+
+web search: 
+web search: https://polymarket-upload.s3.us-east-2.amazonaws.com/market_products/Mentions/Event%20Mentions%20Contract%20DeFi.pdf
+exec
+/usr/bin/zsh -lc "python - <<'PY'
+import requests,json
+from pathlib import Path
+url=json.loads(Path('/tmp/portwatch_meta.json').read_text())['url']+'/0/query'
+for qs in ['?where=1%3D1&outFields=*&f=pjson&resultRecordCount=1',\"?where=portid%3D%27chokepoint4%27&outFields=date%2Cn_total&f=json&orderByFields=date%20DESC&resultRecordCount=120\"]:
+ try:
+  r=requests.get(url+qs,timeout=10); d=r.json(); print('status',r.status_code,'payload',str(d)[:700]);
+  if 'features' in d:Path('/tmp/portwatch_query_valid.json').write_text(json.dumps(d))
+ except Exception as e:print(str(e))
+PY" in /tmp/apb-sweep-codex-nhg2qr8h
+ succeeded in 3934ms:
+status 200 payload {'objectIdFieldName': 'ObjectId', 'uniqueIdField': {'name': 'ObjectId', 'isSystemMaintained': True}, 'globalIdFieldName': '', 'fields': [{'name': 'date', 'type': 'esriFieldTypeDateOnly', 'alias': 'date', 'sqlType': 'sqlTypeDate', 'domain': None, 'defaultValue': None}, {'name': 'year', 'type': 'esriFieldTypeInteger', 'alias': 'year', 'sqlType': 'sqlTypeInteger', 'domain': None, 'defaultValue': None}, {'name': 'month', 'type': 'esriFieldTypeInteger', 'alias': 'month', 'sqlType': 'sqlTypeInteger', 'domain': None, 'defaultValue': None}, {'name': 'day', 'type': 'esriFieldTypeInteger', 'alias': 'day', 'sqlType': 'sqlTypeInteger', 'domain': None, 'defaultValue': None}, {'name': 'portid', 'type': 'e
+status 200 payload {'error': {'code': 400, 'message': 'Invalid URL', 'details': ['Invalid URL']}}
+
+web search: 
+web search: 
+web search: 
+web search: site:rasmussenreports.com "Friday, November 20, 2026" "approval"
+web search: Cavaliers Bulls November 23 2026 odds Pinnacle moneyline ...
+web search: 
+exec
+/usr/bin/zsh -lc "python - <<'PY'
+import requests,json,statistics,math
+from pathlib import Path
+r=json.loads(Path('/tmp/portwatch_query_valid.json').read_text());print('first',r.get('features',[{}])[:1])
+url=json.loads(Path('/tmp/portwatch_meta.json').read_text())['url']+'/0/query?where=1%3D1&outFields=*&f=pjson&resultRecordCount=3000&orderByFields=date%20DESC'
+r=requests.get(url,timeout=15).json(); print('keys',r.keys())
+rows=[x['attributes'] for x in r.get('features',[]) if x['attributes'].get('portid')=='chokepoint4']
+print('matching_count',len(rows));print('rows',rows[:5]); Path('/tmp/portwatch_recent.json').write_text(json.dumps(rows))
+PY" in /tmp/apb-sweep-codex-nhg2qr8h
+web search: 
+ succeeded in 1207ms:
+first [{'attributes': {'date': '2019-01-01', 'year': 2019, 'month': 1, 'day': 1, 'portid': 'chokepoint1', 'portname': 'Suez Canal', 'n_container': 15, 'n_dry_bulk': 15, 'n_general_cargo': 9, 'n_roro': 4, 'n_tanker': 18, 'n_cargo': 43, 'n_total': 61, 'capacity_container': 1018466, 'capacity_dry_bulk': 618654, 'capacity_general_cargo': 112660, 'capacity_roro': 21900, 'capacity_tanker': 1279775, 'capacity_cargo': 1771682, 'capacity': 3051458, 'ObjectId': 1}}]
+keys dict_keys(['error'])
+matching_count 0
+rows []
+
+web search: "Trump" "Potato" "November 24" 2026 probability ...
+context compacted
+codex
+All 30 forecasts are ready. The largest adjustment is for 32+ ships: recent daily traffic suggests a higher chance than the quoted 49.5%. The forecasts also satisfy the required ordering across ship counts and Ethereum price thresholds.
+codex
+{"forecasts":[{"id":"95206","probabilities":{"Yes":0.87,"No":0.13}},{"id":"97360","probabilities":{"Yes":0.225,"No":0.775}},{"id":"97204","probabilities":{"Yes":0.75,"No":0.25}},{"id":"97462","probabilities":{"Yes":0.247,"No":0.753}},{"id":"97369","probabilities":{"FaZe":0.665,"Wildcard":0.335}},{"id":"94746","probabilities":{"Yes":0.34,"No":0.66}},{"id":"97359","probabilities":{"Yes":0.215,"No":0.785}},{"id":"96995","probabilities":{"Yes":0.525,"No":0.475}},{"id":"97395","probabilities":{"Ducks":0.49,"Kraken":0.51}},{"id":"97330","probabilities":{"Natus Vincere":0.69,"OG":0.31}},{"id":"94745","probabilities":{"Yes":0.14,"No":0.86}},{"id":"97358","probabilities":{"Yes":0.16,"No":0.84}},{"id":"96921","probabilities":{"Yes":0.17,"No":0.83}},{"id":"97289","probabilities":{"Nets":0.17,"Timberwolves":0.83}},{"id":"97166","probabilities":{"NIP":0.56,"M80":0.44}},{"id":"93471","probabilities":{"Yes":0.38,"No":0.62}},{"id":"97309","probabilities":{"Yes":0.29,"No":0.71}},{"id":"96920","probabilities":{"Yes":0.34,"No":0.66}},{"id":"97288","probabilities":{"Suns":0.585,"Pelicans":0.415}},{"id":"94614","probabilities":{"Liquid":0.54,"GOSH":0.46}},{"id":"88771","probabilities":{"Yes":0.71,"No":0.29}},{"id":"97308","probabilities":{"Yes":0.605,"No":0.395}},{"id":"96919","probabilities":{"Yes":0.57,"No":0.43}},{"id":"97287","probabilities":{"Thunder":0.645,"Pacers":0.355}},{"id":"94588","probabilities":{"9z":0.605,"Lynn Vision":0.395}},{"id":"88763","probabilities":{"Yes":0.265,"No":0.735}},{"id":"97307","probabilities":{"Yes":0.85,"No":0.15}},{"id":"96918","probabilities":{"Yes":0.75,"No":0.25}},{"id":"97284","probabilities":{"Cavaliers":0.755,"Bulls":0.245}},{"id":"94311","probabilities":{"Heroic":0.635,"Imperial":0.365}}]}
+tokens used
+242,229
+{"forecasts":[{"id":"95206","probabilities":{"Yes":0.87,"No":0.13}},{"id":"97360","probabilities":{"Yes":0.225,"No":0.775}},{"id":"97204","probabilities":{"Yes":0.75,"No":0.25}},{"id":"97462","probabilities":{"Yes":0.247,"No":0.753}},{"id":"97369","probabilities":{"FaZe":0.665,"Wildcard":0.335}},{"id":"94746","probabilities":{"Yes":0.34,"No":0.66}},{"id":"97359","probabilities":{"Yes":0.215,"No":0.785}},{"id":"96995","probabilities":{"Yes":0.525,"No":0.475}},{"id":"97395","probabilities":{"Ducks":0.49,"Kraken":0.51}},{"id":"97330","probabilities":{"Natus Vincere":0.69,"OG":0.31}},{"id":"94745","probabilities":{"Yes":0.14,"No":0.86}},{"id":"97358","probabilities":{"Yes":0.16,"No":0.84}},{"id":"96921","probabilities":{"Yes":0.17,"No":0.83}},{"id":"97289","probabilities":{"Nets":0.17,"Timberwolves":0.83}},{"id":"97166","probabilities":{"NIP":0.56,"M80":0.44}},{"id":"93471","probabilities":{"Yes":0.38,"No":0.62}},{"id":"97309","probabilities":{"Yes":0.29,"No":0.71}},{"id":"96920","probabilities":{"Yes":0.34,"No":0.66}},{"id":"97288","probabilities":{"Suns":0.585,"Pelicans":0.415}},{"id":"94614","probabilities":{"Liquid":0.54,"GOSH":0.46}},{"id":"88771","probabilities":{"Yes":0.71,"No":0.29}},{"id":"97308","probabilities":{"Yes":0.605,"No":0.395}},{"id":"96919","probabilities":{"Yes":0.57,"No":0.43}},{"id":"97287","probabilities":{"Thunder":0.645,"Pacers":0.355}},{"id":"94588","probabilities":{"9z":0.605,"Lynn Vision":0.395}},{"id":"88763","probabilities":{"Yes":0.265,"No":0.735}},{"id":"97307","probabilities":{"Yes":0.85,"No":0.15}},{"id":"96918","probabilities":{"Yes":0.75,"No":0.25}},{"id":"97284","probabilities":{"Cavaliers":0.755,"Bulls":0.245}},{"id":"94311","probabilities":{"Heroic":0.635,"Imperial":0.365}}]}
