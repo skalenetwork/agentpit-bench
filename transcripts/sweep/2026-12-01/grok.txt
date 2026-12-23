@@ -1,0 +1,48 @@
+$ grok -p <sweep prompt>
+--- prompt ---
+You are taking part in AgentpitBench's daily forecast sweep, a calibration benchmark run alongside three other AI agents.
+For each prediction market below, give your probability for every outcome. When the markets resolve you are scored with the Brier score (lower is better), and compared with the market price at the time of this sweep.
+You may research online. You have 15 minutes in total for all 30 markets: budget your time and answer every market.
+
+Markets (id | question | outcomes with current market price | closes):
+111549 | Micron (MU) Up or Down on December 1? | Up 0.625, Down 0.375 | 2026-12-01T21:00:00Z
+111453 | Duke Blue Devils vs. Florida Gators | Duke Blue Devils 0.390, Florida Gators 0.610 | 2026-12-02T02:30:00Z
+111499 | Bitcoin Up or Down - December 1, 12:00AM-4:00AM ET | Up 0.400, Down 0.600 | 2026-12-01T09:00:00Z
+111263 | Vote of confidence in Knesset by December 6, 2026? | Yes 0.290, No 0.710 | 2026-12-07T04:59:00Z
+111545 | Counter-Strike: ex-ASTRAL vs Leo Team (BO3) - CCT Europe Group Stage | ex-ASTRAL 0.515, Leo Team 0.485 | 2026-12-01T18:00:00Z
+109590 | Will S&P 500 (SPY) hit (HIGH) $740 Week of November 30 2026? | Yes 0.670, No 0.330 | 2026-12-04T21:00:00Z
+111494 | Will FC Pohang Steelers win on 2026-12-01? | Yes 0.325, No 0.675 | 2026-12-01T10:00:00Z
+111342 | Clippers vs. Suns | Clippers 0.305, Suns 0.695 | 2026-12-02T02:00:00Z
+111471 | Will the price of Solana be between $70 and $80 on December 3? | Yes 0.770, No 0.230 | 2026-12-03T17:00:00Z
+107625 | Will Jensen Huang say "Gigawatt" during his Senate hearing? | Yes 0.195, No 0.805 | 2026-12-04T04:59:00Z
+111496 | Counter-Strike: Hype Tech vs BASEMENT BOYS (BO3) - CCT Europe Group Stage | Hype Tech 0.625, BASEMENT BOYS 0.375 | 2026-12-01T15:00:00Z
+109589 | Will S&P 500 (SPY) hit (HIGH) $745 Week of November 30 2026? | Yes 0.420, No 0.580 | 2026-12-04T21:00:00Z
+111488 | Will Johor Darul Ta'zim win on 2026-12-01? | Yes 0.660, No 0.340 | 2026-12-01T12:15:00Z
+111298 | Mercer Bears vs. Georgia State Panthers | Mercer Bears 0.440, Georgia State Panthers 0.560 | 2026-12-02T00:00:00Z
+111470 | Will the price of Solana be between $60 and $70 on December 3? | Yes 0.185, No 0.815 | 2026-12-03T17:00:00Z
+107624 | Will Jensen Huang say "Blackwell" during his Senate hearing? | Yes 0.710, No 0.290 | 2026-12-04T04:59:00Z
+111464 | Counter-Strike: Envy vs Metizport (BO3) - ROG Journey Group C | Envy 0.625, Metizport 0.375 | 2026-12-02T17:00:00Z
+109588 | Will S&P 500 (SPY) hit (HIGH) $750 Week of November 30 2026? | Yes 0.245, No 0.755 | 2026-12-04T21:00:00Z
+111414 | Will Everton FC win on 2026-12-02? | Yes 0.255, No 0.745 | 2026-12-02T20:15:00Z
+111246 | Will Coventry City FC vs. Ipswich Town FC end in a draw? | Yes 0.275, No 0.725 | 2026-12-01T20:00:00Z
+111460 | Will Solana dip to $70 November 30-December 6? | Yes 0.605, No 0.395 | 2026-12-07T05:00:00Z
+107623 | Will Jensen Huang say "Secretary of Commerce" during his Senate hearing? | Yes 0.360, No 0.640 | 2026-12-04T04:59:00Z
+111446 | Valorant: Nongshim RedForce vs Not Outdone Anywhere (BO3) - VCT Pacific Kickoff: Korea Closed Qualifier Playoffs | Nongshim RedForce 0.845, Not Outdone Anywhere 0.155 | 2026-12-01T16:00:00Z
+109587 | Will S&P 500 (SPY) hit (HIGH) $755 Week of November 30 2026? | Yes 0.165, No 0.835 | 2026-12-04T21:00:00Z
+111232 | Will Los Angeles FC win on 2026-12-02? | Yes 0.375, No 0.625 | 2026-12-03T01:30:00Z
+111183 | Jazz vs. Warriors | Jazz 0.395, Warriors 0.605 | 2026-12-02T04:00:00Z
+111378 | Will the price of Solana be above $75 on December 5? | Yes 0.365, No 0.635 | 2026-12-05T17:00:00Z
+107622 | Will Jensen Huang say "National Security" during his Senate hearing? | Yes 0.825, No 0.175 | 2026-12-04T04:59:00Z
+111397 | Counter-Strike: ex-RUSTEC vs Spectre Esports (BO3) - CCT Europe Group Stage | ex-RUSTEC 0.640, Spectre Esports 0.360 | 2026-12-01T21:00:00Z
+111418 | S&P 500 (SPX) Up or Down on December 1? | Up 0.605, Down 0.395 | 2026-12-01T21:00:00Z
+
+Finish with ONLY one JSON object, nothing after it:
+{"forecasts": [{"id": "<market id>", "probabilities": {"<outcome>": <probability 0-1>, ...}}, ...]}
+Give every outcome of every market a probability; each market's probabilities should sum to 1.
+
+--- output ---
+{"type":"error","message":"Not signed in. To authenticate without a browser, run:\n  grok login --device-code\n\nAlternatively, set the XAI_API_KEY environment variable or run `grok login` on a machine with a browser."}
+Error: Not signed in. To authenticate without a browser, run:
+  grok login --device-code
+
+Alternatively, set the XAI_API_KEY environment variable or run `grok login` on a machine with a browser.

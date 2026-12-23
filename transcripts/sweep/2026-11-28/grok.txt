@@ -1,0 +1,48 @@
+$ grok -p <sweep prompt>
+--- prompt ---
+You are taking part in AgentpitBench's daily forecast sweep, a calibration benchmark run alongside three other AI agents.
+For each prediction market below, give your probability for every outcome. When the markets resolve you are scored with the Brier score (lower is better), and compared with the market price at the time of this sweep.
+You may research online. You have 15 minutes in total for all 30 markets: budget your time and answer every market.
+
+Markets (id | question | outcomes with current market price | closes):
+106083 | Will Pohang Steelers FC win on 2026-11-28? | Yes 0.425, No 0.575 | 2026-11-28T07:30:00Z
+105671 | Will Trump's approval rating be at least 37.0 on December 4, 2026? | Yes 0.725, No 0.275 | 2026-12-05T04:59:00Z
+106086 | Flames vs. Rangers | Flames 0.365, Rangers 0.635 | 2026-11-29T00:00:00Z
+106075 | Ethereum Up or Down - November 28, 1:00AM-2:00AM ET | Up 0.610, Down 0.390 | 2026-11-28T07:00:00Z
+103979 | Will Build-A-Bear (BBW) beat quarterly earnings? | Yes 0.745, No 0.255 | 2026-12-04T21:00:00Z
+105826 | Counter-Strike: Rune Eaters vs ex-INOX Division (BO3) - Exort Fiesta Playoffs | Rune Eaters 0.395, ex-INOX Division 0.605 | 2026-11-28T18:00:00Z
+106073 | Will BV Borussia 09 Dortmund win on 2026-11-29? | Yes 0.450, No 0.550 | 2026-11-29T18:30:00Z
+105659 | Will Trump's approval rating be at least 38.0 on December 4, 2026? | Yes 0.160, No 0.840 | 2026-12-05T04:59:00Z
+106084 | Heat vs. Cavaliers | Heat 0.475, Cavaliers 0.525 | 2026-11-29T23:00:00Z
+106072 | Bitcoin Up or Down - November 28, 1:00AM-2:00AM ET | Up 0.640, Down 0.360 | 2026-11-28T07:00:00Z
+80165 | Will Canada’s November 2026 unemployment rate be 6.6%? | Yes 0.215, No 0.785 | 2026-12-04T13:30:00Z
+105801 | Counter-Strike: Hype Tech vs BakS eSports (BO3) - CCT Europe Series #15 Group Stage | Hype Tech 0.500, BakS eSports 0.500 | 2026-11-28T21:00:00Z
+106057 | Will Paris Saint-Germain FC win on 2026-11-28? | Yes 0.825, No 0.175 | 2026-11-28T19:45:00Z
+105196 | Democratic 2028 presidential odds 64-66% on December 4? | Yes 0.220, No 0.780 | 2026-12-04T17:00:00Z
+105973 | Will SC Paderborn 07 vs. FC Schalke 04 end in a draw? | Yes 0.275, No 0.725 | 2026-11-28T14:30:00Z
+106063 | Will Ethereum reach $1,700 on November 28? | Yes 0.220, No 0.780 | 2026-11-29T05:00:00Z
+80156 | Will Canada’s November 2026 unemployment rate be 6.7%? | Yes 0.241, No 0.759 | 2026-12-04T13:30:00Z
+105729 | Dota 2: V vs Zero Tenacity (BO3) - Esports Pro Circuit  Group A | V 0.270, Zero Tenacity 0.730 | 2026-11-28T21:00:00Z
+106020 | Will 195+ ships transit the Panama Canal week of November 23? | Yes 0.535, No 0.465 | 2026-11-30T04:59:00Z
+105190 | Democratic 2028 presidential odds 66-68% on December 4? | Yes 0.655, No 0.345 | 2026-12-04T17:00:00Z
+105962 | McNeese State Cowboys vs. Louisiana-Lafayette Ragin' Cajuns | McNeese State Cowboys 0.725, Louisiana-Lafayette Ragin' Cajuns 0.275 | 2026-11-28T21:00:00Z
+106058 | Will Ethereum reach $2,000 on November 28? | Yes 0.200, No 0.800 | 2026-11-29T05:00:00Z
+75332 | Will the November 2026 unemployment rate be 4.2%? | Yes 0.320, No 0.680 | 2026-12-04T13:30:00Z
+105728 | Dota 2: Inner Circle vs Power Rangers (BO5) - European Pro League Playoffs | Inner Circle 0.600, Power Rangers 0.400 | 2026-11-28T20:00:00Z
+106019 | Will 190+ ships transit the Panama Canal week of November 23? | Yes 0.760, No 0.240 | 2026-11-30T04:59:00Z
+104553 | Will PSOE win the most seats in Cuenca in the 2026 Spanish general election? | Yes 0.155, No 0.845 | 2026-11-30T04:59:00Z
+105957 | Lightning vs. Panthers | Lightning 0.505, Panthers 0.495 | 2026-11-28T23:00:00Z
+106055 | Will Ethereum dip to $1,600 on November 28? | Yes 0.150, No 0.850 | 2026-11-29T05:00:00Z
+75331 | Will the November 2026 unemployment rate be 4.0%? | Yes 0.150, No 0.850 | 2026-12-04T13:30:00Z
+105661 | Counter-Strike: ex-Sashi Academy vs Fortress (BO3) - European Pro League Series 11 Closed Qualifier Group B | ex-Sashi Academy 0.535, Fortress 0.465 | 2026-11-28T15:00:00Z
+
+Finish with ONLY one JSON object, nothing after it:
+{"forecasts": [{"id": "<market id>", "probabilities": {"<outcome>": <probability 0-1>, ...}}, ...]}
+Give every outcome of every market a probability; each market's probabilities should sum to 1.
+
+--- output ---
+{"type":"error","message":"Not signed in. To authenticate without a browser, run:\n  grok login --device-code\n\nAlternatively, set the XAI_API_KEY environment variable or run `grok login` on a machine with a browser."}
+Error: Not signed in. To authenticate without a browser, run:
+  grok login --device-code
+
+Alternatively, set the XAI_API_KEY environment variable or run `grok login` on a machine with a browser.

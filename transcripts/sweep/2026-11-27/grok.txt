@@ -1,0 +1,48 @@
+$ grok -p <sweep prompt>
+--- prompt ---
+You are taking part in AgentpitBench's daily forecast sweep, a calibration benchmark run alongside three other AI agents.
+For each prediction market below, give your probability for every outcome. When the markets resolve you are scored with the Brier score (lower is better), and compared with the market price at the time of this sweep.
+You may research online. You have 15 minutes in total for all 30 markets: budget your time and answer every market.
+
+Markets (id | question | outcomes with current market price | closes):
+104340 | Will Macarthur FC win on 2026-11-27? | Yes 0.335, No 0.665 | 2026-11-27T08:40:00Z
+103608 | Will EH Bildu win exactly 8 seats in the 2026 Spanish general election? | Yes 0.190, No 0.810 | 2026-11-30T04:59:00Z
+104413 | Lakers vs. Grizzlies | Lakers 0.580, Grizzlies 0.420 | 2026-11-29T21:00:00Z
+104411 | Bitcoin Up or Down - November 27, 1:00AM-2:00AM ET | Up 0.695, Down 0.305 | 2026-11-27T07:00:00Z
+104384 | Counter-Strike: MOUZ NXT vs MASONIC (BO3) - CCT Europe Closed Qualifier: Series #16 Group C | MOUZ NXT 0.630, MASONIC 0.370 | 2026-11-27T15:00:00Z
+103288 | Will Cracker Barrel (CBRL) beat quarterly earnings? | Yes 0.845, No 0.155 | 2026-12-02T14:00:00Z
+104282 | Will Melbourne City FC win on 2026-11-27? | Yes 0.415, No 0.585 | 2026-11-27T08:40:00Z
+103607 | Will EH Bildu win exactly 6 seats in the 2026 Spanish general election? | Yes 0.165, No 0.835 | 2026-11-30T04:59:00Z
+104331 | Pacers vs. Bulls | Pacers 0.445, Bulls 0.555 | 2026-11-29T01:00:00Z
+104375 | Will Bitcoin dip to $60,000 on November 27? | Yes 0.225, No 0.775 | 2026-11-28T05:00:00Z
+104342 | Counter-Strike: M80 vs 100 Thieves - Map 1 Winner | M80 0.365, 100 Thieves 0.635 | 2026-11-27T17:00:00Z
+61652 | Will Canada's GDP growth rate MoM in September 2026 be between -0.2% and -0.1%? | Yes 0.515, No 0.485 | 2026-11-30T12:30:00Z
+104182 | Will RCD Mallorca win on 2026-11-29? | Yes 0.395, No 0.605 | 2026-11-29T15:15:00Z
+103603 | Will EH Bildu win exactly 7 seats in the 2026 Spanish general election? | Yes 0.405, No 0.595 | 2026-11-30T04:59:00Z
+104313 | Wichita State Shockers vs. Kentucky Wildcats | Wichita State Shockers 0.395, Kentucky Wildcats 0.605 | 2026-11-28T02:00:00Z
+104374 | Bitcoin Up or Down - November 27, 12:00AM-4:00AM ET | Up 0.805, Down 0.195 | 2026-11-27T09:00:00Z
+104319 | Counter-Strike: Imperial vs Wildcard - Map 1 Winner | Imperial 0.535, Wildcard 0.465 | 2026-11-27T14:30:00Z
+9402 | Will Brazil's Q3 2026 GDP growth rate (QoQ) be between 0.3% and 0.5%? | Yes 0.154, No 0.846 | 2026-12-02T00:00:00Z
+104147 | Will Coritiba FBC win on 2026-11-29? | Yes 0.220, No 0.780 | 2026-11-29T19:00:00Z
+102201 | Will Trump's approval rating be between 37.5 and 37.9 on November 27, 2026? | Yes 0.845, No 0.155 | 2026-11-28T04:59:00Z
+104312 | South Alabama Jaguars vs. Fresno State Bulldogs | South Alabama Jaguars 0.515, Fresno State Bulldogs 0.485 | 2026-11-27T19:00:00Z
+104364 | Will Bitcoin dip to $61,000 on November 27? | Yes 0.555, No 0.445 | 2026-11-28T05:00:00Z
+104199 | Valorant: Bonkers vs MeatZn (BO3) - VCT Pacific Kickoff: Oceania - Qualifier Playoffs | Bonkers 0.810, MeatZn 0.190 | 2026-11-27T14:00:00Z
+9401 | Will Brazil's Q3 2026 GDP growth rate (QoQ) be between -0.3% and -0.1%? | Yes 0.425, No 0.575 | 2026-12-02T00:00:00Z
+104145 | Will Paris FC win on 2026-11-27? | Yes 0.445, No 0.555 | 2026-11-27T19:45:00Z
+98234 | Will BNG win 4 or more seats in the 2026 Spanish general election? | Yes 0.185, No 0.815 | 2026-11-30T04:59:00Z
+104244 | Maple Leafs vs. Bruins | Maple Leafs 0.405, Bruins 0.595 | 2026-11-27T18:00:00Z
+104362 | Will Bitcoin reach $63,000 on November 27? | Yes 0.485, No 0.515 | 2026-11-28T05:00:00Z
+104189 | Counter-Strike: Lir vs Drama eSports (BO3) - CCT Europe Series #15 Group Stage | Lir 0.455, Drama eSports 0.545 | 2026-11-27T18:00:00Z
+9400 | Will Brazil's Q3 2026 GDP growth rate (QoQ) be less than -0.3%? | Yes 0.185, No 0.815 | 2026-12-02T00:00:00Z
+
+Finish with ONLY one JSON object, nothing after it:
+{"forecasts": [{"id": "<market id>", "probabilities": {"<outcome>": <probability 0-1>, ...}}, ...]}
+Give every outcome of every market a probability; each market's probabilities should sum to 1.
+
+--- output ---
+{"type":"error","message":"Not signed in. To authenticate without a browser, run:\n  grok login --device-code\n\nAlternatively, set the XAI_API_KEY environment variable or run `grok login` on a machine with a browser."}
+Error: Not signed in. To authenticate without a browser, run:
+  grok login --device-code
+
+Alternatively, set the XAI_API_KEY environment variable or run `grok login` on a machine with a browser.

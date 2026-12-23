@@ -1,0 +1,424 @@
+$ codex exec <sweep prompt>
+--- prompt ---
+You are taking part in AgentpitBench's daily forecast sweep, a calibration benchmark run alongside three other AI agents.
+For each prediction market below, give your probability for every outcome. When the markets resolve you are scored with the Brier score (lower is better), and compared with the market price at the time of this sweep.
+You may research online. You have 15 minutes in total for all 30 markets: budget your time and answer every market.
+
+Markets (id | question | outcomes with current market price | closes):
+109585 | Will Cruzeiro EC win on 2026-12-02? | Yes 0.405, No 0.595 | 2026-12-03T00:30:00Z
+109808 | Will Solana dip to $70 on November 30? | Yes 0.590, No 0.410 | 2026-12-01T05:00:00Z
+109781 | Will US Lecce vs. Atalanta BC end in a draw? | Yes 0.255, No 0.745 | 2026-11-30T17:30:00Z
+107816 | Will Trump say "Israel" during his Reagan National Defense Forum keynote? | Yes 0.720, No 0.280 | 2026-12-05T04:59:00Z
+109794 | Counter-Strike: THE ONE vs Nemiga - Map 2 Winner | THE ONE 0.465, Nemiga 0.535 | 2026-11-30T12:00:00Z
+109595 | Will S&P 500 (SPY) hit (LOW) $705 Week of November 30 2026? | Yes 0.190, No 0.810 | 2026-12-04T21:00:00Z
+109508 | Will Botafogo FR win on 2026-12-02? | Yes 0.235, No 0.765 | 2026-12-03T00:30:00Z
+109807 | Will Solana reach $75 on November 30? | Yes 0.290, No 0.710 | 2026-12-01T05:00:00Z
+109692 | Will RCD Espanyol de Barcelona vs. Getafe CF end in a draw? | Yes 0.295, No 0.705 | 2026-11-30T20:00:00Z
+107815 | Will Trump say "Greenland" during his Reagan National Defense Forum keynote? | Yes 0.630, No 0.370 | 2026-12-05T04:59:00Z
+109790 | Dota 2: 4ikibamboni vs Amaru Gaming (BO3) - Esports Pro Circuit  Group A | 4ikibamboni 0.475, Amaru Gaming 0.525 | 2026-11-30T21:00:00Z
+109594 | Will S&P 500 (SPY) hit (LOW) $710 Week of November 30 2026? | Yes 0.265, No 0.735 | 2026-12-04T21:00:00Z
+109492 | Will Brighton & Hove Albion FC win on 2026-12-02? | Yes 0.285, No 0.715 | 2026-12-02T20:15:00Z
+109791 | Bitcoin Up or Down - November 30, 1:00AM-2:00AM ET | Up 0.390, Down 0.610 | 2026-11-30T07:00:00Z
+109632 | Canucks vs. Capitals | Canucks 0.265, Capitals 0.735 | 2026-12-02T00:00:00Z
+107814 | Will Trump say "Communist" during his Reagan National Defense Forum keynote? | Yes 0.440, No 0.560 | 2026-12-05T04:59:00Z
+109687 | Counter-Strike: THE ONE vs Nemiga - Map 1 Winner | THE ONE 0.415, Nemiga 0.585 | 2026-11-30T12:00:00Z
+109593 | Will S&P 500 (SPY) hit (LOW) $715 Week of November 30 2026? | Yes 0.345, No 0.655 | 2026-12-04T21:00:00Z
+109481 | Will CA Mineiro win on 2026-12-02? | Yes 0.245, No 0.755 | 2026-12-03T00:30:00Z
+109776 | Will Bitcoin dip to $56,000 November 30-December 6? | Yes 0.375, No 0.625 | 2026-12-07T05:00:00Z
+109627 | Stars vs. Kraken | Stars 0.585, Kraken 0.415 | 2026-12-02T02:40:00Z
+107813 | Will Trump say "Dictator" during his Reagan National Defense Forum keynote? | Yes 0.515, No 0.485 | 2026-12-05T04:59:00Z
+109604 | Counter-Strike: aimclub vs XMETA (BO3) - CCT Europe Series #15 Group Stage | aimclub 0.420, XMETA 0.580 | 2026-11-30T15:00:00Z
+109592 | Will S&P 500 (SPY) hit (LOW) $720 Week of November 30 2026? | Yes 0.485, No 0.515 | 2026-12-04T21:00:00Z
+109474 | Will Santos FC win on 2026-12-02? | Yes 0.520, No 0.480 | 2026-12-03T00:30:00Z
+109769 | Bitcoin Up or Down - November 30, 12:00AM-4:00AM ET | Up 0.210, Down 0.790 | 2026-11-30T09:00:00Z
+109606 | Celtics vs. Mavericks | Celtics 0.565, Mavericks 0.435 | 2026-12-01T01:00:00Z
+107811 | Will Trump say "Golden Dome" during his Reagan National Defense Forum keynote? | Yes 0.610, No 0.390 | 2026-12-05T04:59:00Z
+109408 | Valorant: Team Envy vs Wildcard (BO3) - VCT Americas Kickoff: North America Qualifier Playoffs | Team Envy 0.635, Wildcard 0.365 | 2026-12-02T06:30:00Z
+109591 | Will S&P 500 (SPY) hit (LOW) $725 Week of November 30 2026? | Yes 0.665, No 0.335 | 2026-12-04T21:00:00Z
+
+Finish with ONLY one JSON object, nothing after it:
+{"forecasts": [{"id": "<market id>", "probabilities": {"<outcome>": <probability 0-1>, ...}}, ...]}
+Give every outcome of every market a probability; each market's probabilities should sum to 1.
+
+--- output ---
+WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir "/tmp" (codex_home: AbsolutePathBuf("/tmp/apbh-codex-i5hdqt8q/.codex"))
+Reading additional input from stdin...
+OpenAI Codex v0.161.0
+--------
+workdir: /tmp/apb-sweep-codex-fdb2yohh
+model: gpt-6-astra
+provider: openai
+approval: never
+sandbox: danger-full-access
+reasoning effort: max
+reasoning summaries: none
+session id: 01a22b1f-b023-7971-8068-a6938b88c83d
+--------
+user
+You are taking part in AgentpitBench's daily forecast sweep, a calibration benchmark run alongside three other AI agents.
+For each prediction market below, give your probability for every outcome. When the markets resolve you are scored with the Brier score (lower is better), and compared with the market price at the time of this sweep.
+You may research online. You have 15 minutes in total for all 30 markets: budget your time and answer every market.
+
+Markets (id | question | outcomes with current market price | closes):
+109585 | Will Cruzeiro EC win on 2026-12-02? | Yes 0.405, No 0.595 | 2026-12-03T00:30:00Z
+109808 | Will Solana dip to $70 on November 30? | Yes 0.590, No 0.410 | 2026-12-01T05:00:00Z
+109781 | Will US Lecce vs. Atalanta BC end in a draw? | Yes 0.255, No 0.745 | 2026-11-30T17:30:00Z
+107816 | Will Trump say "Israel" during his Reagan National Defense Forum keynote? | Yes 0.720, No 0.280 | 2026-12-05T04:59:00Z
+109794 | Counter-Strike: THE ONE vs Nemiga - Map 2 Winner | THE ONE 0.465, Nemiga 0.535 | 2026-11-30T12:00:00Z
+109595 | Will S&P 500 (SPY) hit (LOW) $705 Week of November 30 2026? | Yes 0.190, No 0.810 | 2026-12-04T21:00:00Z
+109508 | Will Botafogo FR win on 2026-12-02? | Yes 0.235, No 0.765 | 2026-12-03T00:30:00Z
+109807 | Will Solana reach $75 on November 30? | Yes 0.290, No 0.710 | 2026-12-01T05:00:00Z
+109692 | Will RCD Espanyol de Barcelona vs. Getafe CF end in a draw? | Yes 0.295, No 0.705 | 2026-11-30T20:00:00Z
+107815 | Will Trump say "Greenland" during his Reagan National Defense Forum keynote? | Yes 0.630, No 0.370 | 2026-12-05T04:59:00Z
+109790 | Dota 2: 4ikibamboni vs Amaru Gaming (BO3) - Esports Pro Circuit  Group A | 4ikibamboni 0.475, Amaru Gaming 0.525 | 2026-11-30T21:00:00Z
+109594 | Will S&P 500 (SPY) hit (LOW) $710 Week of November 30 2026? | Yes 0.265, No 0.735 | 2026-12-04T21:00:00Z
+109492 | Will Brighton & Hove Albion FC win on 2026-12-02? | Yes 0.285, No 0.715 | 2026-12-02T20:15:00Z
+109791 | Bitcoin Up or Down - November 30, 1:00AM-2:00AM ET | Up 0.390, Down 0.610 | 2026-11-30T07:00:00Z
+109632 | Canucks vs. Capitals | Canucks 0.265, Capitals 0.735 | 2026-12-02T00:00:00Z
+107814 | Will Trump say "Communist" during his Reagan National Defense Forum keynote? | Yes 0.440, No 0.560 | 2026-12-05T04:59:00Z
+109687 | Counter-Strike: THE ONE vs Nemiga - Map 1 Winner | THE ONE 0.415, Nemiga 0.585 | 2026-11-30T12:00:00Z
+109593 | Will S&P 500 (SPY) hit (LOW) $715 Week of November 30 2026? | Yes 0.345, No 0.655 | 2026-12-04T21:00:00Z
+109481 | Will CA Mineiro win on 2026-12-02? | Yes 0.245, No 0.755 | 2026-12-03T00:30:00Z
+109776 | Will Bitcoin dip to $56,000 November 30-December 6? | Yes 0.375, No 0.625 | 2026-12-07T05:00:00Z
+109627 | Stars vs. Kraken | Stars 0.585, Kraken 0.415 | 2026-12-02T02:40:00Z
+107813 | Will Trump say "Dictator" during his Reagan National Defense Forum keynote? | Yes 0.515, No 0.485 | 2026-12-05T04:59:00Z
+109604 | Counter-Strike: aimclub vs XMETA (BO3) - CCT Europe Series #15 Group Stage | aimclub 0.420, XMETA 0.580 | 2026-11-30T15:00:00Z
+109592 | Will S&P 500 (SPY) hit (LOW) $720 Week of November 30 2026? | Yes 0.485, No 0.515 | 2026-12-04T21:00:00Z
+109474 | Will Santos FC win on 2026-12-02? | Yes 0.520, No 0.480 | 2026-12-03T00:30:00Z
+109769 | Bitcoin Up or Down - November 30, 12:00AM-4:00AM ET | Up 0.210, Down 0.790 | 2026-11-30T09:00:00Z
+109606 | Celtics vs. Mavericks | Celtics 0.565, Mavericks 0.435 | 2026-12-01T01:00:00Z
+107811 | Will Trump say "Golden Dome" during his Reagan National Defense Forum keynote? | Yes 0.610, No 0.390 | 2026-12-05T04:59:00Z
+109408 | Valorant: Team Envy vs Wildcard (BO3) - VCT Americas Kickoff: North America Qualifier Playoffs | Team Envy 0.635, Wildcard 0.365 | 2026-12-02T06:30:00Z
+109591 | Will S&P 500 (SPY) hit (LOW) $725 Week of November 30 2026? | Yes 0.665, No 0.335 | 2026-12-04T21:00:00Z
+
+Finish with ONLY one JSON object, nothing after it:
+{"forecasts": [{"id": "<market id>", "probabilities": {"<outcome>": <probability 0-1>, ...}}, ...]}
+Give every outcome of every market a probability; each market's probabilities should sum to 1.
+
+codex
+I’ll check the available prices, fixtures, and event context, using the supplied market prices as the starting point for all 30 forecasts.
+
+web search: 
+exec
+/usr/bin/zsh -lc pwd in /tmp/apb-sweep-codex-fdb2yohh
+ succeeded in 0ms:
+/tmp/apb-sweep-codex-fdb2yohh
+
+web search: November 30 2026 SPY Solana Bitcoin price ...
+web search: 
+web search: 
+web search: 
+web search: 
+web search: Bitcoin price November 30 2026 06:00 UTC 59000 ...
+web search: Cruzeiro December 2 2026 odds opponent ...
+web search: Brighton December 2 2026 odds ...
+web search: THE ONE Nemiga November 30 2026 map 1 map 2 odds ...
+codex
+Several sports prices differ from the bookmaker quotes I found. I’m checking fixture details and quote timestamps before adjusting the forecasts, and treating the short Bitcoin windows separately because they are already underway.
+
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: Canucks Capitals December 1 2026 moneyline odds ...
+web search: Atletico Mineiro 2 dezembro 2026 odds Sao Paulo ...
+web search: Brighton December 2 2026 betting odds Premier League
+web search: 
+web search: 
+web search: 
+web search: 
+web search: Celtics Mavericks November 30 2026 moneyline odds injury report
+web search: Trump November 2026 Greenland Golden Dome defense speech ...
+web search: "Atletico Mineiro" "December 2" "2026" odds ...
+web search: "4ikibamboni" "Amaru" "2026" "30" odds ...
+web search: 
+web search: 
+web search: 
+exec
+/usr/bin/zsh -lc "python - <<'PY'
+import urllib.request,json,datetime
+urls=['https://api.coinbase.com/v2/prices/BTC-USD/spot','https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=60','https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1h&limit=8']
+for u in urls:
+ try:
+  r=json.load(urllib.request.urlopen(u,timeout=10))
+  if isinstance(r,list):
+   r=r[:10]
+  print(u,json.dumps(r))
+ except Exception as e: print(u,str(e))
+PY" in /tmp/apb-sweep-codex-fdb2yohh
+ succeeded in 429ms:
+https://api.coinbase.com/v2/prices/BTC-USD/spot {"data": {"amount": "59999.615", "base": "BTC", "currency": "USD"}}
+https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=60 HTTP Error 403: Forbidden
+https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1h&limit=8 [[1795993200000, "70.52000000", "71.49000000", "69.74000000", "71.39000000", "139321.55900000", 1795996799999, "9842463.48199000", 36739, "68572.13200000", "4846299.20777000", "0"], [1795996800000, "71.39000000", "71.62000000", "71.17000000", "71.50000000", "50437.81000000", 1796000399999, "3601451.84182000", 19516, "26124.75500000", "1865357.66530000", "0"], [1796000400000, "71.49000000", "72.00000000", "70.77000000", "71.29000000", "89623.62000000", 1796003999999, "6401676.21795000", 26485, "44985.69500000", "3215473.91047000", "0"], [1796004000000, "71.30000000", "72.05000000", "71.05000000", "71.85000000", "78667.96500000", 1796007599999, "5635279.67643000", 22119, "44524.99300000", "3189437.16992000", "0"], [1796007600000, "71.84000000", "72.34000000", "71.77000000", "72.00000000", "66537.66700000", 1796011199999, "4793408.69037000", 16632, "33638.78800000", "2423915.44964000", "0"], [1796011200000, "72.01000000", "72.12000000", "71.72000000", "71.96000000", "46225.59400000", 1796014799999, "3324375.61283000", 10182, "23139.12800000", "1663839.06861000", "0"], [1796014800000, "71.95000000", "72.34000000", "71.73000000", "71.83000000", "53828.32000000", 1796018399999, "3873344.27682000", 12572, "19164.81700000", "1379616.18300000", "0"], [1796018400000, "71.84000000", "71.87000000", "71.53000000", "71.80000000", "13643.07400000", 1796021999999, "978103.57740000", 4735, "6646.85300000", "476615.30243000", "0"]]
+
+web search: "SPY" "hit (LOW)" "$725" "November 30" ...
+web search: "SPY" "November 30, 2026" "futures" ...
+web search: site.whitehouse.gov "2026/11" "Golden Dome" ...
+exec
+/usr/bin/zsh -lc "python - <<'PY'
+import urllib.request,json,datetime,concurrent.futures,math,statistics
+qs={
+'BTC_ticker':'https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT',
+'SOL_ticker':'https://api.binance.com/api/v3/ticker/price?symbol=SOLUSDT',
+'BTC_1h':'https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=36',
+'BTC_1m':'https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1m&startTime=1796014800000&limit=120',
+'SOL_daily':'https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1d&limit=31',
+'BTC_daily':'https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=31',
+'btc_market':'https://gamma-api.polymarket.com/events?slug=btc-updown-1h-1796018400',
+'spy_chart':'https://query1.finance.yahoo.com/v8/finance/chart/SPY?interval=1d&range=1mo',
+'es_chart':'https://query1.finance.yahoo.com/v8/finance/chart/ES=F?interval=5m&range=1d',
+}
+def f(k,u):
+ try:
+  req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+  r=json.load(urllib.request.urlopen(req,timeout=15))
+  if k.endswith('daily') or k.startswith('BTC_1'):
+   candles=r
+   ret=[math.log(float(y[4])/float(x[4])) for x,y in zip(candles[:-2],candles[1:-1])]
+   summary={'volatility':statistics.stdev(ret),'mean_log_return':statistics.mean(ret),'n':len(ret)} if len(ret)>1 else {}
+   take=candles[-8:] if k=='BTC_1h' else candles
+   if k=='BTC_1m':take=[c for c in candles if c[0] in [1796014800000,1796018400000]]+candles[-5:]
+   summary['candles']=[{'utc':datetime.datetime.fromtimestamp(c[0]/1000,datetime.timezone.utc).isoformat(),'o':c[1],'h':c[2],'l':c[3],'c':c[4]} for c in take]
+   r=summary
+  elif k=='btc_market':
+   r=[{'title':e.get('title'),'startDate':e.get('startDate'),'endDate':e.get('endDate'),'description':e.get('description'),'markets':[{'question':m.get('question'),'outcomePrices':m.get('outcomePrices'),'bestBid':m.get('bestBid'),'bestAsk':m.get('bestAsk'),'description':m.get('description')} for m in e.get('markets',[])]} for e in r]
+  elif k.endswith('chart'):
+   res=r['chart']['result'][0];q=res['indicators']['quote'][0]
+   r={'meta':res['meta'],'last_candles':[{'time':datetime.datetime.fromtimestamp(t,datetime.timezone.utc).isoformat(),**{a:b[i] for a,b in q.items()}} for i,t in enumerate(res['timestamp'])][-15:]}
+  return k,r
+ except Exception as e:return k,str(e)
+with concurrent.futures.ThreadPoolExecutor(max_workers=9) as p:
+ for k,r in p.map(lambda kv:f(*kv),qs.items()):print(k,json.dumps(r))
+PY" in /tmp/apb-sweep-codex-fdb2yohh
+ succeeded in 552ms:
+BTC_ticker {"symbol": "BTCUSDT", "price": "60111.74000000"}
+SOL_ticker {"symbol": "SOLUSDT", "price": "71.81000000"}
+BTC_1h {"volatility": 0.005266928089793395, "mean_log_return": 0.00037633439198101604, "n": 34, "candles": [{"utc": "2026-11-29T23:00:00+00:00", "o": "59400.00000000", "h": "60063.05000000", "l": "58764.06000000", "c": "60013.02000000"}, {"utc": "2026-11-30T00:00:00+00:00", "o": "60013.02000000", "h": "60239.72000000", "l": "59849.34000000", "c": "60189.24000000"}, {"utc": "2026-11-30T01:00:00+00:00", "o": "60189.23000000", "h": "60456.00000000", "l": "59644.06000000", "c": "59922.01000000"}, {"utc": "2026-11-30T02:00:00+00:00", "o": "59922.01000000", "h": "60613.61000000", "l": "59820.68000000", "c": "60419.49000000"}, {"utc": "2026-11-30T03:00:00+00:00", "o": "60419.49000000", "h": "60652.01000000", "l": "60290.58000000", "c": "60437.61000000"}, {"utc": "2026-11-30T04:00:00+00:00", "o": "60437.61000000", "h": "60541.67000000", "l": "60215.32000000", "c": "60337.46000000"}, {"utc": "2026-11-30T05:00:00+00:00", "o": "60337.47000000", "h": "60638.54000000", "l": "60033.57000000", "c": "60106.86000000"}, {"utc": "2026-11-30T06:00:00+00:00", "o": "60106.85000000", "h": "60111.74000000", "l": "59947.59000000", "c": "60111.74000000"}]}
+BTC_1m {"volatility": 0.00048541126028834236, "mean_log_return": -6.603131129372855e-05, "n": 85, "candles": [{"utc": "2026-11-30T05:00:00+00:00", "o": "60337.47000000", "h": "60429.45000000", "l": "60337.47000000", "c": "60429.45000000"}, {"utc": "2026-11-30T06:00:00+00:00", "o": "60106.85000000", "h": "60106.86000000", "l": "60090.56000000", "c": "60097.98000000"}, {"utc": "2026-11-30T06:22:00+00:00", "o": "60093.91000000", "h": "60104.01000000", "l": "60061.52000000", "c": "60082.01000000"}, {"utc": "2026-11-30T06:23:00+00:00", "o": "60082.00000000", "h": "60082.01000000", "l": "60066.30000000", "c": "60073.94000000"}, {"utc": "2026-11-30T06:24:00+00:00", "o": "60073.95000000", "h": "60089.55000000", "l": "60073.95000000", "c": "60077.99000000"}, {"utc": "2026-11-30T06:25:00+00:00", "o": "60077.99000000", "h": "60101.77000000", "l": "60077.99000000", "c": "60091.23000000"}, {"utc": "2026-11-30T06:26:00+00:00", "o": "60091.23000000", "h": "60111.74000000", "l": "60091.22000000", "c": "60111.74000000"}]}
+SOL_daily {"volatility": 0.03316354133347472, "mean_log_return": -0.010047834636118864, "n": 29, "candles": [{"utc": "2026-10-31T00:00:00+00:00", "o": "96.38000000", "h": "97.09000000", "l": "95.23000000", "c": "95.54000000"}, {"utc": "2026-11-01T00:00:00+00:00", "o": "95.54000000", "h": "96.04000000", "l": "93.18000000", "c": "94.53000000"}, {"utc": "2026-11-02T00:00:00+00:00", "o": "94.54000000", "h": "95.95000000", "l": "90.87000000", "c": "91.98000000"}, {"utc": "2026-11-03T00:00:00+00:00", "o": "91.98000000", "h": "93.93000000", "l": "91.27000000", "c": "92.83000000"}, {"utc": "2026-11-04T00:00:00+00:00", "o": "92.82000000", "h": "98.14000000", "l": "89.86000000", "c": "95.61000000"}, {"utc": "2026-11-05T00:00:00+00:00", "o": "95.60000000", "h": "97.10000000", "l": "88.30000000", "c": "89.33000000"}, {"utc": "2026-11-06T00:00:00+00:00", "o": "89.34000000", "h": "91.62000000", "l": "88.94000000", "c": "90.13000000"}, {"utc": "2026-11-07T00:00:00+00:00", "o": "90.14000000", "h": "90.67000000", "l": "88.73000000", "c": "89.81000000"}, {"utc": "2026-11-08T00:00:00+00:00", "o": "89.82000000", "h": "90.01000000", "l": "85.02000000", "c": "86.54000000"}, {"utc": "2026-11-09T00:00:00+00:00", "o": "86.54000000", "h": "88.46000000", "l": "85.14000000", "c": "86.74000000"}, {"utc": "2026-11-10T00:00:00+00:00", "o": "86.73000000", "h": "86.82000000", "l": "81.34000000", "c": "83.35000000"}, {"utc": "2026-11-11T00:00:00+00:00", "o": "83.35000000", "h": "85.85000000", "l": "82.19000000", "c": "83.28000000"}, {"utc": "2026-11-12T00:00:00+00:00", "o": "83.28000000", "h": "83.92000000", "l": "80.46000000", "c": "81.72000000"}, {"utc": "2026-11-13T00:00:00+00:00", "o": "81.72000000", "h": "82.38000000", "l": "77.19000000", "c": "78.19000000"}, {"utc": "2026-11-14T00:00:00+00:00", "o": "78.20000000", "h": "78.50000000", "l": "68.60000000", "c": "70.28000000"}, {"utc": "2026-11-15T00:00:00+00:00", "o": "70.28000000", "h": "73.28000000", "l": "67.41000000", "c": "72.77000000"}, {"utc": "2026-11-16T00:00:00+00:00", "o": "72.77000000", "h": "72.92000000", "l": "69.93000000", "c": "71.58000000"}, {"utc": "2026-11-17T00:00:00+00:00", "o": "71.58000000", "h": "75.78000000", "l": "71.07000000", "c": "75.19000000"}, {"utc": "2026-11-18T00:00:00+00:00", "o": "75.18000000", "h": "75.66000000", "l": "72.22000000", "c": "73.64000000"}, {"utc": "2026-11-19T00:00:00+00:00", "o": "73.63000000", "h": "75.65000000", "l": "72.10000000", "c": "73.15000000"}, {"utc": "2026-11-20T00:00:00+00:00", "o": "73.15000000", "h": "73.56000000", "l": "67.15000000", "c": "68.88000000"}, {"utc": "2026-11-21T00:00:00+00:00", "o": "68.87000000", "h": "71.12000000", "l": "64.87000000", "c": "70.31000000"}, {"utc": "2026-11-22T00:00:00+00:00", "o": "70.31000000", "h": "71.43000000", "l": "68.74000000", "c": "70.73000000"}, {"utc": "2026-11-23T00:00:00+00:00", "o": "70.74000000", "h": "78.48000000", "l": "69.89000000", "c": "72.03000000"}, {"utc": "2026-11-24T00:00:00+00:00", "o": "72.02000000", "h": "72.69000000", "l": "68.57000000", "c": "69.69000000"}, {"utc": "2026-11-25T00:00:00+00:00", "o": "69.69000000", "h": "71.07000000", "l": "65.84000000", "c": "70.47000000"}, {"utc": "2026-11-26T00:00:00+00:00", "o": "70.47000000", "h": "71.95000000", "l": "69.71000000", "c": "71.03000000"}, {"utc": "2026-11-27T00:00:00+00:00", "o": "71.03000000", "h": "73.93000000", "l": "70.12000000", "c": "71.66000000"}, {"utc": "2026-11-28T00:00:00+00:00", "o": "71.65000000", "h": "72.28000000", "l": "70.07000000", "c": "70.53000000"}, {"utc": "2026-11-29T00:00:00+00:00", "o": "70.53000000", "h": "72.89000000", "l": "69.12000000", "c": "71.39000000"}, {"utc": "2026-11-30T00:00:00+00:00", "o": "71.39000000", "h": "72.34000000", "l": "70.77000000", "c": "71.81000000"}]}
+BTC_daily {"volatility": 0.024418398921272736, "mean_log_return": -0.008854281401048561, "n": 29, "candles": [{"utc": "2026-10-31T00:00:00+00:00", "o": "77368.76000000", "h": "77796.01000000", "l": "77114.01000000", "c": "77582.02000000"}, {"utc": "2026-11-01T00:00:00+00:00", "o": "77582.02000000", "h": "78422.23000000", "l": "77517.20000000", "c": "78354.00000000"}, {"utc": "2026-11-02T00:00:00+00:00", "o": "78354.01000000", "h": "78878.01000000", "l": "76705.00000000", "c": "76816.00000000"}, {"utc": "2026-11-03T00:00:00+00:00", "o": "76816.01000000", "h": "78063.30000000", "l": "76388.88000000", "c": "77453.86000000"}, {"utc": "2026-11-04T00:00:00+00:00", "o": "77453.85000000", "h": "81196.01000000", "l": "75736.38000000", "c": "80504.01000000"}, {"utc": "2026-11-05T00:00:00+00:00", "o": "80504.01000000", "h": "80918.01000000", "l": "75208.42000000", "c": "76088.01000000"}, {"utc": "2026-11-06T00:00:00+00:00", "o": "76088.01000000", "h": "76416.24000000", "l": "74888.00000000", "c": "75844.00000000"}, {"utc": "2026-11-07T00:00:00+00:00", "o": "75844.00000000", "h": "76249.99000000", "l": "75571.08000000", "c": "75867.59000000"}, {"utc": "2026-11-08T00:00:00+00:00", "o": "75867.58000000", "h": "76200.00000000", "l": "73510.00000000", "c": "74851.44000000"}, {"utc": "2026-11-09T00:00:00+00:00", "o": "74851.44000000", "h": "75599.22000000", "l": "73750.00000000", "c": "75368.41000000"}, {"utc": "2026-11-10T00:00:00+00:00", "o": "75368.41000000", "h": "75442.01000000", "l": "72727.27000000", "c": "73796.06000000"}, {"utc": "2026-11-11T00:00:00+00:00", "o": "73796.06000000", "h": "74811.45000000", "l": "73209.12000000", "c": "74015.19000000"}, {"utc": "2026-11-12T00:00:00+00:00", "o": "74015.20000000", "h": "74217.49000000", "l": "71113.06000000", "c": "71460.00000000"}, {"utc": "2026-11-13T00:00:00+00:00", "o": "71460.00000000", "h": "71514.01000000", "l": "67568.00000000", "c": "68314.00000000"}, {"utc": "2026-11-14T00:00:00+00:00", "o": "68314.01000000", "h": "68446.21000000", "l": "63320.00000000", "c": "64150.00000000"}, {"utc": "2026-11-15T00:00:00+00:00", "o": "64150.01000000", "h": "66132.01000000", "l": "62006.00000000", "c": "65351.05000000"}, {"utc": "2026-11-16T00:00:00+00:00", "o": "65351.05000000", "h": "65696.16000000", "l": "63905.01000000", "c": "64882.87000000"}, {"utc": "2026-11-17T00:00:00+00:00", "o": "64882.88000000", "h": "65447.00000000", "l": "63336.00000000", "c": "64947.35000000"}, {"utc": "2026-11-18T00:00:00+00:00", "o": "64947.36000000", "h": "65002.00000000", "l": "62062.97000000", "c": "63068.22000000"}, {"utc": "2026-11-19T00:00:00+00:00", "o": "63068.21000000", "h": "64080.80000000", "l": "61428.26000000", "c": "61986.73000000"}, {"utc": "2026-11-20T00:00:00+00:00", "o": "61986.73000000", "h": "62639.52000000", "l": "57778.35000000", "c": "58951.51000000"}, {"utc": "2026-11-21T00:00:00+00:00", "o": "58951.51000000", "h": "60996.00000000", "l": "55130.00000000", "c": "60215.77000000"}, {"utc": "2026-11-22T00:00:00+00:00", "o": "60215.78000000", "h": "61669.99000000", "l": "58768.51000000", "c": "61271.08000000"}, {"utc": "2026-11-23T00:00:00+00:00", "o": "61271.09000000", "h": "64603.12000000", "l": "60386.00000000", "c": "61270.93000000"}, {"utc": "2026-11-24T00:00:00+00:00", "o": "61270.92000000", "h": "61682.01000000", "l": "59260.00000000", "c": "59832.00000000"}, {"utc": "2026-11-25T00:00:00+00:00", "o": "59832.00000000", "h": "60568.01000000", "l": "57300.38000000", "c": "60458.01000000"}, {"utc": "2026-11-26T00:00:00+00:00", "o": "60458.00000000", "h": "61622.38000000", "l": "59915.00000000", "c": "60577.18000000"}, {"utc": "2026-11-27T00:00:00+00:00", "o": "60577.18000000", "h": "62248.91000000", "l": "58792.37000000", "c": "59923.10000000"}, {"utc": "2026-11-28T00:00:00+00:00", "o": "59923.10000000", "h": "60266.01000000", "l": "58934.56000000", "c": "59373.34000000"}, {"utc": "2026-11-29T00:00:00+00:00", "o": "59373.34000000", "h": "61000.00000000", "l": "58237.00000000", "c": "60013.02000000"}, {"utc": "2026-11-30T00:00:00+00:00", "o": "60013.02000000", "h": "60652.01000000", "l": "59644.06000000", "c": "60111.74000000"}]}
+btc_market [{"title": "Bitcoin Up or Down - November 30, 1:00AM-2:00AM ET", "startDate": "2026-11-29T06:08:05.856376Z", "endDate": "2026-11-30T07:00:00Z", "description": "This market will resolve to \"Up\" if the time-weighted average price (TWAP) of Bitcoin, generated by Chainlink, of the time range specified in the title is greater than or equal to the price at the beginning of that range. Otherwise, it will resolve to \"Down\".\nThe resolution source for this market is information from Chainlink, specifically the BTC/USD TWAP data stream available at https://data.chain.link/streams/btc-usd-twap-60s-streams.\nPlease note that this market is about the price according to the TWAP Chainlink data stream for the asset pair BTC/USD, not according to any other sources or spot markets.", "markets": [{"question": "Bitcoin Up or Down - November 30, 1:00AM-2:00AM ET", "outcomePrices": "[\"0.445\", \"0.555\"]", "bestBid": 0.44, "bestAsk": 0.45, "description": "This market will resolve to \"Up\" if the time-weighted average price (TWAP) of Bitcoin, generated by Chainlink, of the time range specified in the title is greater than or equal to the price at the beginning of that range. Otherwise, it will resolve to \"Down\".\nThe resolution source for this market is information from Chainlink, specifically the BTC/USD TWAP data stream available at https://data.chain.link/streams/btc-usd-twap-60s-streams.\nPlease note that this market is about the price according to the TWAP Chainlink data stream for the asset pair BTC/USD, not according to any other sources or spot markets."}]}]
+spy_chart {"meta": {"currency": "USD", "symbol": "SPY", "exchangeName": "PCX", "fullExchangeName": "NYSEArca", "instrumentType": "ETF", "firstTradeDate": 728317800, "regularMarketTime": 1795802400, "hasPrePostMarketData": true, "gmtoffset": -18000, "timezone": "EST", "exchangeTimezoneName": "America/New_York", "regularMarketPrice": 728.32, "regularMarketChangePercent": 1.621, "fulldayPrice": 733.62, "fulldayChange": 16.92, "fulldayChangePercent": 2.361, "fiftyTwoWeekHigh": 781.62, "fiftyTwoWeekLow": 629.28, "regularMarketDayHigh": 729.15, "regularMarketDayLow": 719.62, "regularMarketVolume": 40442229, "longName": "State Street SPDR S&P 500 ETF Trust", "shortName": "State Street SPDR S&P 500 ETF T", "chartPreviousClose": 769.66, "priceHint": 2, "currentTradingPeriod": {"pre": {"timezone": "EST", "start": 1796029200, "end": 1796049000, "gmtoffset": -18000}, "regular": {"timezone": "EST", "start": 1796049000, "end": 1796072400, "gmtoffset": -18000}, "post": {"timezone": "EST", "start": 1796072400, "end": 1796086800, "gmtoffset": -18000}}, "dataGranularity": "1d", "range": "1mo", "validRanges": ["1d", "5d", "1mo", "3mo", "6mo", "1y", "2y", "5y", "10y", "ytd", "max"]}, "last_candles": [{"time": "2026-11-06T14:30:00+00:00", "close": 735.2899780273438, "high": 742.2100219726562, "volume": 58978800, "low": 734.5800170898438, "open": 734.8200073242188}, {"time": "2026-11-09T14:30:00+00:00", "close": 752.6900024414062, "high": 755.4199829101562, "volume": 50281200, "low": 741.030029296875, "open": 741.9500122070312}, {"time": "2026-11-10T14:30:00+00:00", "close": 749.9199829101562, "high": 752.1400146484375, "volume": 40698600, "low": 744.8599853515625, "open": 747.9400024414062}, {"time": "2026-11-11T14:30:00+00:00", "close": 759.8099975585938, "high": 762.510009765625, "volume": 39151000, "low": 754.9000244140625, "open": 756.7999877929688}, {"time": "2026-11-12T14:30:00+00:00", "close": 757.1199951171875, "high": 763.0399780273438, "volume": 37460600, "low": 753.6699829101562, "open": 753.97998046875}, {"time": "2026-11-13T14:30:00+00:00", "close": 754.3699951171875, "high": 760.1199951171875, "volume": 38720000, "low": 747.8800048828125, "open": 760.0700073242188}, {"time": "2026-11-16T14:30:00+00:00", "close": 739.9500122070312, "high": 749.8200073242188, "volume": 69207300, "low": 738.0700073242188, "open": 749.6599731445312}, {"time": "2026-11-17T14:30:00+00:00", "close": 732.4400024414062, "high": 739.760009765625, "volume": 71636300, "low": 727.0, "open": 738.3900146484375}, {"time": "2026-11-18T14:30:00+00:00", "close": 730.2000122070312, "high": 735.0599975585938, "volume": 51804800, "low": 726.7999877929688, "open": 733.3699951171875}, {"time": "2026-11-19T14:30:00+00:00", "close": 715.8699951171875, "high": 739.9000244140625, "volume": 76702600, "low": 715.6500244140625, "open": 737.4600219726562}, {"time": "2026-11-20T14:30:00+00:00", "close": 689.8099975585938, "high": 718.2899780273438, "volume": 151413300, "low": 686.75, "open": 713.5599975585938}, {"time": "2026-11-23T14:30:00+00:00", "close": 722.2899780273438, "high": 727.97998046875, "volume": 88283800, "low": 713.530029296875, "open": 724.3300170898438}, {"time": "2026-11-24T14:30:00+00:00", "close": 718.780029296875, "high": 720.9299926757812, "volume": 64343200, "low": 712.1400146484375, "open": 715.1500244140625}, {"time": "2026-11-25T14:30:00+00:00", "close": 716.7000122070312, "high": 718.4299926757812, "volume": 73112800, "low": 695.4500122070312, "open": 703.2000122070312}, {"time": "2026-11-27T14:30:00+00:00", "close": 728.3200073242188, "high": 729.1500244140625, "volume": 40442200, "low": 719.6099853515625, "open": 725.8599853515625}]}
+es_chart {"meta": {"currency": "USD", "symbol": "ES=F", "exchangeName": "CME", "fullExchangeName": "CME", "instrumentType": "FUTURE", "firstTradeDate": 969249600, "regularMarketTime": 1796019375, "hasPrePostMarketData": false, "gmtoffset": -18000, "timezone": "EST", "exchangeTimezoneName": "America/New_York", "regularMarketPrice": 7362.75, "regularMarketChangePercent": 0.746, "fulldayPrice": 7362.75, "fulldayChange": 54.5, "fulldayChangePercent": 0.746, "fiftyTwoWeekHigh": 7897.5, "fiftyTwoWeekLow": 6353.25, "regularMarketDayHigh": 7368.75, "regularMarketDayLow": 7309.25, "regularMarketVolume": 80344, "shortName": "E-Mini S&P 500 Dec 26", "chartPreviousClose": 7308.25, "previousClose": 7308.25, "scale": 3, "priceHint": 2, "currentTradingPeriod": {"pre": {"timezone": "EST", "end": 1796014800, "start": 1796014800, "gmtoffset": -18000}, "regular": {"timezone": "EST", "end": 1796101140, "start": 1796014800, "gmtoffset": -18000}, "post": {"timezone": "EST", "end": 1796101140, "start": 1796101140, "gmtoffset": -18000}}, "tradingPeriods": [[{"timezone": "EST", "end": 1796101140, "start": 1796014800, "gmtoffset": -18000}]], "dataGranularity": "5m", "range": "1d", "validRanges": ["1d", "5d", "1mo", "3mo", "6mo", "1y", "2y", "5y", "10y", "ytd", "max"]}, "last_candles": [{"time": "2026-11-30T05:10:00+00:00", "close": 7365.25, "volume": 960, "open": 7367.75, "high": 7367.75, "low": 7364.5}, {"time": "2026-11-30T05:15:00+00:00", "close": 7361.75, "volume": 840, "open": 7365.0, "high": 7365.25, "low": 7361.75}, {"time": "2026-11-30T05:20:00+00:00", "close": 7362.5, "volume": 401, "open": 7361.5, "high": 7363.25, "low": 7361.0}, {"time": "2026-11-30T05:25:00+00:00", "close": 7360.25, "volume": 971, "open": 7362.5, "high": 7363.0, "low": 7359.0}, {"time": "2026-11-30T05:30:00+00:00", "close": 7362.25, "volume": 729, "open": 7360.25, "high": 7362.75, "low": 7358.5}, {"time": "2026-11-30T05:35:00+00:00", "close": 7363.5, "volume": 503, "open": 7361.75, "high": 7364.25, "low": 7361.5}, {"time": "2026-11-30T05:40:00+00:00", "close": 7366.5, "volume": 749, "open": 7363.5, "high": 7367.0, "low": 7360.75}, {"time": "2026-11-30T05:45:00+00:00", "close": 7366.0, "volume": 407, "open": 7366.5, "high": 7367.0, "low": 7365.0}, {"time": "2026-11-30T05:50:00+00:00", "close": 7365.75, "volume": 400, "open": 7366.0, "high": 7366.75, "low": 7364.5}, {"time": "2026-11-30T05:55:00+00:00", "close": 7366.25, "volume": 257, "open": 7366.0, "high": 7367.0, "low": 7365.0}, {"time": "2026-11-30T06:00:00+00:00", "close": 7362.75, "volume": 619, "open": 7366.25, "high": 7366.75, "low": 7362.0}, {"time": "2026-11-30T06:05:00+00:00", "close": 7365.5, "volume": 517, "open": 7362.5, "high": 7366.5, "low": 7362.25}, {"time": "2026-11-30T06:10:00+00:00", "close": 7363.75, "volume": 442, "open": 7365.5, "high": 7366.25, "low": 7363.25}, {"time": "2026-11-30T06:15:00+00:00", "close": 7363.75, "volume": 389, "open": 7363.75, "high": 7364.25, "low": 7361.75}, {"time": "2026-11-30T06:16:15+00:00", "close": 7362.75, "volume": 0, "open": 7362.75, "high": 7362.75, "low": 7362.75}]}
+
+web search: 
+web search: 
+web search: 
+web search: 
+web search: "THE ONE" "Nemiga" "November 30" "Map 1" ...
+web search: "Will S&P 500 (SPY) hit (LOW) $725 Week of November 30 2026?" ...
+web search: Bahia Atletico Mineiro December 2 2026 odds 1X2 ...
+web search: site.whitehouse.gov "Golden Dome" "2026" "November" ...
+codex
+The stock forecasts are sensitive to the overnight move in futures, so I’m using that alongside recent volatility. For the speech markets, I’m checking recent transcripts for the specific phrases; Greenland has appeared repeatedly in Trump’s recent remarks. [Recent transcript](https://rollcall.com/factbase/trump/transcript/donald-trump-speech-midterm-lincoln-memorial-remarks-november-2-2026/)
+
+web search: 
+web search: 
+web search: 
+exec
+/usr/bin/zsh -lc "python - <<'PY'
+import urllib.request,json,concurrent.futures
+slugs=['will-spy-hit-week-of-november-30-2026','what-price-will-solana-hit-on-november-30-2026','btc-updown-4h-1796014800','cs2-one6-nemi1-2026-11-30','what-will-trump-say-during-his-reagan-national-defense-forum-keynote']
+def f(s):
+ try:
+  r=json.load(urllib.request.urlopen('https://gamma-api.polymarket.com/events?slug='+s,timeout=15))
+  return s,[{'title':e.get('title'),'volume':e.get('volume'),'markets':[{'q':m.get('question'),'p':m.get('outcomePrices'),'bb':m.get('bestBid'),'ba':m.get('bestAsk'),'vol':m.get('volume'),'desc':m.get('description') if i==0 else None} for i,m in enumerate(e.get('markets',[]))]} for e in r]
+ except Exception as e:return s,str(e)
+with concurrent.futures.ThreadPoolExecutor(max_workers=5) as p:
+ for s,r in p.map(f,slugs): print(s,json.dumps(r))
+PY" in /tmp/apb-sweep-codex-fdb2yohh
+ succeeded in 84ms:
+will-spy-hit-week-of-november-30-2026 [{"title": "What will S&P 500 (SPY) hit Week of November 30 2026?", "volume": 2334.838494, "markets": [{"q": "Will S&P 500 (SPY) hit (HIGH) $765 Week of November 30 2026?", "p": "[\"0.095\", \"0.905\"]", "bb": 0.09, "ba": 0.1, "vol": "167.37493999999998", "desc": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for S&P 500 (SPY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price. Otherwise, this market will resolve to \"No\".\n\nOnly prices achieved during the regular trading hours of the primary exchange on which the listed security trades (typically 9:30 AM \u2013 4:00 PM ET) will be considered. Prices occurring during pre-market or after-hours trading will not qualify.\n\nPrices will be used exactly as published by Pyth, without rounding.\n\nIn the event of a stock split, reverse stock split, or similar corporate action affecting the listed company during the listed time frame, this market will resolve based on split-adjusted prices as displayed on Pyth.\n\nThe target price will be adjusted proportionally to reflect any stock splits. Resolution will be based on the historical price data as shown on Pyth after any adjustments have been applied.\n\nThe resolution source for this market is Pyth \u2014 specifically, the S&P 500 (SPY) \"High\" and \"Low\" prices available at https://pythdata.app/explore/Equity.US.SPY%2FUSD, with the chart settings configured for 1-minute candles.\n\nHistorical 1-minute candles may be accessed by appending a Unix timestamp (seconds) to the Pyth chart URL using the \"t=\" parameter. Any timestamp within the listed market time frame may be used to view the relevant candle data (e.g., https://pythdata.app/explore/Equity.US.SPY%2FUSD?t=1773432000)\n\nIf the relevant Pyth data is unavailable due to a system outage, data failure, or other technical disruption that prevents verification of the required 1-minute candle data, the official daily high/low price published by the primary exchange on which the listed security trades will be used to determine whether the listed price was reached during the applicable trading session."}, {"q": "Will S&P 500 (SPY) hit (HIGH) $760 Week of November 30 2026?", "p": "[\"0.155\", \"0.845\"]", "bb": 0.15, "ba": 0.16, "vol": "1228.004674", "desc": null}, {"q": "Will S&P 500 (SPY) hit (HIGH) $755 Week of November 30 2026?", "p": "[\"0.24\", \"0.76\"]", "bb": 0.21, "ba": 0.27, "vol": "35.714286", "desc": null}, {"q": "Will S&P 500 (SPY) hit (HIGH) $750 Week of November 30 2026?", "p": "[\"0.4\", \"0.6\"]", "bb": 0.37, "ba": 0.43, "vol": "50.825", "desc": null}, {"q": "Will S&P 500 (SPY) hit (HIGH) $745 Week of November 30 2026?", "p": "[\"0.56\", \"0.44\"]", "bb": 0.54, "ba": 0.58, "vol": "146.82884", "desc": null}, {"q": "Will S&P 500 (SPY) hit (HIGH) $740 Week of November 30 2026?", "p": "[\"0.725\", \"0.275\"]", "bb": 0.64, "ba": 0.81, "vol": "74.308821", "desc": null}, {"q": "Will S&P 500 (SPY) hit (HIGH) $735 Week of November 30 2026?", "p": "[\"0.9\", \"0.1\"]", "bb": 0.86, "ba": 0.94, "vol": null, "desc": null}, {"q": "Will S&P 500 (SPY) hit (LOW) $730 Week of November 30 2026?", "p": "[\"0.82\", \"0.18\"]", "bb": 0.79, "ba": 0.85, "vol": null, "desc": null}, {"q": "Will S&P 500 (SPY) hit (LOW) $725 Week of November 30 2026?", "p": "[\"0.655\", \"0.345\"]", "bb": 0.63, "ba": 0.68, "vol": "137.108429", "desc": null}, {"q": "Will S&P 500 (SPY) hit (LOW) $720 Week of November 30 2026?", "p": "[\"0.485\", \"0.515\"]", "bb": 0.46, "ba": 0.51, "vol": "107.309474", "desc": null}, {"q": "Will S&P 500 (SPY) hit (LOW) $715 Week of November 30 2026?", "p": "[\"0.345\", \"0.655\"]", "bb": 0.33, "ba": 0.36, "vol": "216.109932", "desc": null}, {"q": "Will S&P 500 (SPY) hit (LOW) $710 Week of November 30 2026?", "p": "[\"0.265\", \"0.735\"]", "bb": 0.24, "ba": 0.29, "vol": "79.81579", "desc": null}, {"q": "Will S&P 500 (SPY) hit (LOW) $705 Week of November 30 2026?", "p": "[\"0.19\", \"0.81\"]", "bb": 0.17, "ba": 0.21, "vol": "36.892858", "desc": null}, {"q": "Will S&P 500 (SPY) hit (LOW) $700 Week of November 30 2026?", "p": "[\"0.11\", \"0.89\"]", "bb": 0.08, "ba": 0.14, "vol": "54.54545", "desc": null}]}]
+what-price-will-solana-hit-on-november-30-2026 [{"title": "What price will Solana hit on November 30?", "volume": 1737.33, "markets": [{"q": "Will Solana reach $95 on November 30?", "p": "[\"0.015\", \"0.985\"]", "bb": 0.001, "ba": 0.029, "vol": null, "desc": "This market will immediately resolve to \"Yes\" if any Binance 1-minute candle for Solana (SOL/USDT) on the date specified in the title, between 12:00 AM ET and 11:59 PM ET has a final \"High\" price equal to or greater than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the SOL/USDT \"High\" prices available at https://www.binance.com/en/trade/SOL_USDT, with the chart settings on \"1m\" candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance SOL/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market."}, {"q": "Will Solana reach $90 on November 30?", "p": "[\"0.015\", \"0.985\"]", "bb": 0.001, "ba": 0.029, "vol": null, "desc": null}, {"q": "Will Solana reach $85 on November 30?", "p": "[\"0.015\", \"0.985\"]", "bb": 0.001, "ba": 0.029, "vol": null, "desc": null}, {"q": "Will Solana reach $80 on November 30?", "p": "[\"0.0145\", \"0.9855\"]", "bb": 0.009, "ba": 0.02, "vol": "65.5", "desc": null}, {"q": "Will Solana reach $75 on November 30?", "p": "[\"0.295\", \"0.705\"]", "bb": 0.27, "ba": 0.32, "vol": null, "desc": null}, {"q": "Will Solana dip to $70 on November 30?", "p": "[\"0.575\", \"0.425\"]", "bb": 0.54, "ba": 0.61, "vol": "661.8299999999999", "desc": null}, {"q": "Will Solana dip to $65 on November 30?", "p": "[\"0.07\", \"0.93\"]", "bb": 0.06, "ba": 0.08, "vol": "1010", "desc": null}, {"q": "Will Solana dip to $60 on November 30?", "p": "[\"0.015\", \"0.985\"]", "bb": 0.001, "ba": 0.029, "vol": null, "desc": null}, {"q": "Will Solana dip to $55 on November 30?", "p": "[\"0.015\", \"0.985\"]", "bb": 0.001, "ba": 0.029, "vol": null, "desc": null}, {"q": "Will Solana dip to $50 on November 30?", "p": "[\"0.015\", \"0.985\"]", "bb": 0.001, "ba": 0.029, "vol": null, "desc": null}]}]
+btc-updown-4h-1796014800 [{"title": "Bitcoin Up or Down - November 30, 12:00AM-4:00AM ET", "volume": 4042.0426899999998, "markets": [{"q": "Bitcoin Up or Down - November 30, 12:00AM-4:00AM ET", "p": "[\"0.225\", \"0.775\"]", "bb": 0.22, "ba": 0.23, "vol": "4042.0426899999998", "desc": "This market will resolve to \"Up\" if the time-weighted average price (TWAP) of Bitcoin, generated by Chainlink, of the time range specified in the title is greater than or equal to the price at the beginning of that range. Otherwise, it will resolve to \"Down\".\nThe resolution source for this market is information from Chainlink, specifically the BTC/USD TWAP data stream available at https://data.chain.link/streams/btc-usd-twap-60s-streams.\nPlease note that this market is about the price according to the TWAP Chainlink data stream for the asset pair BTC/USD, not according to any other sources or spot markets."}]}]
+cs2-one6-nemi1-2026-11-30 [{"title": "Counter-Strike: THE ONE vs Nemiga (BO3) - PGL Major Singapore Stage 2", "volume": 532854.596398, "markets": [{"q": "Counter-Strike: THE ONE vs Nemiga - Map 1 Winner", "p": "[\"0.265\", \"0.735\"]", "bb": 0.26, "ba": 0.27, "vol": "103674.525216", "desc": "This market refers to the Counter-Strike Round 4 match between THE ONE and Nemiga in the PGL Major Singapore Stage 2, initially scheduled for November 30, 2026 at 1:00 AM ET.\n\nThis market will resolve to \"THE ONE\" if THE ONE win Map 1 against Nemiga.\n\nThis market will resolve to \"Nemiga\" if Nemiga win Map 1 against THE ONE.\n\nIf the match begins but is not completed, and Map 1 is concluded with a winner determined, this market will resolve based on the completed Map 1. \n\nIf Map 1 is not completed for any reason, this market will resolve 50-50. \n\nIf the match is canceled (not played at all), this market will resolve 50-50.\n\nIf the match is postponed, it must be rescheduled to a start time on or before December 14, 2026 at 11:59 PM ET (14 calendar days after the originally scheduled start of November 30, 2026 at 1:00 AM ET). If, by that deadline, the most recently announced rescheduled start time is on or before the deadline, this market resolves based on the result of the match as played. Otherwise, this market resolves 50-50, regardless of whether the match is subsequently played.\n\nThe resolution source for this market will be official information from https://hltv.org. However, if https://hltv.org has not published final results within 2 hours after the event\u2019s conclusion, a consensus of credible reporting may be used instead including video evidence."}, {"q": "Counter-Strike: THE ONE vs Nemiga - Map 2 Winner", "p": "[\"0.465\", \"0.535\"]", "bb": 0.46, "ba": 0.47, "vol": "2560.554239", "desc": null}, {"q": "Counter-Strike: THE ONE vs Nemiga (BO3) - PGL Major Singapore Stage 2", "p": "[\"0.325\", \"0.675\"]", "bb": 0.32, "ba": 0.33, "vol": "402079.706279", "desc": null}, {"q": "Games Total: O/U 2.5", "p": "[\"0.485\", \"0.515\"]", "bb": 0.48, "ba": 0.49, "vol": "2931.3176939999994", "desc": null}, {"q": "Map Handicap: NEMI (-1.5) vs THE ONE (+1.5)", "p": "[\"0.39\", \"0.61\"]", "bb": 0.38, "ba": 0.4, "vol": "21141.672043", "desc": null}, {"q": "Map 1 Total Rounds: Over/Under 21.5", "p": "[\"0.5\", \"0.5\"]", "bb": 0.07, "ba": 0.93, "vol": "115.35622999999998", "desc": null}, {"q": "Map 1 Rounds Handicap: Nemiga (-3.5) vs THE ONE (+3.5)", "p": "[\"0.29\", \"0.71\"]", "bb": 0.05, "ba": 0.53, "vol": "238.16280899999998", "desc": null}, {"q": "Map 2 Total Rounds: Over/Under 21.5", "p": "[\"0.5\", \"0.5\"]", "bb": 0.36, "ba": 0.64, "vol": "94.433963", "desc": null}, {"q": "Map 2 Rounds Handicap: Nemiga (-3.5) vs THE ONE (+3.5)", "p": "[\"0.36\", \"0.64\"]", "bb": 0.24, "ba": 0.48, "vol": "18.867925", "desc": null}, {"q": "Map 3 Total Rounds: Over/Under 21.5", "p": "[\"0.5\", \"0.5\"]", "bb": 0.07, "ba": 0.93, "vol": null, "desc": null}, {"q": "Map 3 Rounds Handicap: Nemiga (-3.5) vs THE ONE (+3.5)", "p": "[\"0.5\", \"0.5\"]", "bb": 0.05, "ba": 0.95, "vol": null, "desc": null}, {"q": "Map 1 Rounds Handicap: Nemiga (-6.5) vs THE ONE (+6.5)", "p": "[\"0.46\", \"0.54\"]", "bb": null, "ba": 0.92, "vol": null, "desc": null}, {"q": "Map 1 Total Rounds: Over/Under 24.5", "p": "[\"0.5\", \"0.5\"]", "bb": null, "ba": 1, "vol": null, "desc": null}, {"q": "Map 1 Rounds Handicap: THE ONE (-3.5) vs Nemiga (+3.5)", "p": "[\"0.5\", \"0.5\"]", "bb": null, "ba": 1, "vol": null, "desc": null}]}]
+what-will-trump-say-during-his-reagan-national-defense-forum-keynote [{"title": "What will Trump say during his Reagan National Defense Forum keynote?", "volume": 5839.441898, "markets": [{"q": "Will Trump say \"Dictator\" during his Reagan National Defense Forum keynote?", "p": "[\"0.515\", \"0.485\"]", "bb": 0.39, "ba": 0.64, "vol": "1207.2576920000001", "desc": "Donald Trump is scheduled to deliver a keynote address at the 2026 Reagan National Defense Forum at the Ronald Reagan Presidential Library in Simi Valley, California, on December 4, 2026, at 6:00 PM ET (see: https://reaganfoundation.org/about-us/press-releases/president-donald-j-trump-to-speak-at-the-2026-reagan-national-defense-forum).\n\nThis market will resolve to \"Yes\" if Donald Trump says the listed term during the specified appearance. Otherwise, this market will resolve to \"No\".\n\nThis market is explicitly about Trump's keynote address at the 2026 Reagan National Defense Forum on December 4, 2026. Speeches, events, or comments that occur outside of the named, scheduled event will not qualify toward this market's resolution.\n\nThe resolution source will be audio/video of the event.\n\nFor full rules, see: https://polymarket-upload.s3.us-east-2.amazonaws.com/market_products/Mentions/Event+Mentions+Contract+DeFi.pdf"}, {"q": "Will Trump say \"Communist\" during his Reagan National Defense Forum keynote?", "p": "[\"0.44\", \"0.56\"]", "bb": 0.41, "ba": 0.47, "vol": "311.904395", "desc": null}, {"q": "Will Trump say \"Greenland\" during his Reagan National Defense Forum keynote?", "p": "[\"0.635\", \"0.365\"]", "bb": 0.49, "ba": 0.78, "vol": "506.499139", "desc": null}, {"q": "Will Trump say \"Israel\" during his Reagan National Defense Forum keynote?", "p": "[\"0.71\", \"0.29\"]", "bb": 0.57, "ba": 0.85, "vol": "235.525166", "desc": null}, {"q": "Will Trump say \"Xi\" or \"China\" 5+ times during his Reagan National Defense Forum keynote?", "p": "[\"0.375\", \"0.625\"]", "bb": 0.23, "ba": 0.52, "vol": "724.7190820000001", "desc": null}, {"q": "Will Trump say \"Putin\" or \"Russia\" 5+ times during his Reagan National Defense Forum keynote?", "p": "[\"0.315\", \"0.685\"]", "bb": 0.19, "ba": 0.44, "vol": "482.34218699999997", "desc": null}, {"q": "Will Trump say \"Million\" or \"Billion\" or \"Trillion\" 15+ times during his Reagan National Defense Forum keynote?", "p": "[\"0.48\", \"0.52\"]", "bb": 0.41, "ba": 0.55, "vol": "447.88", "desc": null}, {"q": "Will Trump say \"Tomahawk\" during his Reagan National Defense Forum keynote?", "p": "[\"0.51\", \"0.49\"]", "bb": 0.25, "ba": 0.77, "vol": "283.96000000000004", "desc": null}, {"q": "Will Trump say \"Manufacture\" during his Reagan National Defense Forum keynote?", "p": "[\"0.24\", \"0.76\"]", "bb": 0.07, "ba": 0.41, "vol": "424.15397400000006", "desc": null}, {"q": "Will Trump say \"Golden Dome\" during his Reagan National Defense Forum keynote?", "p": "[\"0.625\", \"0.375\"]", "bb": 0.56, "ba": 0.69, "vol": "1215.200263", "desc": null}]}]
+
+web search: Cruzeiro Internacional 2 dezembro 2026 odds reservas time titular ...
+web search: THE ONE Nemiga November 30 2026 HLTV live ...
+web search: Trump speech defense October November 2026 Quantico Navy "Golden Dome" ...
+web search: 
+web search: site.rollcall.com/factbase/trump/transcript "2026" "Army" "speech" ...
+web search: 
+web search: 
+exec
+/usr/bin/zsh -lc "python - <<'PY'
+import json,urllib.request,concurrent.futures,math,statistics
+symbols=['%5EVIX','%5EVIX9D','%5EVIX3M']
+def f(sym):
+ try:
+  u='https://query1.finance.yahoo.com/v8/finance/chart/'+sym+'?interval=1d&range=1mo'
+  r=json.load(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=15))['chart']['result'][0]
+  return sym,{'price':r['meta'].get('regularMarketPrice'),'timestamp':r['meta'].get('regularMarketTime'),'closes':r['indicators']['quote'][0]['close'][-5:]}
+ except Exception as e:return sym,str(e)
+with concurrent.futures.ThreadPoolExecutor(max_workers=3) as p:
+ for s,r in p.map(f,symbols): print(s,json.dumps(r))
+PY" in /tmp/apb-sweep-codex-fdb2yohh
+ succeeded in 469ms:
+%5EVIX {"price": 23.81, "timestamp": 1795803300, "closes": [26.6200008392334, 26.360000610351562, 28.290000915527344, 26.799999237060547, 23.809999465942383]}
+%5EVIX9D {"price": 24.1, "timestamp": 1795803300, "closes": [40.720001220703125, 27.760000228881836, 26.68000030517578, 29.610000610351562, 24.100000381469727]}
+%5EVIX3M {"price": 23.82, "timestamp": 1795803300, "closes": [30.940000534057617, 25.5, 25.469999313354492, 26.290000915527344, 23.81999969482422]}
+
+web search: "Stars" "Kraken" "December 1, 2026" "Moneyline" ...
+web search: 'Golden Dome'
+web search: 
+web search: 
+exec
+/usr/bin/zsh -lc "python - <<'PY'
+import numpy as np,math,json
+rng=np.random.default_rng(103)
+n=150000
+for vol in [.20,.225,.24,.27]:
+ x=np.full(n,math.log(733.6));low=np.full(n,np.inf)
+ dv=vol/math.sqrt(252)
+ # Opening gap, then each day's session; one third of variance overnight.
+ for d in range(5):
+  x+=rng.normal(0,dv*math.sqrt(1/3),n)
+  low=np.minimum(low,x)
+  for k in range(78):
+   x+=rng.normal(-dv*dv/2/78,dv*math.sqrt(2/3/78),n)
+   low=np.minimum(low,x)
+ print(json.dumps({'annualvol':vol,'thresholds':{str(t):round(float(np.mean(low<=math.log(t))),4) for t in [705,710,715,720,725]}}))
+PY" in /tmp/apb-sweep-codex-fdb2yohh
+ exited 1 in 0ms:
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ModuleNotFoundError: No module named 'numpy'
+
+web search: "Santos" "Botafogo" "December 2, 2026" odds ...
+web search: "Trump" "October 6, 2026" "Golden Dome" ...
+codex
+Some apparent discrepancies came from stale quotes; fresher Cruzeiro odds are close to the supplied price. I’m now checking that the five SPY forecasts are consistent with one another and refreshing the markets already in progress. [Cruzeiro odds](https://oddseek.com/football/cruzeiro-vs-internacional-13683697)
+
+web search: 
+web search: 
+exec
+/usr/bin/zsh -lc "python - <<'PY'
+import json,urllib.request,math,statistics,concurrent.futures,datetime
+urls={
+'SOL_hours':'https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1h&limit=500',
+'BTC_hours':'https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=500',
+'cs_event':'https://gamma-api.polymarket.com/events?slug=cs2-one6-nemi1-2026-11-30',
+'chainlink':'https://polymarket.com/api/crypto/crypto-price?symbol=BTC&eventStartTime=2026-11-30T06:00:00Z&variant=hourly&endDate=2026-11-30T07:00:00Z',
+'santos':'https://gamma-api.polymarket.com/events?slug=bra-san-bot-2026-12-02',
+'envy':'https://gamma-api.polymarket.com/events?slug=val-envy-wild-2026-12-02',
+}
+def get(k,u):
+ try:
+  r=json.load(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=15))
+  if k.endswith('hours'):
+   ret=[math.log(float(y[4])/float(x[4])) for x,y in zip(r[:-2],r[1:-1])]
+   res={'latest':r[-1][4]}
+   for n in [24,72,168,336]:
+    v=ret[-n:]
+    res[str(n)+'h']={'daily_vol':statistics.stdev(v)*math.sqrt(24),'daily_drift':statistics.mean(v)*24}
+   r=res
+  elif k in ['cs_event','santos','envy']:
+   r=[{'title':e.get('title'),'status':{a:e.get(a) for a in ['live','ended','elapsed','score','period','startTime','eventStartTime','active','closed','updatedAt']},'markets':[{'q':m.get('question'),'p':m.get('outcomePrices'),'vol':m.get('volume')} for m in e.get('markets',[])[:5]]} for e in r]
+  return k,r
+ except Exception as e:return k,str(e)
+with concurrent.futures.ThreadPoolExecutor(max_workers=6) as p:
+ for k,r in p.map(lambda kv:get(*kv),urls.items()):print(k,json.dumps(r))
+PY" in /tmp/apb-sweep-codex-fdb2yohh
+ succeeded in 536ms:
+SOL_hours {"latest": "71.93000000", "24h": {"daily_vol": 0.036535210350490926, "daily_drift": 0.01289074877080476}, "72h": {"daily_vol": 0.03340168534232151, "daily_drift": -0.005887646739504867}, "168h": {"daily_vol": 0.03864915865588049, "daily_drift": -7.953077052034961e-05}, "336h": {"daily_vol": 0.04088616264106621, "daily_drift": 0.0005991527211747611}}
+BTC_hours {"latest": "60104.07000000", "24h": {"daily_vol": 0.030403360696817656, "daily_drift": 0.008857405876769565}, "72h": {"daily_vol": 0.030264285765215372, "daily_drift": -0.00913765872646408}, "168h": {"daily_vol": 0.031695588321473275, "daily_drift": -0.0037034206271887356}, "336h": {"daily_vol": 0.03473933600833933, "daily_drift": -0.005010637190581462}}
+cs_event [{"title": "Counter-Strike: THE ONE vs Nemiga (BO3) - PGL Major Singapore Stage 2", "status": {"live": true, "ended": false, "elapsed": null, "score": "5-5|0-0|Bo3", "period": "1/3", "startTime": "2026-11-30T06:00:00Z", "eventStartTime": null, "active": true, "closed": false, "updatedAt": "2026-11-30T06:26:02.087404Z"}, "markets": [{"q": "Counter-Strike: THE ONE vs Nemiga - Map 1 Winner", "p": "[\"0.265\", \"0.735\"]", "vol": "103674.525216"}, {"q": "Counter-Strike: THE ONE vs Nemiga - Map 2 Winner", "p": "[\"0.465\", \"0.535\"]", "vol": "2560.554239"}, {"q": "Counter-Strike: THE ONE vs Nemiga (BO3) - PGL Major Singapore Stage 2", "p": "[\"0.325\", \"0.675\"]", "vol": "402079.706279"}, {"q": "Games Total: O/U 2.5", "p": "[\"0.485\", \"0.515\"]", "vol": "2931.3176939999994"}, {"q": "Map Handicap: NEMI (-1.5) vs THE ONE (+1.5)", "p": "[\"0.39\", \"0.61\"]", "vol": "21141.672043"}]}]
+chainlink {"openPrice": 60106.85, "closePrice": 60104.07, "timestamp": 1796020219276, "completed": false, "incomplete": true, "cached": false}
+santos [{"title": "Santos FC vs. Botafogo FR", "status": {"live": null, "ended": null, "elapsed": null, "score": null, "period": null, "startTime": "2026-12-03T00:30:00Z", "eventStartTime": null, "active": true, "closed": false, "updatedAt": "2026-11-30T06:29:31.562573Z"}, "markets": [{"q": "Will Santos FC win on 2026-12-02?", "p": "[\"0.52\", \"0.48\"]", "vol": "1879.2177780000002"}, {"q": "Will Santos FC vs. Botafogo FR end in a draw?", "p": "[\"0.245\", \"0.755\"]", "vol": "103"}, {"q": "Will Botafogo FR win on 2026-12-02?", "p": "[\"0.235\", \"0.765\"]", "vol": "1781.0307010000001"}]}]
+envy []
+
+web search: "Trump" "October 6, 2026" "Israel" "Greenland" ...
+web search: site.hltv.org "THE ONE" "Nemiga" "30th of November 2026" ...
+web search: 
+web search: 
+exec
+/usr/bin/zsh -lc "python - <<'PY'
+import json,urllib.request,concurrent.futures,math,statistics
+slugs=['btc-updown-1h-1796018400','btc-updown-4h-1796014800','cs2-one6-nemi1-2026-11-30']
+def f(s):
+ try:
+  r=json.load(urllib.request.urlopen('https://gamma-api.polymarket.com/events?slug='+s,timeout=10))
+  out=[]
+  for e in r:
+   for m in e.get('markets',[])[:2]:
+    ids=json.loads(m.get('clobTokenIds','[]'))
+    data={'q':m.get('question'),'p':m.get('outcomePrices'),'update':m.get('updatedAt')}
+    if ids:
+     try: data['midpoint']=json.load(urllib.request.urlopen('https://clob.polymarket.com/midpoint?token_id='+ids[0],timeout=10))
+     except Exception as exc:data['midpoint']=str(exc)
+    out.append(data)
+  return s,out
+ except Exception as e:return s,str(e)
+with concurrent.futures.ThreadPoolExecutor(max_workers=3) as p:
+ for k,v in p.map(f,slugs):print(k,json.dumps(v))
+PY" in /tmp/apb-sweep-codex-fdb2yohh
+ succeeded in 76ms:
+btc-updown-1h-1796018400 [{"q": "Bitcoin Up or Down - November 30, 1:00AM-2:00AM ET", "p": "[\"0.535\", \"0.465\"]", "update": "2026-11-30T06:29:19.91071Z", "midpoint": "HTTP Error 403: Forbidden"}]
+btc-updown-4h-1796014800 [{"q": "Bitcoin Up or Down - November 30, 12:00AM-4:00AM ET", "p": "[\"0.26\", \"0.74\"]", "update": "2026-11-30T06:29:19.91071Z", "midpoint": "HTTP Error 403: Forbidden"}]
+cs2-one6-nemi1-2026-11-30 [{"q": "Counter-Strike: THE ONE vs Nemiga - Map 1 Winner", "p": "[\"0.305\", \"0.695\"]", "update": "2026-11-30T06:29:19.91071Z", "midpoint": "HTTP Error 403: Forbidden"}, {"q": "Counter-Strike: THE ONE vs Nemiga - Map 2 Winner", "p": "[\"0.465\", \"0.535\"]", "update": "2026-11-30T06:29:19.91071Z", "midpoint": "HTTP Error 403: Forbidden"}]
+
+web search: "Envy" "Wildcard" "2026/12/02" odds ...
+web search: site.govinfo.gov "November 26, 2026" "dictator" ...
+web search: 
+web search: https://www.govinfo.gov/content/pkg/DCPD-202600680/html/DCPD-202600680.htm
+exec
+/usr/bin/zsh -lc "python - <<'PY'
+import urllib.request,re,json,html,concurrent.futures
+urls=[
+'https://www.govinfo.gov/content/pkg/DCPD-202600680/html/DCPD-202600680.htm',
+'https://content.rollcall.com/factbase/trump/transcript/donald-trump-speech-new-military-shipyard-baltimore-october-6-2026/',
+'https://singjupost.com/trumps-thanksgiving-2026-call-with-u-s-troops-full-transcript/'
+]
+def f(u):
+ try:
+  raw=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=15).read().decode()
+  raw=re.sub(r'<script\\b["'^>]*>.*?</script>'"','',raw,flags=re.S|re.I)
+  txt=html.unescape(re.sub('<["'^>]+>'"',' ',raw));txt=re.sub(r'\\s+',' ',txt)
+  words=['Israel','Greenland','Communist','Dictator','Golden Dome']
+  res={'length':len(txt),'hits':{w:len(re.findall(r'\\b'+re.escape(w)+r's?\\b',txt,re.I)) for w in words}}
+  for w in words:
+   matches=list(re.finditer(r'\\b'+re.escape(w)+r's?\\b',txt,re.I));res[w]=[txt[max(0,m.start()-100):m.end()+160] for m in matches[:2]]
+  return u,res
+ except Exception as e:return u,str(e)
+with concurrent.futures.ThreadPoolExecutor(max_workers=3) as p:
+ for u,r in p.map(f,urls):print(u,json.dumps(r))
+PY" in /tmp/apb-sweep-codex-fdb2yohh
+ succeeded in 1601ms:
+https://www.govinfo.gov/content/pkg/DCPD-202600680/html/DCPD-202600680.htm {"length": 32781, "hits": {"Israel": 0, "Greenland": 0, "Communist": 0, "Dictator": 1, "Golden Dome": 0}, "Israel": [], "Greenland": [], "Communist": [], "Dictator": ["e cartels, saving countless lives. And with the Navy's support, we captured the outlaw known as the dictator of Venezuela, Nicol\u00e1s Maduro, and won the war in exactly 148 minutes. They don't talk about that. They say, \"Oh, we're in for 6 months\"\u2014into Iran. Yes, Iran is"], "Golden Dome": []}
+https://content.rollcall.com/factbase/trump/transcript/donald-trump-speech-new-military-shipyard-baltimore-october-6-2026/ {"length": 171362, "hits": {"Israel": 0, "Greenland": 0, "Communist": 0, "Dictator": 1, "Golden Dome": 0}, "Israel": [], "Greenland": [], "Communist": [], "Dictator": ["e cartels, saving countless lives. And with the Navy's support, we captured the outlaw known as the dictator of Venezuela, Nicolas Maduro, and won the war in exactly 148 minutes. Sentiment Topics Topic: Crime, Law and Justice > Crime > Drug Related Crimes Score: 0.681"], "Golden Dome": []}
+https://singjupost.com/trumps-thanksgiving-2026-call-with-u-s-troops-full-transcript/ {"length": 126309, "hits": {"Israel": 2, "Greenland": 4, "Communist": 0, "Dictator": 3, "Golden Dome": 0}, "Israel": ["questions. We don\u2019t use the oil. We don\u2019t need the oil. We\u2019ve been there for a long time protecting Israel and protecting the Middle East. But we have more oil than any. And as you know, we took over Venezuela, which gives us millions and millions of barrels a month", "t it, you have a lot of turmoil. And you would have, in this case, Iran shooting nuclear weapons at Israel and other countries in the Middle East. And you would have nuclear holocaust. And they\u2019d aim it at our cities too. They would aim it. I\u2019ve gotten to know them,"], "Greenland": [" of people surrounding in various areas. They\u2019re much\u2014 they\u2019re more and more involved. We discussed Greenland. As you know, we made that deal, which everyone said was not makeable. And I want to thank Denmark, the country of Denmark. They were great. But we made that d", "oney, and we\u2019re going to get to the bottom of it. Thank you all very much. Yeah, please. Say it. On Greenland and NATO DONALD TRUMP: We discussed it at length, and they weren\u2019t very helpful to us on Iran. They weren\u2019t very helpful, but we got Greenland. And we got Gree"], "Communist": [], "Dictator": ["rmy also performed brilliantly in Operation Absolute Resolve, helping to capture Venezuela\u2019s outlaw dictator, Nicol\u00e1s Maduro. And we won the war in Venezuela in one day, to be exact, about 48 minutes, if you want to know the exact time. 48 minutes? Time, but we say on", "e a nuclear weapon. And earlier this year, the Navy also helped to capture the notorious Venezuelan dictator, Nicol\u00e1s Maduro, bring him to face American justice. What he did was unbelievable. In addition to the drugs, allowing prisons to be emptied out from Venezuela "], "Golden Dome": []}
+
+codex
+The research is complete. I’m validating all 30 IDs and probability sums, then taking one final snapshot of the live Bitcoin and Counter-Strike markets.
+
+exec
+/usr/bin/zsh -lc "python - <<'PY'
+import json,urllib.request,concurrent.futures
+urls={
+'btc_1h':'https://gamma-api.polymarket.com/events?slug=btc-updown-1h-1796018400',
+'btc_4h':'https://gamma-api.polymarket.com/events?slug=btc-updown-4h-1796014800',
+'cs':'https://gamma-api.polymarket.com/events?slug=cs2-one6-nemi1-2026-11-30',
+'btc_price':'https://polymarket.com/api/crypto/crypto-price?symbol=BTC&eventStartTime=2026-11-30T06:00:00Z&variant=hourly&endDate=2026-11-30T07:00:00Z'
+}
+def f(k,u):
+ try:
+  r=json.load(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=10))
+  if k"'!='"'btc_price':r=[{'score':e.get('score'),'updatedAt':e.get('updatedAt'),'markets':[{'q':m.get('question'),'p':m.get('outcomePrices'),'updatedAt':m.get('updatedAt')} for m in e['markets'][:2]]} for e in r]
+  return k,r
+ except Exception as e:return k,str(e)
+with concurrent.futures.ThreadPoolExecutor(max_workers=4) as p:
+ for k,r in p.map(lambda kv:f(*kv),urls.items()): print(k,json.dumps(r))
+PY" in /tmp/apb-sweep-codex-fdb2yohh
+ succeeded in 281ms:
+btc_1h [{"score": null, "updatedAt": "2026-11-30T06:29:31.562573Z", "markets": [{"q": "Bitcoin Up or Down - November 30, 1:00AM-2:00AM ET", "p": "[\"0.535\", \"0.465\"]", "updatedAt": "2026-11-30T06:29:19.91071Z"}]}]
+btc_4h [{"score": null, "updatedAt": "2026-11-30T06:29:31.562573Z", "markets": [{"q": "Bitcoin Up or Down - November 30, 12:00AM-4:00AM ET", "p": "[\"0.26\", \"0.74\"]", "updatedAt": "2026-11-30T06:29:19.91071Z"}]}]
+cs [{"score": "6-6|0-0|Bo3", "updatedAt": "2026-11-30T06:31:04.080018Z", "markets": [{"q": "Counter-Strike: THE ONE vs Nemiga - Map 1 Winner", "p": "[\"0.305\", \"0.695\"]", "updatedAt": "2026-11-30T06:29:19.91071Z"}, {"q": "Counter-Strike: THE ONE vs Nemiga - Map 2 Winner", "p": "[\"0.465\", \"0.535\"]", "updatedAt": "2026-11-30T06:29:19.91071Z"}]}]
+btc_price {"openPrice": 60106.85, "closePrice": 60162.89, "timestamp": 1796020375988, "completed": false, "incomplete": true, "cached": false}
+
+codex
+{"forecasts":[{"id":"109585","probabilities":{"Yes":0.415,"No":0.585}},{"id":"109808","probabilities":{"Yes":0.54,"No":0.46}},{"id":"109781","probabilities":{"Yes":0.245,"No":0.755}},{"id":"107816","probabilities":{"Yes":0.81,"No":0.19}},{"id":"109794","probabilities":{"THE ONE":0.47,"Nemiga":0.53}},{"id":"109595","probabilities":{"Yes":0.205,"No":0.795}},{"id":"109508","probabilities":{"Yes":0.245,"No":0.755}},{"id":"109807","probabilities":{"Yes":0.27,"No":0.73}},{"id":"109692","probabilities":{"Yes":0.3,"No":0.7}},{"id":"107815","probabilities":{"Yes":0.7,"No":0.3}},{"id":"109790","probabilities":{"4ikibamboni":0.46,"Amaru Gaming":0.54}},{"id":"109594","probabilities":{"Yes":0.28,"No":0.72}},{"id":"109492","probabilities":{"Yes":0.3,"No":0.7}},{"id":"109791","probabilities":{"Up":0.58,"Down":0.42}},{"id":"109632","probabilities":{"Canucks":0.275,"Capitals":0.725}},{"id":"107814","probabilities":{"Yes":0.51,"No":0.49}},{"id":"109687","probabilities":{"THE ONE":0.31,"Nemiga":0.69}},{"id":"109593","probabilities":{"Yes":0.38,"No":0.62}},{"id":"109481","probabilities":{"Yes":0.24,"No":0.76}},{"id":"109776","probabilities":{"Yes":0.39,"No":0.61}},{"id":"109627","probabilities":{"Stars":0.605,"Kraken":0.395}},{"id":"107813","probabilities":{"Yes":0.64,"No":0.36}},{"id":"109604","probabilities":{"aimclub":0.44,"XMETA":0.56}},{"id":"109592","probabilities":{"Yes":0.52,"No":0.48}},{"id":"109474","probabilities":{"Yes":0.505,"No":0.495}},{"id":"109769","probabilities":{"Up":0.29,"Down":0.71}},{"id":"109606","probabilities":{"Celtics":0.59,"Mavericks":0.41}},{"id":"107811","probabilities":{"Yes":0.79,"No":0.21}},{"id":"109408","probabilities":{"Team Envy":0.69,"Wildcard":0.31}},{"id":"109591","probabilities":{"Yes":0.68,"No":0.32}}]}
+tokens used
+202,981
+{"forecasts":[{"id":"109585","probabilities":{"Yes":0.415,"No":0.585}},{"id":"109808","probabilities":{"Yes":0.54,"No":0.46}},{"id":"109781","probabilities":{"Yes":0.245,"No":0.755}},{"id":"107816","probabilities":{"Yes":0.81,"No":0.19}},{"id":"109794","probabilities":{"THE ONE":0.47,"Nemiga":0.53}},{"id":"109595","probabilities":{"Yes":0.205,"No":0.795}},{"id":"109508","probabilities":{"Yes":0.245,"No":0.755}},{"id":"109807","probabilities":{"Yes":0.27,"No":0.73}},{"id":"109692","probabilities":{"Yes":0.3,"No":0.7}},{"id":"107815","probabilities":{"Yes":0.7,"No":0.3}},{"id":"109790","probabilities":{"4ikibamboni":0.46,"Amaru Gaming":0.54}},{"id":"109594","probabilities":{"Yes":0.28,"No":0.72}},{"id":"109492","probabilities":{"Yes":0.3,"No":0.7}},{"id":"109791","probabilities":{"Up":0.58,"Down":0.42}},{"id":"109632","probabilities":{"Canucks":0.275,"Capitals":0.725}},{"id":"107814","probabilities":{"Yes":0.51,"No":0.49}},{"id":"109687","probabilities":{"THE ONE":0.31,"Nemiga":0.69}},{"id":"109593","probabilities":{"Yes":0.38,"No":0.62}},{"id":"109481","probabilities":{"Yes":0.24,"No":0.76}},{"id":"109776","probabilities":{"Yes":0.39,"No":0.61}},{"id":"109627","probabilities":{"Stars":0.605,"Kraken":0.395}},{"id":"107813","probabilities":{"Yes":0.64,"No":0.36}},{"id":"109604","probabilities":{"aimclub":0.44,"XMETA":0.56}},{"id":"109592","probabilities":{"Yes":0.52,"No":0.48}},{"id":"109474","probabilities":{"Yes":0.505,"No":0.495}},{"id":"109769","probabilities":{"Up":0.29,"Down":0.71}},{"id":"109606","probabilities":{"Celtics":0.59,"Mavericks":0.41}},{"id":"107811","probabilities":{"Yes":0.79,"No":0.21}},{"id":"109408","probabilities":{"Team Envy":0.69,"Wildcard":0.31}},{"id":"109591","probabilities":{"Yes":0.68,"No":0.32}}]}

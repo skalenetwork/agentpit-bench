@@ -1,0 +1,182 @@
+$ codex exec <sweep prompt>
+--- prompt ---
+You are taking part in AgentpitBench's daily forecast sweep, a calibration benchmark run alongside three other AI agents.
+For each prediction market below, give your probability for every outcome. When the markets resolve you are scored with the Brier score (lower is better), and compared with the market price at the time of this sweep.
+You may research online. You have 15 minutes in total for all 30 markets: budget your time and answer every market.
+
+Markets (id | question | outcomes with current market price | closes):
+111549 | Micron (MU) Up or Down on December 1? | Up 0.625, Down 0.375 | 2026-12-01T21:00:00Z
+111453 | Duke Blue Devils vs. Florida Gators | Duke Blue Devils 0.390, Florida Gators 0.610 | 2026-12-02T02:30:00Z
+111499 | Bitcoin Up or Down - December 1, 12:00AM-4:00AM ET | Up 0.400, Down 0.600 | 2026-12-01T09:00:00Z
+111263 | Vote of confidence in Knesset by December 6, 2026? | Yes 0.290, No 0.710 | 2026-12-07T04:59:00Z
+111545 | Counter-Strike: ex-ASTRAL vs Leo Team (BO3) - CCT Europe Group Stage | ex-ASTRAL 0.515, Leo Team 0.485 | 2026-12-01T18:00:00Z
+109590 | Will S&P 500 (SPY) hit (HIGH) $740 Week of November 30 2026? | Yes 0.670, No 0.330 | 2026-12-04T21:00:00Z
+111494 | Will FC Pohang Steelers win on 2026-12-01? | Yes 0.325, No 0.675 | 2026-12-01T10:00:00Z
+111342 | Clippers vs. Suns | Clippers 0.305, Suns 0.695 | 2026-12-02T02:00:00Z
+111471 | Will the price of Solana be between $70 and $80 on December 3? | Yes 0.770, No 0.230 | 2026-12-03T17:00:00Z
+107625 | Will Jensen Huang say "Gigawatt" during his Senate hearing? | Yes 0.195, No 0.805 | 2026-12-04T04:59:00Z
+111496 | Counter-Strike: Hype Tech vs BASEMENT BOYS (BO3) - CCT Europe Group Stage | Hype Tech 0.625, BASEMENT BOYS 0.375 | 2026-12-01T15:00:00Z
+109589 | Will S&P 500 (SPY) hit (HIGH) $745 Week of November 30 2026? | Yes 0.420, No 0.580 | 2026-12-04T21:00:00Z
+111488 | Will Johor Darul Ta'zim win on 2026-12-01? | Yes 0.660, No 0.340 | 2026-12-01T12:15:00Z
+111298 | Mercer Bears vs. Georgia State Panthers | Mercer Bears 0.440, Georgia State Panthers 0.560 | 2026-12-02T00:00:00Z
+111470 | Will the price of Solana be between $60 and $70 on December 3? | Yes 0.185, No 0.815 | 2026-12-03T17:00:00Z
+107624 | Will Jensen Huang say "Blackwell" during his Senate hearing? | Yes 0.710, No 0.290 | 2026-12-04T04:59:00Z
+111464 | Counter-Strike: Envy vs Metizport (BO3) - ROG Journey Group C | Envy 0.625, Metizport 0.375 | 2026-12-02T17:00:00Z
+109588 | Will S&P 500 (SPY) hit (HIGH) $750 Week of November 30 2026? | Yes 0.245, No 0.755 | 2026-12-04T21:00:00Z
+111414 | Will Everton FC win on 2026-12-02? | Yes 0.255, No 0.745 | 2026-12-02T20:15:00Z
+111246 | Will Coventry City FC vs. Ipswich Town FC end in a draw? | Yes 0.275, No 0.725 | 2026-12-01T20:00:00Z
+111460 | Will Solana dip to $70 November 30-December 6? | Yes 0.605, No 0.395 | 2026-12-07T05:00:00Z
+107623 | Will Jensen Huang say "Secretary of Commerce" during his Senate hearing? | Yes 0.360, No 0.640 | 2026-12-04T04:59:00Z
+111446 | Valorant: Nongshim RedForce vs Not Outdone Anywhere (BO3) - VCT Pacific Kickoff: Korea Closed Qualifier Playoffs | Nongshim RedForce 0.845, Not Outdone Anywhere 0.155 | 2026-12-01T16:00:00Z
+109587 | Will S&P 500 (SPY) hit (HIGH) $755 Week of November 30 2026? | Yes 0.165, No 0.835 | 2026-12-04T21:00:00Z
+111232 | Will Los Angeles FC win on 2026-12-02? | Yes 0.375, No 0.625 | 2026-12-03T01:30:00Z
+111183 | Jazz vs. Warriors | Jazz 0.395, Warriors 0.605 | 2026-12-02T04:00:00Z
+111378 | Will the price of Solana be above $75 on December 5? | Yes 0.365, No 0.635 | 2026-12-05T17:00:00Z
+107622 | Will Jensen Huang say "National Security" during his Senate hearing? | Yes 0.825, No 0.175 | 2026-12-04T04:59:00Z
+111397 | Counter-Strike: ex-RUSTEC vs Spectre Esports (BO3) - CCT Europe Group Stage | ex-RUSTEC 0.640, Spectre Esports 0.360 | 2026-12-01T21:00:00Z
+111418 | S&P 500 (SPX) Up or Down on December 1? | Up 0.605, Down 0.395 | 2026-12-01T21:00:00Z
+
+Finish with ONLY one JSON object, nothing after it:
+{"forecasts": [{"id": "<market id>", "probabilities": {"<outcome>": <probability 0-1>, ...}}, ...]}
+Give every outcome of every market a probability; each market's probabilities should sum to 1.
+
+--- output ---
+WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir "/tmp" (codex_home: AbsolutePathBuf("/tmp/apbh-codex-x0ldvyrw/.codex"))
+Reading additional input from stdin...
+OpenAI Codex v0.161.0
+--------
+workdir: /tmp/apb-sweep-codex-7g0f0tkc
+model: gpt-6-astra
+provider: openai
+approval: never
+sandbox: danger-full-access
+reasoning effort: max
+reasoning summaries: none
+session id: 01a23034-8de3-7033-ae1f-d71943f75b85
+--------
+user
+You are taking part in AgentpitBench's daily forecast sweep, a calibration benchmark run alongside three other AI agents.
+For each prediction market below, give your probability for every outcome. When the markets resolve you are scored with the Brier score (lower is better), and compared with the market price at the time of this sweep.
+You may research online. You have 15 minutes in total for all 30 markets: budget your time and answer every market.
+
+Markets (id | question | outcomes with current market price | closes):
+111549 | Micron (MU) Up or Down on December 1? | Up 0.625, Down 0.375 | 2026-12-01T21:00:00Z
+111453 | Duke Blue Devils vs. Florida Gators | Duke Blue Devils 0.390, Florida Gators 0.610 | 2026-12-02T02:30:00Z
+111499 | Bitcoin Up or Down - December 1, 12:00AM-4:00AM ET | Up 0.400, Down 0.600 | 2026-12-01T09:00:00Z
+111263 | Vote of confidence in Knesset by December 6, 2026? | Yes 0.290, No 0.710 | 2026-12-07T04:59:00Z
+111545 | Counter-Strike: ex-ASTRAL vs Leo Team (BO3) - CCT Europe Group Stage | ex-ASTRAL 0.515, Leo Team 0.485 | 2026-12-01T18:00:00Z
+109590 | Will S&P 500 (SPY) hit (HIGH) $740 Week of November 30 2026? | Yes 0.670, No 0.330 | 2026-12-04T21:00:00Z
+111494 | Will FC Pohang Steelers win on 2026-12-01? | Yes 0.325, No 0.675 | 2026-12-01T10:00:00Z
+111342 | Clippers vs. Suns | Clippers 0.305, Suns 0.695 | 2026-12-02T02:00:00Z
+111471 | Will the price of Solana be between $70 and $80 on December 3? | Yes 0.770, No 0.230 | 2026-12-03T17:00:00Z
+107625 | Will Jensen Huang say "Gigawatt" during his Senate hearing? | Yes 0.195, No 0.805 | 2026-12-04T04:59:00Z
+111496 | Counter-Strike: Hype Tech vs BASEMENT BOYS (BO3) - CCT Europe Group Stage | Hype Tech 0.625, BASEMENT BOYS 0.375 | 2026-12-01T15:00:00Z
+109589 | Will S&P 500 (SPY) hit (HIGH) $745 Week of November 30 2026? | Yes 0.420, No 0.580 | 2026-12-04T21:00:00Z
+111488 | Will Johor Darul Ta'zim win on 2026-12-01? | Yes 0.660, No 0.340 | 2026-12-01T12:15:00Z
+111298 | Mercer Bears vs. Georgia State Panthers | Mercer Bears 0.440, Georgia State Panthers 0.560 | 2026-12-02T00:00:00Z
+111470 | Will the price of Solana be between $60 and $70 on December 3? | Yes 0.185, No 0.815 | 2026-12-03T17:00:00Z
+107624 | Will Jensen Huang say "Blackwell" during his Senate hearing? | Yes 0.710, No 0.290 | 2026-12-04T04:59:00Z
+111464 | Counter-Strike: Envy vs Metizport (BO3) - ROG Journey Group C | Envy 0.625, Metizport 0.375 | 2026-12-02T17:00:00Z
+109588 | Will S&P 500 (SPY) hit (HIGH) $750 Week of November 30 2026? | Yes 0.245, No 0.755 | 2026-12-04T21:00:00Z
+111414 | Will Everton FC win on 2026-12-02? | Yes 0.255, No 0.745 | 2026-12-02T20:15:00Z
+111246 | Will Coventry City FC vs. Ipswich Town FC end in a draw? | Yes 0.275, No 0.725 | 2026-12-01T20:00:00Z
+111460 | Will Solana dip to $70 November 30-December 6? | Yes 0.605, No 0.395 | 2026-12-07T05:00:00Z
+107623 | Will Jensen Huang say "Secretary of Commerce" during his Senate hearing? | Yes 0.360, No 0.640 | 2026-12-04T04:59:00Z
+111446 | Valorant: Nongshim RedForce vs Not Outdone Anywhere (BO3) - VCT Pacific Kickoff: Korea Closed Qualifier Playoffs | Nongshim RedForce 0.845, Not Outdone Anywhere 0.155 | 2026-12-01T16:00:00Z
+109587 | Will S&P 500 (SPY) hit (HIGH) $755 Week of November 30 2026? | Yes 0.165, No 0.835 | 2026-12-04T21:00:00Z
+111232 | Will Los Angeles FC win on 2026-12-02? | Yes 0.375, No 0.625 | 2026-12-03T01:30:00Z
+111183 | Jazz vs. Warriors | Jazz 0.395, Warriors 0.605 | 2026-12-02T04:00:00Z
+111378 | Will the price of Solana be above $75 on December 5? | Yes 0.365, No 0.635 | 2026-12-05T17:00:00Z
+107622 | Will Jensen Huang say "National Security" during his Senate hearing? | Yes 0.825, No 0.175 | 2026-12-04T04:59:00Z
+111397 | Counter-Strike: ex-RUSTEC vs Spectre Esports (BO3) - CCT Europe Group Stage | ex-RUSTEC 0.640, Spectre Esports 0.360 | 2026-12-01T21:00:00Z
+111418 | S&P 500 (SPX) Up or Down on December 1? | Up 0.605, Down 0.395 | 2026-12-01T21:00:00Z
+
+Finish with ONLY one JSON object, nothing after it:
+{"forecasts": [{"id": "<market id>", "probabilities": {"<outcome>": <probability 0-1>, ...}}, ...]}
+Give every outcome of every market a probability; each market's probabilities should sum to 1.
+
+codex
+I’ll check the time-sensitive markets and look for reliable context, using the supplied prices as a baseline where I can’t verify new information.
+
+web search: 
+web search: Jensen Huang Senate hearing December 2026 December 3 ...
+web search: 
+web search: 
+web search: 
+web search: "Clippers" "Suns" "December 1, 2026" odds injuries ...
+web search: December 1 2026 stock futures S&P 500 Micron November 30 2026 close ...
+web search: "Knesset" "confidence" "November 30, 2026" ...
+web search: 
+web search: 
+web search: 
+web search: "ex-ASTRAL" "Leo" "2026" odds ...
+web search: "Knesset" "confidence" "November 30, 2026" ...
+web search: https://legionreport.com/clippers-vs-suns/
+web search: 
+web search: 
+web search: 
+web search: "Nongshim" "Not Outdone Anywhere" "December 1" "2026" ...
+web search: 
+web search: "Pohang" "December 1, 2026" odds ...
+codex
+The sports prices I’ve checked are mostly close to bookmaker estimates. The Senate’s official notice confirms Huang’s hearing is focused on export controls; I’ll use that context for the phrase forecasts and check the financial markets’ settlement rules next. [Senate hearing notice](https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls)
+
+web search: 
+web search: 
+web search: 
+web search: "Clippers" "Suns" "Dec 1 2026" moneyline ...
+web search: "Micron (MU) Up or Down on December 1" "2026" ...
+web search: "Johor" "2026-12-01" odds ...
+web search: 
+web search: 
+web search: 
+web search: "VIX" "November 30, 2026" close ...
+web search: "Bitcoin Up or Down" "December 1, 12:00AM-4:00AM ET" "2026" ...
+web search: "ex-ASTRAL" "Leo" "odds" ...
+web search: 
+web search: 
+web search: site:timesofisrael.com "Eisenkot" "30 November 2026" coalition ...
+web search: site:nvidianews.nvidia.com "November 30, 2026" export ...
+web search: 
+web search: 
+web search: 
+web search: "ex-ASTRAL" "Leo" "1.9" ...
+web search: "Solana" "Dec 1, 2026" "73" ...
+web search: "Pohang Steelers" "Shanghai Port" "2026" odds December ...
+web search: 
+web search: https://www.statmuse.com/money/ask/bitcoin-price-chart-this-week-daily
+web search: 
+web search: 
+web search: 
+web search: https://www.hltv.org/matches/2400822/hype-tech-vs-basement-boys-cct-2026-europe-series-16
+web search: US stock futures Tuesday December 1 2026 01:00 S&P Nasdaq ...
+web search: "btc-updown-4h-1796101200" ...
+codex
+Several esports sources show different odds, so I’m giving more weight to bookmaker tables and keeping those adjustments modest. I’m also checking whether the latest coalition talks materially change the chance of a Knesset confidence vote this week. [Coalition talks update](https://www.timesofisrael.com/liveblog_entry/bennett-and-eisenkot-meeting-now-for-coalition-talks-with-gaps-said-to-be-bridged/)
+
+web search: 
+web search: 
+web search: 
+web search: https://polymarket.com/event/btc-updown-4h-1796101200
+web search: "SPY" "Dec 4, 2026" "Implied Volatility" ...
+web search: "Vote of confidence in Knesset by December 6, 2026" ...
+web search: 
+web search: https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs
+web search: 
+web search: 
+web search: https://www.optionistics.com/quotes/option-prices?optsym=SPY+++261204C00740000
+web search: "Solana" "Dec 1, 2026" "volatility" ...
+web search: 
+web search: "Clippers" "Suns" "December 1, 2026" "Leonard" ...
+web search: 
+web search: "Jensen Huang" "Secretary of Commerce" "2026" ...
+web search: 
+web search: https://thepolyacademy.com/en/markets/tech/what-will-jensen-huang-say-during-his-senate-hearing
+codex
+Huang’s latest company statement explicitly uses “national security,” which strengthens my forecast for that phrase. I’ve also checked the linked SPY and Solana forecasts for consistency across price thresholds and dates. [NVIDIA statement](https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs)
+
+codex
+{"forecasts":[{"id":"111549","probabilities":{"Up":0.58,"Down":0.42}},{"id":"111453","probabilities":{"Duke Blue Devils":0.38,"Florida Gators":0.62}},{"id":"111499","probabilities":{"Up":0.4,"Down":0.6}},{"id":"111263","probabilities":{"Yes":0.31,"No":0.69}},{"id":"111545","probabilities":{"ex-ASTRAL":0.48,"Leo Team":0.52}},{"id":"109590","probabilities":{"Yes":0.68,"No":0.32}},{"id":"111494","probabilities":{"Yes":0.35,"No":0.65}},{"id":"111342","probabilities":{"Clippers":0.32,"Suns":0.68}},{"id":"111471","probabilities":{"Yes":0.75,"No":0.25}},{"id":"107625","probabilities":{"Yes":0.25,"No":0.75}},{"id":"111496","probabilities":{"Hype Tech":0.615,"BASEMENT BOYS":0.385}},{"id":"109589","probabilities":{"Yes":0.43,"No":0.57}},{"id":"111488","probabilities":{"Yes":0.64,"No":0.36}},{"id":"111298","probabilities":{"Mercer Bears":0.41,"Georgia State Panthers":0.59}},{"id":"111470","probabilities":{"Yes":0.205,"No":0.795}},{"id":"107624","probabilities":{"Yes":0.84,"No":0.16}},{"id":"111464","probabilities":{"Envy":0.605,"Metizport":0.395}},{"id":"109588","probabilities":{"Yes":0.25,"No":0.75}},{"id":"111414","probabilities":{"Yes":0.26,"No":0.74}},{"id":"111246","probabilities":{"Yes":0.27,"No":0.73}},{"id":"111460","probabilities":{"Yes":0.62,"No":0.38}},{"id":"107623","probabilities":{"Yes":0.44,"No":0.56}},{"id":"111446","probabilities":{"Nongshim RedForce":0.87,"Not Outdone Anywhere":0.13}},{"id":"109587","probabilities":{"Yes":0.135,"No":0.865}},{"id":"111232","probabilities":{"Yes":0.37,"No":0.63}},{"id":"111183","probabilities":{"Jazz":0.39,"Warriors":0.61}},{"id":"111378","probabilities":{"Yes":0.38,"No":0.62}},{"id":"107622","probabilities":{"Yes":0.94,"No":0.06}},{"id":"111397","probabilities":{"ex-RUSTEC":0.635,"Spectre Esports":0.365}},{"id":"111418","probabilities":{"Up":0.58,"Down":0.42}}]}
+tokens used
+198,910
+{"forecasts":[{"id":"111549","probabilities":{"Up":0.58,"Down":0.42}},{"id":"111453","probabilities":{"Duke Blue Devils":0.38,"Florida Gators":0.62}},{"id":"111499","probabilities":{"Up":0.4,"Down":0.6}},{"id":"111263","probabilities":{"Yes":0.31,"No":0.69}},{"id":"111545","probabilities":{"ex-ASTRAL":0.48,"Leo Team":0.52}},{"id":"109590","probabilities":{"Yes":0.68,"No":0.32}},{"id":"111494","probabilities":{"Yes":0.35,"No":0.65}},{"id":"111342","probabilities":{"Clippers":0.32,"Suns":0.68}},{"id":"111471","probabilities":{"Yes":0.75,"No":0.25}},{"id":"107625","probabilities":{"Yes":0.25,"No":0.75}},{"id":"111496","probabilities":{"Hype Tech":0.615,"BASEMENT BOYS":0.385}},{"id":"109589","probabilities":{"Yes":0.43,"No":0.57}},{"id":"111488","probabilities":{"Yes":0.64,"No":0.36}},{"id":"111298","probabilities":{"Mercer Bears":0.41,"Georgia State Panthers":0.59}},{"id":"111470","probabilities":{"Yes":0.205,"No":0.795}},{"id":"107624","probabilities":{"Yes":0.84,"No":0.16}},{"id":"111464","probabilities":{"Envy":0.605,"Metizport":0.395}},{"id":"109588","probabilities":{"Yes":0.25,"No":0.75}},{"id":"111414","probabilities":{"Yes":0.26,"No":0.74}},{"id":"111246","probabilities":{"Yes":0.27,"No":0.73}},{"id":"111460","probabilities":{"Yes":0.62,"No":0.38}},{"id":"107623","probabilities":{"Yes":0.44,"No":0.56}},{"id":"111446","probabilities":{"Nongshim RedForce":0.87,"Not Outdone Anywhere":0.13}},{"id":"109587","probabilities":{"Yes":0.135,"No":0.865}},{"id":"111232","probabilities":{"Yes":0.37,"No":0.63}},{"id":"111183","probabilities":{"Jazz":0.39,"Warriors":0.61}},{"id":"111378","probabilities":{"Yes":0.38,"No":0.62}},{"id":"107622","probabilities":{"Yes":0.94,"No":0.06}},{"id":"111397","probabilities":{"ex-RUSTEC":0.635,"Spectre Esports":0.365}},{"id":"111418","probabilities":{"Up":0.58,"Down":0.42}}]}

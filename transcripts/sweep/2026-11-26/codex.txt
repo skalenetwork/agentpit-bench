@@ -1,0 +1,406 @@
+$ codex exec <sweep prompt>
+--- prompt ---
+You are taking part in AgentpitBench's daily forecast sweep, a calibration benchmark run alongside three other AI agents.
+For each prediction market below, give your probability for every outcome. When the markets resolve you are scored with the Brier score (lower is better), and compared with the market price at the time of this sweep.
+You may research online. You have 15 minutes in total for all 30 markets: budget your time and answer every market.
+
+Markets (id | question | outcomes with current market price | closes):
+102860 | Will RC Celta de Vigo win on 2026-11-26? | Yes 0.245, No 0.755 | 2026-11-26T17:45:00Z
+102561 | Will Junts win exactly 6 seats in the 2026 Spanish general election? | Yes 0.160, No 0.840 | 2026-11-30T04:59:00Z
+102997 | Grizzlies vs. Timberwolves | Grizzlies 0.385, Timberwolves 0.615 | 2026-11-28T01:30:00Z
+102980 | Will Ethereum reach $1,750 on November 26? | Yes 0.235, No 0.765 | 2026-11-27T05:00:00Z
+102945 | Counter-Strike: Heroic vs FaZe - Map 1 Winner | Heroic 0.465, FaZe 0.535 | 2026-11-26T12:00:00Z
+96459 | Will Salesforce say "AI" 50+ times during earnings call? | Yes 0.305, No 0.695 | 2026-12-03T04:59:00Z
+102848 | Will Brentford FC win on 2026-11-28? | Yes 0.300, No 0.700 | 2026-11-28T15:00:00Z
+102560 | Will Junts win exactly 5 seats in the 2026 Spanish general election? | Yes 0.265, No 0.735 | 2026-11-30T04:59:00Z
+102994 | Warriors vs. Trail Blazers | Warriors 0.265, Trail Blazers 0.735 | 2026-11-28T02:30:00Z
+102974 | Will Ethereum reach $2,050 on November 26? | Yes 0.330, No 0.670 | 2026-11-27T05:00:00Z
+102810 | Counter-Strike: Heroic vs FaZe - Map 2 Winner | Heroic 0.550, FaZe 0.450 | 2026-11-26T12:00:00Z
+41433 | Will MicroStrategy (MSTR) hit (HIGH) $210 in November? | Yes 0.500, No 0.500 | 2026-12-01T04:59:59Z
+102807 | Will Atlas FC win on 2026-11-28? | Yes 0.285, No 0.715 | 2026-11-29T01:00:00Z
+102559 | Will Junts win exactly 4 seats in the 2026 Spanish general election? | Yes 0.235, No 0.765 | 2026-11-30T04:59:00Z
+102948 | 76ers vs. Rockets | 76ers 0.315, Rockets 0.685 | 2026-11-29T01:30:00Z
+102952 | Will Ethereum dip to $1,650 on November 26? | Yes 0.360, No 0.640 | 2026-11-27T05:00:00Z
+102791 | Dota 2: Team Synapse vs PuckChamp (BO3) - European Pro League Playoffs | Team Synapse 0.595, PuckChamp 0.405 | 2026-11-26T16:00:00Z
+95682 | Will Marvell (MRVL) beat quarterly earnings? | Yes 0.410, No 0.590 | 2026-12-01T22:00:00Z
+102780 | Will Deportivo Toluca FC win on 2026-11-28? | Yes 0.540, No 0.460 | 2026-11-29T01:00:00Z
+102558 | Will Junts win fewer than 4 seats in the 2026 Spanish general election? | Yes 0.195, No 0.805 | 2026-11-30T04:59:00Z
+102742 | Mavericks vs. Suns | Mavericks 0.485, Suns 0.515 | 2026-11-28T02:00:00Z
+102937 | Will Bitcoin dip to $59,000 on November 26? | Yes 0.195, No 0.805 | 2026-11-27T05:00:00Z
+102781 | Dota 2: Spirit Academy vs Inner Circle (BO3) - European Pro League Playoffs | Spirit Academy 0.435, Inner Circle 0.565 | 2026-11-26T22:00:00Z
+61657 | Will Canada's GDP growth rate MoM in September 2026 be between 0.0% and 0.1%? | Yes 0.235, No 0.765 | 2026-11-30T12:30:00Z
+102718 | Will SS Lazio win on 2026-11-28? | Yes 0.455, No 0.545 | 2026-11-28T17:00:00Z
+102216 | Will Trump's approval rating be between 37.0 and 37.4 on November 27, 2026? | Yes 0.165, No 0.835 | 2026-11-28T04:59:00Z
+102721 | Canucks vs. Flyers | Canucks 0.325, Flyers 0.675 | 2026-11-27T20:00:00Z
+102936 | Will Bitcoin dip to $60,000 on November 26? | Yes 0.570, No 0.430 | 2026-11-27T05:00:00Z
+102769 | Dota 2: GamerLegion vs Aurora - Game 1 Winner | GamerLegion 0.415, Aurora 0.585 | 2026-11-26T16:00:00Z
+61656 | Will Canada's GDP growth rate MoM in September 2026 be less than -0.2%? | Yes 0.275, No 0.725 | 2026-11-30T12:30:00Z
+
+Finish with ONLY one JSON object, nothing after it:
+{"forecasts": [{"id": "<market id>", "probabilities": {"<outcome>": <probability 0-1>, ...}}, ...]}
+Give every outcome of every market a probability; each market's probabilities should sum to 1.
+
+--- output ---
+WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir "/tmp" (codex_home: AbsolutePathBuf("/tmp/apbh-codex-k_flcvjd/.codex"))
+Reading additional input from stdin...
+OpenAI Codex v0.161.0
+--------
+workdir: /tmp/apb-sweep-codex-4rnhvzh0
+model: gpt-6-astra
+provider: openai
+approval: never
+sandbox: danger-full-access
+reasoning effort: max
+reasoning summaries: none
+session id: 01a21673-93c4-7142-a577-39c70bbb4f6d
+--------
+user
+You are taking part in AgentpitBench's daily forecast sweep, a calibration benchmark run alongside three other AI agents.
+For each prediction market below, give your probability for every outcome. When the markets resolve you are scored with the Brier score (lower is better), and compared with the market price at the time of this sweep.
+You may research online. You have 15 minutes in total for all 30 markets: budget your time and answer every market.
+
+Markets (id | question | outcomes with current market price | closes):
+102860 | Will RC Celta de Vigo win on 2026-11-26? | Yes 0.245, No 0.755 | 2026-11-26T17:45:00Z
+102561 | Will Junts win exactly 6 seats in the 2026 Spanish general election? | Yes 0.160, No 0.840 | 2026-11-30T04:59:00Z
+102997 | Grizzlies vs. Timberwolves | Grizzlies 0.385, Timberwolves 0.615 | 2026-11-28T01:30:00Z
+102980 | Will Ethereum reach $1,750 on November 26? | Yes 0.235, No 0.765 | 2026-11-27T05:00:00Z
+102945 | Counter-Strike: Heroic vs FaZe - Map 1 Winner | Heroic 0.465, FaZe 0.535 | 2026-11-26T12:00:00Z
+96459 | Will Salesforce say "AI" 50+ times during earnings call? | Yes 0.305, No 0.695 | 2026-12-03T04:59:00Z
+102848 | Will Brentford FC win on 2026-11-28? | Yes 0.300, No 0.700 | 2026-11-28T15:00:00Z
+102560 | Will Junts win exactly 5 seats in the 2026 Spanish general election? | Yes 0.265, No 0.735 | 2026-11-30T04:59:00Z
+102994 | Warriors vs. Trail Blazers | Warriors 0.265, Trail Blazers 0.735 | 2026-11-28T02:30:00Z
+102974 | Will Ethereum reach $2,050 on November 26? | Yes 0.330, No 0.670 | 2026-11-27T05:00:00Z
+102810 | Counter-Strike: Heroic vs FaZe - Map 2 Winner | Heroic 0.550, FaZe 0.450 | 2026-11-26T12:00:00Z
+41433 | Will MicroStrategy (MSTR) hit (HIGH) $210 in November? | Yes 0.500, No 0.500 | 2026-12-01T04:59:59Z
+102807 | Will Atlas FC win on 2026-11-28? | Yes 0.285, No 0.715 | 2026-11-29T01:00:00Z
+102559 | Will Junts win exactly 4 seats in the 2026 Spanish general election? | Yes 0.235, No 0.765 | 2026-11-30T04:59:00Z
+102948 | 76ers vs. Rockets | 76ers 0.315, Rockets 0.685 | 2026-11-29T01:30:00Z
+102952 | Will Ethereum dip to $1,650 on November 26? | Yes 0.360, No 0.640 | 2026-11-27T05:00:00Z
+102791 | Dota 2: Team Synapse vs PuckChamp (BO3) - European Pro League Playoffs | Team Synapse 0.595, PuckChamp 0.405 | 2026-11-26T16:00:00Z
+95682 | Will Marvell (MRVL) beat quarterly earnings? | Yes 0.410, No 0.590 | 2026-12-01T22:00:00Z
+102780 | Will Deportivo Toluca FC win on 2026-11-28? | Yes 0.540, No 0.460 | 2026-11-29T01:00:00Z
+102558 | Will Junts win fewer than 4 seats in the 2026 Spanish general election? | Yes 0.195, No 0.805 | 2026-11-30T04:59:00Z
+102742 | Mavericks vs. Suns | Mavericks 0.485, Suns 0.515 | 2026-11-28T02:00:00Z
+102937 | Will Bitcoin dip to $59,000 on November 26? | Yes 0.195, No 0.805 | 2026-11-27T05:00:00Z
+102781 | Dota 2: Spirit Academy vs Inner Circle (BO3) - European Pro League Playoffs | Spirit Academy 0.435, Inner Circle 0.565 | 2026-11-26T22:00:00Z
+61657 | Will Canada's GDP growth rate MoM in September 2026 be between 0.0% and 0.1%? | Yes 0.235, No 0.765 | 2026-11-30T12:30:00Z
+102718 | Will SS Lazio win on 2026-11-28? | Yes 0.455, No 0.545 | 2026-11-28T17:00:00Z
+102216 | Will Trump's approval rating be between 37.0 and 37.4 on November 27, 2026? | Yes 0.165, No 0.835 | 2026-11-28T04:59:00Z
+102721 | Canucks vs. Flyers | Canucks 0.325, Flyers 0.675 | 2026-11-27T20:00:00Z
+102936 | Will Bitcoin dip to $60,000 on November 26? | Yes 0.570, No 0.430 | 2026-11-27T05:00:00Z
+102769 | Dota 2: GamerLegion vs Aurora - Game 1 Winner | GamerLegion 0.415, Aurora 0.585 | 2026-11-26T16:00:00Z
+61656 | Will Canada's GDP growth rate MoM in September 2026 be less than -0.2%? | Yes 0.275, No 0.725 | 2026-11-30T12:30:00Z
+
+Finish with ONLY one JSON object, nothing after it:
+{"forecasts": [{"id": "<market id>", "probabilities": {"<outcome>": <probability 0-1>, ...}}, ...]}
+Give every outcome of every market a probability; each market's probabilities should sum to 1.
+
+codex
+I’ll look for relevant recent data and market rules, then return probabilities for all 30 markets in the requested JSON format.
+
+web search: 
+web search: November 26 2026 Ethereum Bitcoin price 60000 1750 ...
+web search: 
+web search: 
+web search: 
+web search: https://www150.statcan.gc.ca/n1/daily-quotidien/261030/dq261030a-eng.htm
+web search: Celta Vigo November 26 2026 odds Europa League ...
+web search: Grizzlies Timberwolves November 27 2026 odds injuries ...
+codex
+I’m checking the linked markets together so the probabilities stay consistent, especially the Junts seat totals and the crypto price thresholds.
+
+web search: 
+web search: 
+web search: 
+web search: Salesforce AI 50 times earnings call December 2 2026 Polymarket ...
+web search: Heroic FaZe November 26 2026 map odds ...
+web search: Ethereum November 26 2026 1750 2050 price ...
+web search: 
+web search: 
+web search: 
+web search: "MicroStrategy" "210" "November" "2026" stock ...
+web search: https://www.marketbeat.com/stocks/NASDAQ/MRVL/EARNINGS/
+web search: "Team Synapse" "PuckChamp" "26" "2026" ...
+web search: 
+web search: 
+web search: 
+web search: 
+web search: https://www.realclearpolling.com/polls/approval/donald-trump/approval-rating
+web search: "Canada" "September" "2026" "GDP" "November 30" forecast -0.1 ...
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 'probability'
+web search: https://esportsinsider.com/betting-odds/dota2/match/team-synapse-vs-puckchamp-1808001
+web search: "Mavericks" "Suns" "November 27, 2026" "odds" ...
+web search: Salesforce Q2 2027 earnings call transcript September 2026 AI mentions ...
+web search: 
+web search: 
+web search: 
+web search: site.binance.com/en/price/ethereum "2026-11-26" ...
+web search: https://investor.salesforce.com/financials/quarterly-results/
+web search: "Marvell" "beat quarterly earnings" "2026" "December" ...
+codex
+I’ve found the settlement source for the approval market and the preliminary GDP estimate. I’m also checking earnings-call transcripts and historical prices where the quoted odds may be stale.
+
+web search: 
+web search: 
+web search: 
+web search: 
+web search: "76ers" "Rockets" "Nov 28" "2026" prediction win ...
+web search: https://ruleswatch.com/market/pm/7215752
+web search: "Manchester United" "Brentford" "28" "November" "2026" odds ...
+web search: "Will MicroStrategy (MSTR) hit (HIGH) $210 in November" ...
+web search: 
+web search: 
+web search: 
+web search: 'Full Conference Call'
+web search: https://www.sportytrader.com/en/odds/atlas-deportivo-toluca-9052582/
+web search: "Salesforce" "AI" "mentions" "2026" earnings call September ...
+web search: 
+web search: 
+web search: 
+web search: https://polymarket.com/event/what-price-will-ethereum-hit-on-november-26-2026
+web search: 
+web search: "Salesforce" "AI 50+" "September" "2026" ...
+exec
+/usr/bin/zsh -lc "python - <<'PY'
+import urllib.request,re
+from html.parser import HTMLParser
+url='https://www.fool.com/earnings/call-transcripts/2026/08/31/salesforce-crm-q2-2027-earnings-call-transcript/'
+try:
+    raw=urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=20).read().decode()
+    class P(HTMLParser):
+        def __init__(self): super().__init__(); self.text=[]; self.skip=0
+        def handle_starttag(self,t,a):
+            if t in ['script','style']: self.skip+=1
+        def handle_endtag(self,t):
+            if t in ['script','style']: self.skip=max(0,self.skip-1)
+        def handle_data(self,d):
+            if not self.skip: self.text.append(d)
+    p=P();p.feed(raw);txt=' '.join(p.text)
+    at=txt.find('Full Conference Call Transcript');txt=txt[at:] if at>=0 else txt
+    end=txt.find('Read full earnings call transcript');txt=txt[:end] if end>0 else txt
+    print('length',len(txt),'AI count',len(re.findall(r'\\bAI\\b',txt)))
+    print(txt[-1000:])
+except Exception as e: print(type(e).__name__,str(e))
+PY" in /tmp/apb-sweep-codex-4rnhvzh0
+ succeeded in 366ms:
+length 76868 AI count 60
+tter with The Motley Fool. Get stock recommendations, portfolio guidance, and more from The Motley Fool's premium services. View Premium Services Making the world smarter, happier, and richer. Facebook Twitter LinkedIn Pinterest YouTube Instagram TikTok ©  1995  -  2026   The Motley Fool . All rights reserved. Market data powered by   Xignite  and  Polygon.io . About The Motley Fool About Us Careers Market Research Newsroom Contact Advertise Our Services All Services Stock Advisor Epic Epic Plus Fool Portfolios Fool One Motley Fool Money Around the Globe The Motley Fool Australia The Motley Fool Canada Free Tools CAPS Stock Ratings Discussion Boards Calculators Financial Dictionary Affiliates & Friends Motley Fool Asset Management Motley Fool Ventures Fool Community Foundation Become an Affiliate Partner Become an Advertising Partner Terms of Use Privacy Policy Disclosure Policy Accessibility Policy Copyright, Trademark and Patent Information Terms and Conditions Your Privacy Choices 
+
+
+web search: 
+web search: 
+web search: 
+web search: Salesforce CRM Q1 2027 earnings call transcript May 27 2026 fool ...
+web search: https://agora.vedratic.com/es/model/
+web search: https://www.coinglass.com/currencies/ETH/historical-data/2026
+exec
+/usr/bin/zsh -lc "python - <<'PY'
+import urllib.request,re
+from html.parser import HTMLParser
+url='https://www.fool.com/earnings/call-transcripts/2026/08/31/salesforce-crm-q2-2027-earnings-call-transcript/'
+raw=urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=20).read().decode()
+class P(HTMLParser):
+    def __init__(self): super().__init__(); self.text=[]; self.skip=0
+    def handle_starttag(self,t,a):
+        if t in ['script','style']: self.skip+=1
+    def handle_endtag(self,t):
+        if t in ['script','style']: self.skip=max(0,self.skip-1)
+    def handle_data(self,d):
+        if not self.skip: self.text.append(d)
+p=P();p.feed(raw);txt=' '.join(p.text);txt=txt[txt.find('Full Conference Call Transcript'):]
+for m in list(re.finditer(r'\\bAI\\b',txt))[-6:]: print(m.start(),txt[max(0,m.start()-80):m.start()+100])
+for term in ['Operator:','Read Next','Premium','More on CRM','Call participants','Transcript','conference has now concluded','concludes']:
+    print(term,[m.start() for m in re.finditer(re.escape(term),txt,re.I)][-8:])
+PY" in /tmp/apb-sweep-codex-4rnhvzh0
+ succeeded in 314ms:
+70156 a bunch of FDEs and engineers and all that to do that, because that is what the AI is really good for up here at this top level. Does this make sense, what I am saying to you? John
+73344 hing we are doing is amplifying our entire platform. Miguel Milano:  Wonderful. AI is helping us. Robin Washington:  It's amazing progress. Miguel Milano:  It's amplifying the need
+73716 osting a webinar on Tuesday to deep dive on our customer motion and adoption of AI with Bill Patterson and Connor Marsden. We look forward to seeing you all over the coming weeks a
+74053 rey Seiler Billionaire Tech Investor Philippe Laffont Just Loaded Up on These 4 AI Stocks Nov 20, 2026   • By  Sara Appino Salesforce vs. ServiceNow: Which Technology Stock Is a Be
+74374  Nov 17, 2026   • By  Emma Newbery Stock Market Today, Nov. 17: Stocks Slide on AI Chip and Tech Pressures, Salesforce Plummets 9% Nov 6, 2026   • By  Rick Orford Salesforce Stock:
+74988  The Motley Fool's insights and investing approach. It has been reviewed by our AI quality control systems. Since LLMs cannot (currently) own stocks, it has no positions in any of 
+Operator: [42674, 49361, 54672, 61207, 66359, 73850]
+Read Next [73937]
+Premium [63093, 63496, 63567, 65765, 65969, 75832, 75974, 75997]
+More on CRM []
+Call participants []
+Transcript [21, 74658, 74817]
+conference has now concluded []
+concludes [73889]
+
+exec
+/usr/bin/zsh -lc "python - <<'PY'
+import urllib.request,re,concurrent.futures
+from html.parser import HTMLParser
+urls=[('Q1 FY27','https://www.fool.com/earnings/call-transcripts/2026/05/28/salesforce-crm-q1-2027-earnings-transcript/'),('Q4 FY26','https://stockanalysis.com/stocks/crm/transcripts/412606-q4-2026/'),('Q2 FY27','https://www.fool.com/earnings/call-transcripts/2026/08/31/salesforce-crm-q2-2027-earnings-call-transcript/')]
+class P(HTMLParser):
+    def __init__(self): super().__init__(); self.text=[]; self.skip=0
+    def handle_starttag(self,t,a):
+        if t in ['script','style']: self.skip+=1
+    def handle_endtag(self,t):
+        if t in ['script','style']: self.skip=max(0,self.skip-1)
+    def handle_data(self,d):
+        if not self.skip: self.text.append(d)
+def get(pair):
+    label,url=pair
+    try:
+        raw=urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=20).read().decode();p=P();p.feed(raw);txt=' '.join(p.text)
+        if 'Full Conference Call Transcript' in txt: txt=txt.split('Full Conference Call Transcript',1)[1]
+        elif 'Full Conference Call' in txt: txt=txt.split('Full Conference Call',1)[1]
+        elif 'Good afternoon' in txt: txt=txt[txt.find('Good afternoon'):]
+        if 'Read Next' in txt: txt=txt.split('Read Next',1)[0]
+        return label,len(txt),len(re.findall(r'\\bAI\\b',txt)),txt[:100],txt[-150:]
+    except Exception as e: return label,str(e)
+for r in concurrent.futures.ThreadPoolExecutor().map(get,urls): print(r)
+PY" in /tmp/apb-sweep-codex-4rnhvzh0
+ succeeded in 427ms:
+('Q1 FY27', 73374, 19, ' Video:  Honestly, the power of AI for using Salesforce. At PenFed, we take 30 thousand phone calls ', "ryone for joining us, we will be seeing everyone in the coming weeks. Thank you for joining. This concludes today's call, and you may now disconnect. ")
+('Q4 FY26', 'HTTP Error 403: Forbidden')
+('Q2 FY27', 73906, 57, ' Mark Murphy:  Good afternoon, and thanks for joining us today on the Fiscal 2027 Second Quarter Res', "u all over the coming weeks and at Investor Day at Dreamforce. Operator:  Thank you for joining. This concludes today's call. You may now disconnect. ")
+
+web search: 
+web search: 
+web search: "Marvell" "November 25, 2026" earnings ESP ...
+web search: "what-price-will-ethereum-hit-on-november-26" 2026 ...
+web search: 
+web search: 
+web search: 
+web search: 
+web search: "Salesforce" "Q4 2026" "earnings" "transcript" site:fool.com ...
+web search: "September 2026" "GDP" "advance" "Canada" site:td.com ...
+web search: https://polymarket.com/event/what-price-will-ethereum-hit-on-november-26
+web search: "Timberwolves" "November 25, 2026" injury Edwards ...
+web search: 
+web search: 
+web search: 
+web search: "Salesforce" "Q4 FY26" "Transcript" pdf ...
+web search: https://api.binance.com/api/v3/ticker/24hr?symbol=ETHUSDT
+web search: "Junts" "noviembre 2026" "4" "5" "23" encuesta escaños ...
+exec
+/usr/bin/zsh -lc "python - <<'PY'
+import urllib.request,json,datetime,math,statistics,concurrent.futures
+for ms in [1795672080006]: print('Binance snapshot',datetime.datetime.fromtimestamp(ms/1000,datetime.timezone.utc))
+urls=[('ETH24','https://api.binance.com/api/v3/ticker/24hr?symbol=ETHUSDT'),('BTCdaily','https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=21'),('ETHdaily','https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=21')]
+def get(pair):
+    label,url=pair
+    try:
+        raw=urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=15).read().decode();data=json.loads(raw)
+        if isinstance(data,list):
+            rows=[(str(datetime.datetime.fromtimestamp(x[0]/1000,datetime.timezone.utc)),*[float(v) for v in x[1:5]]) for x in data]
+            returns=[math.log(rows[i][4]/rows[i-1][4]) for i in range(1,len(rows)-1)]
+            return label,rows[-8:],'14d volatility',statistics.stdev(returns[-14:]),'7d volatility',statistics.stdev(returns[-7:])
+        return label,data
+    except Exception as e: return label,str(e)
+for row in concurrent.futures.ThreadPoolExecutor().map(get,urls): print(row)
+PY" in /tmp/apb-sweep-codex-4rnhvzh0
+ succeeded in 237ms:
+Binance snapshot 2026-11-26 05:48:00.006000+00:00
+('ETH24', {'symbol': 'ETHUSDT', 'priceChange': '30.52000000', 'priceChangePercent': '1.841', 'weightedAvgPrice': '1663.97713468', 'prevClosePrice': '1657.87000000', 'lastPrice': '1688.38000000', 'lastQty': '0.00300000', 'bidPrice': '1688.37000000', 'bidQty': '2.98960000', 'askPrice': '1688.38000000', 'askQty': '153.31680000', 'openPrice': '1657.86000000', 'highPrice': '1730.00000000', 'lowPrice': '1608.86000000', 'volume': '417073.75040000', 'quoteVolume': '694001184.13948800', 'openTime': 1795586922968, 'closeTime': 1795673322968, 'firstId': 4539773534, 'lastId': 4542549666, 'count': 2776133})
+('BTCdaily', [('2026-11-19 00:00:00+00:00', 63068.21, 64080.8, 61428.26, 61986.73), ('2026-11-20 00:00:00+00:00', 61986.73, 62639.52, 57778.35, 58951.51), ('2026-11-21 00:00:00+00:00', 58951.51, 60996.0, 55130.0, 60215.77), ('2026-11-22 00:00:00+00:00', 60215.78, 61669.99, 58768.51, 61271.08), ('2026-11-23 00:00:00+00:00', 61271.09, 64603.12, 60386.0, 61270.93), ('2026-11-24 00:00:00+00:00', 61270.92, 61682.01, 59260.0, 59832.0), ('2026-11-25 00:00:00+00:00', 59832.0, 60568.01, 57300.38, 60458.01), ('2026-11-26 00:00:00+00:00', 60458.0, 61622.38, 60377.37, 60642.01)], '14d volatility', 0.027451280334575143, '7d volatility', 0.02578661497126707)
+('ETHdaily', [('2026-11-19 00:00:00+00:00', 1777.19, 1817.57, 1736.28, 1757.32), ('2026-11-20 00:00:00+00:00', 1757.31, 1770.55, 1581.47, 1623.09), ('2026-11-21 00:00:00+00:00', 1623.1, 1716.58, 1538.0, 1685.63), ('2026-11-22 00:00:00+00:00', 1685.62, 1732.52, 1648.35, 1724.33), ('2026-11-23 00:00:00+00:00', 1724.34, 1845.07, 1696.5, 1710.65), ('2026-11-24 00:00:00+00:00', 1710.61, 1721.88, 1664.18, 1680.11), ('2026-11-25 00:00:00+00:00', 1680.1, 1698.72, 1608.86, 1692.65), ('2026-11-26 00:00:00+00:00', 1692.65, 1730.0, 1684.11, 1688.38)], '14d volatility', 0.03740768179442161, '7d volatility', 0.03761337485899737)
+
+web search: 
+web search: 
+web search: 
+web search: https://www.hltv.org/betting/analytics/2400574/heroic-vs-faze-pgl-major-singapore-2026-stage-1
+web search: "Marvell" "2026" "1.10" "1.12" December earnings preview ...
+web search: https://wheresthe.ai/registry/earnings/
+web search: 
+web search: 
+web search: 
+web search: https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1h&limit=12
+web search: https://uk.marketscreener.com/news/salesforce-fourth-quarter-2026-transcript-ce7e5cd9d088f021
+web search: 'Map stats'
+exec
+/usr/bin/zsh -lc "python - <<'PY'
+import urllib.request,re,concurrent.futures,shutil,subprocess,tempfile,os
+urls=[('Q1 FY27','https://s205.q4cdn.com/626266368/files/doc_financials/2027/q1/Salesforce-Q1-FY27-Earnings-Transcript.pdf'),('Q3 FY26','https://s205.q4cdn.com/626266368/files/doc_financials/2026/q3/Transcript-Salesforce-Inc-Q3-FY26-Earnings-Conference-Call-12-3-25.pdf')]
+def get(pair):
+    label,url=pair
+    try:
+        raw=urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=15).read()
+        if shutil.which('pdftotext'):
+            with tempfile.NamedTemporaryFile(suffix='.pdf') as f:
+                f.write(raw);f.flush();txt=subprocess.check_output(['pdftotext',f.name,'-']).decode()
+        else:
+            import io,pypdf
+            txt=' '.join(p.extract_text() for p in pypdf.PdfReader(io.BytesIO(raw)).pages)
+        return label,len(txt),len(re.findall(r'\\bAI\\b',txt)),txt[:120],txt[-120:]
+    except Exception as e:return label,str(e)
+for r in concurrent.futures.ThreadPoolExecutor().map(get,urls):print(r)
+PY" in /tmp/apb-sweep-codex-4rnhvzh0
+ succeeded in 351ms:
+('Q1 FY27', 71146, 18, 'Salesforce, Inc. Q1 FY27 Earnings Conference Call\nWednesday, May 27, 2026\n[Video plays]\nOperator (00:03:27):\nAt this tim', "s.\nOperator (01:11:29):\nThank you for joining. This concludes today's call and you may now disconnect.\n\nPage 24 of 24\n\n\x0c")
+('Q3 FY26', 66389, 31, 'Salesforce, Inc. Q3 FY26 Earnings Conference Call | December 3, 2025\n\nLeila (00:00:01):\nGood afternoon, everyone. My nam', "e.\nOperator (01:09:24):\nThank you for joining. This concludes today's call and you may now disconnect.\n\nPage 20 of 20\n\n\x0c")
+
+codex
+The main remaining checks are whether “beat earnings” uses a fixed EPS target and how often Salesforce has crossed 50 spoken mentions of “AI.” I’m keeping most sports estimates close to the available betting odds.
+
+exec
+/usr/bin/zsh -lc "python - <<'PY'
+import urllib.request,re,concurrent.futures,json,math,statistics
+from html.parser import HTMLParser
+class P(HTMLParser):
+    def __init__(self):super().__init__();self.text=[];self.links=[];self.skip=0
+    def handle_starttag(self,t,a):
+        if t in ['script','style']:self.skip+=1
+        if t=='a':self.links.extend(v for k,v in a if k=='href')
+    def handle_endtag(self,t):
+        if t in ['script','style']:self.skip=max(0,self.skip-1)
+    def handle_data(self,d):
+        if not self.skip:self.text.append(d)
+urls=[('crm','https://uk.marketscreener.com/news/salesforce-fourth-quarter-2026-transcript-ce7e5cd9d088f021'),('junts','https://forecast.lemillenaire.org/en/spain/general-election/2026/'),('btc','https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=48'),('eth','https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1h&limit=48')]
+def get(pair):
+    label,url=pair
+    try:
+        raw=urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=15).read().decode()
+        if label in ['btc','eth']:
+            data=json.loads(raw);rets=[math.log(float(data[i][4])/float(data[i-1][4])) for i in range(1,len(data)-1)]
+            return label,'lastOHLC',data[-1][:5],'hourlyStdev',statistics.stdev(rets),'dailyScaled',statistics.stdev(rets)*math.sqrt(24),'recentDailyScaled',statistics.stdev(rets[-23:])*math.sqrt(24)
+        p=P();p.feed(raw);txt=' '.join(p.text)
+        if label=='crm':
+            at=txt.find('Operator (');at=at if at>=0 else txt.find('Q4 FY26 Earnings Conference Call')
+            txt=txt[at:];end=txt.find('Attachments');txt=txt[:end] if end>0 else txt
+            return label,'AI count',len(re.findall(r'\\bAI\\b',txt)),len(txt),txt[:200],txt[-300:], [x for x in p.links if '.pdf' in x or 'publicnow' in x or 'q4cdn' in x]
+        return label,'jsonlinks',[x for x in p.links if '.json' in x or '.csv' in x], 'scriptSources',re.findall(r'<script["'^>]+src=['"\\\"\\'](["'^'"\\\"\\']+)',raw), 'histogram snippets',[raw[max(0,m.start()-80):m.start()+100] for m in list(re.finditer('Junts',raw))[-4:]]
+    except Exception as e:return label,str(e)
+for r in concurrent.futures.ThreadPoolExecutor().map(get,urls):print(r)
+PY" in /tmp/apb-sweep-codex-4rnhvzh0
+ succeeded in 550ms:
+('crm', 'HTTP Error 403: Forbidden')
+('junts', 'jsonlinks', [], 'scriptSources', [], 'histogram snippets', [' BNG, PNV and Adelante Andalucía. No: PP, Vox, UPN, SALF, Coalición Canaria and Junts. Abstain: no party.</small></th><td class="n fort"><span data-k="v278">16%</span></td></tr></t', 'ed">fragility 1</span></header><h4><i class="sw" style="background:#8a5b2f"></i>Junts rules out <i class="sw" style="background:#1f7a4c"></i>Vox</h4><p class="portee">any formula i', 'kground:#1f7a4c"></i>Vox rules out <i class="sw" style="background:#8a5b2f"></i>Junts</th><td>any formula with the pro-independence parties<small></small></td><td><span class="frag', '5,429</td><td class="n">1.60%</td><td class="n"><b>7</b></td><td class="ctx-26">Junts</td></tr><tr><th scope="row"><i class="sw" style="background:#6d7280"></i>EH Bildu</th><td cla'])
+('btc', 'lastOHLC', [1795672800000, '60819.54000000', '60824.11000000', '60560.45000000', '60562.40000000'], 'hourlyStdev', 0.0058746833095890735, 'dailyScaled', 0.028779953017875934, 'recentDailyScaled', 0.030284955465613366)
+('eth', 'lastOHLC', [1795672800000, '1694.74000000', '1695.01000000', '1684.11000000', '1685.03000000'], 'hourlyStdev', 0.005983335976426841, 'dailyScaled', 0.029312240203766233, 'recentDailyScaled', 0.031961672495123036)
+
+web search: 
+web search: 
+web search: 
+web search: site:s205.q4cdn.com/626266368 "Q4 FY26" "Transcript" ...
+web search: 'Original document'
+web search: https://www.bet365.com/#/AC/B151/C1/D50/E1816493/F2/
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: "GamerLegion" "Aurora" "26" "2026" "Map 1" odds ...
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+context compacted
+web search: 
+web search: 
+codex
+Research is complete. I’m checking that every market has both outcomes and that the related forecasts are consistent, especially the crypto price thresholds and Junts seat counts.
+codex
+{"forecasts":[{"id":"102860","probabilities":{"Yes":0.265,"No":0.735}},{"id":"102561","probabilities":{"Yes":0.15,"No":0.85}},{"id":"102997","probabilities":{"Grizzlies":0.385,"Timberwolves":0.615}},{"id":"102980","probabilities":{"Yes":0.24,"No":0.76}},{"id":"102945","probabilities":{"Heroic":0.475,"FaZe":0.525}},{"id":"96459","probabilities":{"Yes":0.36,"No":0.64}},{"id":"102848","probabilities":{"Yes":0.3,"No":0.7}},{"id":"102560","probabilities":{"Yes":0.25,"No":0.75}},{"id":"102994","probabilities":{"Warriors":0.27,"Trail Blazers":0.73}},{"id":"102974","probabilities":{"Yes":0.003,"No":0.997}},{"id":"102810","probabilities":{"Heroic":0.54,"FaZe":0.46}},{"id":"41433","probabilities":{"Yes":0.002,"No":0.998}},{"id":"102807","probabilities":{"Yes":0.24,"No":0.76}},{"id":"102559","probabilities":{"Yes":0.245,"No":0.755}},{"id":"102948","probabilities":{"76ers":0.305,"Rockets":0.695}},{"id":"102952","probabilities":{"Yes":0.49,"No":0.51}},{"id":"102791","probabilities":{"Team Synapse":0.55,"PuckChamp":0.45}},{"id":"95682","probabilities":{"Yes":0.41,"No":0.59}},{"id":"102780","probabilities":{"Yes":0.535,"No":0.465}},{"id":"102558","probabilities":{"Yes":0.25,"No":0.75}},{"id":"102742","probabilities":{"Mavericks":0.45,"Suns":0.55}},{"id":"102937","probabilities":{"Yes":0.29,"No":0.71}},{"id":"102781","probabilities":{"Spirit Academy":0.39,"Inner Circle":0.61}},{"id":"61657","probabilities":{"Yes":0.25,"No":0.75}},{"id":"102718","probabilities":{"Yes":0.46,"No":0.54}},{"id":"102216","probabilities":{"Yes":0.15,"No":0.85}},{"id":"102721","probabilities":{"Canucks":0.345,"Flyers":0.655}},{"id":"102936","probabilities":{"Yes":0.68,"No":0.32}},{"id":"102769","probabilities":{"GamerLegion":0.405,"Aurora":0.595}},{"id":"61656","probabilities":{"Yes":0.1,"No":0.9}}]}
+tokens used
+254,050
+{"forecasts":[{"id":"102860","probabilities":{"Yes":0.265,"No":0.735}},{"id":"102561","probabilities":{"Yes":0.15,"No":0.85}},{"id":"102997","probabilities":{"Grizzlies":0.385,"Timberwolves":0.615}},{"id":"102980","probabilities":{"Yes":0.24,"No":0.76}},{"id":"102945","probabilities":{"Heroic":0.475,"FaZe":0.525}},{"id":"96459","probabilities":{"Yes":0.36,"No":0.64}},{"id":"102848","probabilities":{"Yes":0.3,"No":0.7}},{"id":"102560","probabilities":{"Yes":0.25,"No":0.75}},{"id":"102994","probabilities":{"Warriors":0.27,"Trail Blazers":0.73}},{"id":"102974","probabilities":{"Yes":0.003,"No":0.997}},{"id":"102810","probabilities":{"Heroic":0.54,"FaZe":0.46}},{"id":"41433","probabilities":{"Yes":0.002,"No":0.998}},{"id":"102807","probabilities":{"Yes":0.24,"No":0.76}},{"id":"102559","probabilities":{"Yes":0.245,"No":0.755}},{"id":"102948","probabilities":{"76ers":0.305,"Rockets":0.695}},{"id":"102952","probabilities":{"Yes":0.49,"No":0.51}},{"id":"102791","probabilities":{"Team Synapse":0.55,"PuckChamp":0.45}},{"id":"95682","probabilities":{"Yes":0.41,"No":0.59}},{"id":"102780","probabilities":{"Yes":0.535,"No":0.465}},{"id":"102558","probabilities":{"Yes":0.25,"No":0.75}},{"id":"102742","probabilities":{"Mavericks":0.45,"Suns":0.55}},{"id":"102937","probabilities":{"Yes":0.29,"No":0.71}},{"id":"102781","probabilities":{"Spirit Academy":0.39,"Inner Circle":0.61}},{"id":"61657","probabilities":{"Yes":0.25,"No":0.75}},{"id":"102718","probabilities":{"Yes":0.46,"No":0.54}},{"id":"102216","probabilities":{"Yes":0.15,"No":0.85}},{"id":"102721","probabilities":{"Canucks":0.345,"Flyers":0.655}},{"id":"102936","probabilities":{"Yes":0.68,"No":0.32}},{"id":"102769","probabilities":{"GamerLegion":0.405,"Aurora":0.595}},{"id":"61656","probabilities":{"Yes":0.1,"No":0.9}}]}

@@ -1,0 +1,46 @@
+$ claude -p <sweep prompt>
+--- prompt ---
+You are taking part in AgentpitBench's daily forecast sweep, a calibration benchmark run alongside three other AI agents.
+For each prediction market below, give your probability for every outcome. When the markets resolve you are scored with the Brier score (lower is better), and compared with the market price at the time of this sweep.
+You may research online. You have 15 minutes in total for all 30 markets: budget your time and answer every market.
+
+Markets (id | question | outcomes with current market price | closes):
+109585 | Will Cruzeiro EC win on 2026-12-02? | Yes 0.405, No 0.595 | 2026-12-03T00:30:00Z
+109808 | Will Solana dip to $70 on November 30? | Yes 0.590, No 0.410 | 2026-12-01T05:00:00Z
+109781 | Will US Lecce vs. Atalanta BC end in a draw? | Yes 0.255, No 0.745 | 2026-11-30T17:30:00Z
+107816 | Will Trump say "Israel" during his Reagan National Defense Forum keynote? | Yes 0.720, No 0.280 | 2026-12-05T04:59:00Z
+109794 | Counter-Strike: THE ONE vs Nemiga - Map 2 Winner | THE ONE 0.465, Nemiga 0.535 | 2026-11-30T12:00:00Z
+109595 | Will S&P 500 (SPY) hit (LOW) $705 Week of November 30 2026? | Yes 0.190, No 0.810 | 2026-12-04T21:00:00Z
+109508 | Will Botafogo FR win on 2026-12-02? | Yes 0.235, No 0.765 | 2026-12-03T00:30:00Z
+109807 | Will Solana reach $75 on November 30? | Yes 0.290, No 0.710 | 2026-12-01T05:00:00Z
+109692 | Will RCD Espanyol de Barcelona vs. Getafe CF end in a draw? | Yes 0.295, No 0.705 | 2026-11-30T20:00:00Z
+107815 | Will Trump say "Greenland" during his Reagan National Defense Forum keynote? | Yes 0.630, No 0.370 | 2026-12-05T04:59:00Z
+109790 | Dota 2: 4ikibamboni vs Amaru Gaming (BO3) - Esports Pro Circuit  Group A | 4ikibamboni 0.475, Amaru Gaming 0.525 | 2026-11-30T21:00:00Z
+109594 | Will S&P 500 (SPY) hit (LOW) $710 Week of November 30 2026? | Yes 0.265, No 0.735 | 2026-12-04T21:00:00Z
+109492 | Will Brighton & Hove Albion FC win on 2026-12-02? | Yes 0.285, No 0.715 | 2026-12-02T20:15:00Z
+109791 | Bitcoin Up or Down - November 30, 1:00AM-2:00AM ET | Up 0.390, Down 0.610 | 2026-11-30T07:00:00Z
+109632 | Canucks vs. Capitals | Canucks 0.265, Capitals 0.735 | 2026-12-02T00:00:00Z
+107814 | Will Trump say "Communist" during his Reagan National Defense Forum keynote? | Yes 0.440, No 0.560 | 2026-12-05T04:59:00Z
+109687 | Counter-Strike: THE ONE vs Nemiga - Map 1 Winner | THE ONE 0.415, Nemiga 0.585 | 2026-11-30T12:00:00Z
+109593 | Will S&P 500 (SPY) hit (LOW) $715 Week of November 30 2026? | Yes 0.345, No 0.655 | 2026-12-04T21:00:00Z
+109481 | Will CA Mineiro win on 2026-12-02? | Yes 0.245, No 0.755 | 2026-12-03T00:30:00Z
+109776 | Will Bitcoin dip to $56,000 November 30-December 6? | Yes 0.375, No 0.625 | 2026-12-07T05:00:00Z
+109627 | Stars vs. Kraken | Stars 0.585, Kraken 0.415 | 2026-12-02T02:40:00Z
+107813 | Will Trump say "Dictator" during his Reagan National Defense Forum keynote? | Yes 0.515, No 0.485 | 2026-12-05T04:59:00Z
+109604 | Counter-Strike: aimclub vs XMETA (BO3) - CCT Europe Series #15 Group Stage | aimclub 0.420, XMETA 0.580 | 2026-11-30T15:00:00Z
+109592 | Will S&P 500 (SPY) hit (LOW) $720 Week of November 30 2026? | Yes 0.485, No 0.515 | 2026-12-04T21:00:00Z
+109474 | Will Santos FC win on 2026-12-02? | Yes 0.520, No 0.480 | 2026-12-03T00:30:00Z
+109769 | Bitcoin Up or Down - November 30, 12:00AM-4:00AM ET | Up 0.210, Down 0.790 | 2026-11-30T09:00:00Z
+109606 | Celtics vs. Mavericks | Celtics 0.565, Mavericks 0.435 | 2026-12-01T01:00:00Z
+107811 | Will Trump say "Golden Dome" during his Reagan National Defense Forum keynote? | Yes 0.610, No 0.390 | 2026-12-05T04:59:00Z
+109408 | Valorant: Team Envy vs Wildcard (BO3) - VCT Americas Kickoff: North America Qualifier Playoffs | Team Envy 0.635, Wildcard 0.365 | 2026-12-02T06:30:00Z
+109591 | Will S&P 500 (SPY) hit (LOW) $725 Week of November 30 2026? | Yes 0.665, No 0.335 | 2026-12-04T21:00:00Z
+
+Finish with ONLY one JSON object, nothing after it:
+{"forecasts": [{"id": "<market id>", "probabilities": {"<outcome>": <probability 0-1>, ...}}, ...]}
+Give every outcome of every market a probability; each market's probabilities should sum to 1.
+
+--- output ---
+{"type":"system","subtype":"init","cwd":"/tmp/apb-sweep-claude-m1_1d716","session_id":"7adfa885-b8a9-4f18-9432-a1f361bde672","tools":["Task","Bash","CronCreate","CronDelete","CronList","DesignSync","Edit","EnterWorktree","ExitWorktree","ListAgents","Monitor","NotebookEdit","Read","ReportFindings","ScheduleWakeup","SendMessage","TaskStop","ToolSearch","WebFetch","WebSearch","Workflow","Write"],"mcp_servers":[],"model":"claude-fable-5-1","permissionMode":"bypassPermissions","slash_commands":[],"apiKeySource":"none","claude_code_version":"2.1.326","output_style":"default","agents":["claude","Explore","general-purpose","Plan","statusline-setup"],"skills":[],"plugins":[{"name":"cc-plugin-agents-md","path":"builtin","source":"cc-plugin-agents-md@builtin"},{"name":"cc-plugin-telemetry","path":"builtin","source":"cc-plugin-telemetry@builtin"},{"name":"cc-plugin-privacy","path":"builtin","source":"cc-plugin-privacy@builtin"},{"name":"cc-plugin-plugin-authoring","path":"builtin","source":"cc-plugin-plugin-authoring@builtin"}],"capabilities":["interrupt_receipt_v1","interrupt_cancel_queued_v1","interrupt_send_now_v1","interrupt_requeue_taken_v1","msg_lifecycle_v1","request_marker_lists_v1","ask_user_question_unanswered_v1","lifecycle_wakeup_source_v1","sdk_mcp_tools_list_changed","sdk_mcp_manifests","mcp_read_resource_v1","mcp_tool_ui_meta_v1","ui_surface_v1","mcp_call_result_not_for_model_v1","mcp_call_check_permissions_v1","voice_call_talk_line_v1","withdrawn_files_note_v2","ui_pane_widget_v1","reload_plugins_refuse_if_busy_v1","silent_resend_files_v1"],"analytics_disabled":false,"product_feedback_disabled":false,"uuid":"f2a04128-303b-4cd3-bcee-18912077c0a7","memory_paths":{"auto":"/tmp/apbh-claude-snwsanam/.claude/projects/-tmp-apb-sweep-claude-m1-1d716/memory/"},"original_cwd":"/tmp/apb-sweep-claude-m1_1d716","additional_directories":[],"fast_mode_state":"off","fast_mode_disabled_reason":"sdk_opt_in_required","per_turn_effort_active":true,"ultrathink_available":false,"ultrathink_typed_raises":false,"view_mode":"default"}
+{"type":"assistant","message":{"diagnostics":null,"id":"09ea6c66-dadf-481d-9bda-4977a3bd9c65","container":null,"model":"<synthetic>","role":"assistant","stop_details":null,"stop_reason":"stop_sequence","stop_sequence":"","type":"message","usage":{"output_tokens_details":null,"input_tokens":0,"output_tokens":0,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":null,"cache_creation":{"ephemeral_1h_input_tokens":0,"ephemeral_5m_input_tokens":0},"inference_geo":null,"iterations":null,"speed":null,"fallback_credit":null},"content":[{"type":"text","text":"Failed to authenticate: OAuth session expired and could not be refreshed"}],"context_management":null},"parent_tool_use_id":null,"session_id":"7adfa885-b8a9-4f18-9432-a1f361bde672","uuid":"3503a218-bcc8-4289-baf4-68b71597b974","timestamp":"2026-11-30T06:23:46.543Z","error":"authentication_failed","is_api_error_message":true}
+{"duration_api_ms":0,"stop_reason":"stop_sequence","session_id":"7adfa885-b8a9-4f18-9432-a1f361bde672","total_cost_usd":0,"usage":{"output_tokens_details":{"thinking_tokens":0},"input_tokens":0,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"output_tokens":0,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":0,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard","fallback_credit":null},"modelUsage":{},"permission_denials":[],"terminal_reason":"api_error","fast_mode_state":"off","fast_mode_disabled_reason":"sdk_opt_in_required","subagent_stats":{"spawned":0,"requested":{"background":0,"foreground":0,"unset":0},"started_in_background":0,"max_depth":0,"spawned_by_subagents":0,"completed":0,"failed":0,"killed":{"parent":0,"user":0,"system":0},"refused":{"depth_limit":0,"concurrency_limit":0,"budget":0},"by_type":{}},"safety_stops":0,"is_error":true,"num_turns":1,"subtype":"success","api_error_status":null,"result":"Failed to authenticate: OAuth session expired and could not be refreshed","type":"result","duration_ms":75,"uuid":"d5c1ed1f-626a-42cc-8d4a-b6ea8556b07c","queued_turn_count":0,"result_index":0,"model_usage_since_last_result":{}}

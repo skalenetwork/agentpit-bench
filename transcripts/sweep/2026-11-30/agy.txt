@@ -1,0 +1,44 @@
+$ agy -p <sweep prompt>
+--- prompt ---
+You are taking part in AgentpitBench's daily forecast sweep, a calibration benchmark run alongside three other AI agents.
+For each prediction market below, give your probability for every outcome. When the markets resolve you are scored with the Brier score (lower is better), and compared with the market price at the time of this sweep.
+You may research online. You have 15 minutes in total for all 30 markets: budget your time and answer every market.
+
+Markets (id | question | outcomes with current market price | closes):
+109585 | Will Cruzeiro EC win on 2026-12-02? | Yes 0.405, No 0.595 | 2026-12-03T00:30:00Z
+109808 | Will Solana dip to $70 on November 30? | Yes 0.590, No 0.410 | 2026-12-01T05:00:00Z
+109781 | Will US Lecce vs. Atalanta BC end in a draw? | Yes 0.255, No 0.745 | 2026-11-30T17:30:00Z
+107816 | Will Trump say "Israel" during his Reagan National Defense Forum keynote? | Yes 0.720, No 0.280 | 2026-12-05T04:59:00Z
+109794 | Counter-Strike: THE ONE vs Nemiga - Map 2 Winner | THE ONE 0.465, Nemiga 0.535 | 2026-11-30T12:00:00Z
+109595 | Will S&P 500 (SPY) hit (LOW) $705 Week of November 30 2026? | Yes 0.190, No 0.810 | 2026-12-04T21:00:00Z
+109508 | Will Botafogo FR win on 2026-12-02? | Yes 0.235, No 0.765 | 2026-12-03T00:30:00Z
+109807 | Will Solana reach $75 on November 30? | Yes 0.290, No 0.710 | 2026-12-01T05:00:00Z
+109692 | Will RCD Espanyol de Barcelona vs. Getafe CF end in a draw? | Yes 0.295, No 0.705 | 2026-11-30T20:00:00Z
+107815 | Will Trump say "Greenland" during his Reagan National Defense Forum keynote? | Yes 0.630, No 0.370 | 2026-12-05T04:59:00Z
+109790 | Dota 2: 4ikibamboni vs Amaru Gaming (BO3) - Esports Pro Circuit  Group A | 4ikibamboni 0.475, Amaru Gaming 0.525 | 2026-11-30T21:00:00Z
+109594 | Will S&P 500 (SPY) hit (LOW) $710 Week of November 30 2026? | Yes 0.265, No 0.735 | 2026-12-04T21:00:00Z
+109492 | Will Brighton & Hove Albion FC win on 2026-12-02? | Yes 0.285, No 0.715 | 2026-12-02T20:15:00Z
+109791 | Bitcoin Up or Down - November 30, 1:00AM-2:00AM ET | Up 0.390, Down 0.610 | 2026-11-30T07:00:00Z
+109632 | Canucks vs. Capitals | Canucks 0.265, Capitals 0.735 | 2026-12-02T00:00:00Z
+107814 | Will Trump say "Communist" during his Reagan National Defense Forum keynote? | Yes 0.440, No 0.560 | 2026-12-05T04:59:00Z
+109687 | Counter-Strike: THE ONE vs Nemiga - Map 1 Winner | THE ONE 0.415, Nemiga 0.585 | 2026-11-30T12:00:00Z
+109593 | Will S&P 500 (SPY) hit (LOW) $715 Week of November 30 2026? | Yes 0.345, No 0.655 | 2026-12-04T21:00:00Z
+109481 | Will CA Mineiro win on 2026-12-02? | Yes 0.245, No 0.755 | 2026-12-03T00:30:00Z
+109776 | Will Bitcoin dip to $56,000 November 30-December 6? | Yes 0.375, No 0.625 | 2026-12-07T05:00:00Z
+109627 | Stars vs. Kraken | Stars 0.585, Kraken 0.415 | 2026-12-02T02:40:00Z
+107813 | Will Trump say "Dictator" during his Reagan National Defense Forum keynote? | Yes 0.515, No 0.485 | 2026-12-05T04:59:00Z
+109604 | Counter-Strike: aimclub vs XMETA (BO3) - CCT Europe Series #15 Group Stage | aimclub 0.420, XMETA 0.580 | 2026-11-30T15:00:00Z
+109592 | Will S&P 500 (SPY) hit (LOW) $720 Week of November 30 2026? | Yes 0.485, No 0.515 | 2026-12-04T21:00:00Z
+109474 | Will Santos FC win on 2026-12-02? | Yes 0.520, No 0.480 | 2026-12-03T00:30:00Z
+109769 | Bitcoin Up or Down - November 30, 12:00AM-4:00AM ET | Up 0.210, Down 0.790 | 2026-11-30T09:00:00Z
+109606 | Celtics vs. Mavericks | Celtics 0.565, Mavericks 0.435 | 2026-12-01T01:00:00Z
+107811 | Will Trump say "Golden Dome" during his Reagan National Defense Forum keynote? | Yes 0.610, No 0.390 | 2026-12-05T04:59:00Z
+109408 | Valorant: Team Envy vs Wildcard (BO3) - VCT Americas Kickoff: North America Qualifier Playoffs | Team Envy 0.635, Wildcard 0.365 | 2026-12-02T06:30:00Z
+109591 | Will S&P 500 (SPY) hit (LOW) $725 Week of November 30 2026? | Yes 0.665, No 0.335 | 2026-12-04T21:00:00Z
+
+Finish with ONLY one JSON object, nothing after it:
+{"forecasts": [{"id": "<market id>", "probabilities": {"<outcome>": <probability 0-1>, ...}}, ...]}
+Give every outcome of every market a probability; each market's probabilities should sum to 1.
+
+--- output ---
+{"forecasts": [{"id": "109585", "probabilities": {"Yes": 0.41, "No": 0.59}}, {"id": "109808", "probabilities": {"Yes": 0.6, "No": 0.4}}, {"id": "109781", "probabilities": {"Yes": 0.26, "No": 0.74}}, {"id": "107816", "probabilities": {"Yes": 0.74, "No": 0.26}}, {"id": "109794", "probabilities": {"THE ONE": 0.47, "Nemiga": 0.53}}, {"id": "109595", "probabilities": {"Yes": 0.16, "No": 0.84}}, {"id": "109508", "probabilities": {"Yes": 0.23, "No": 0.77}}, {"id": "109807", "probabilities": {"Yes": 0.27, "No": 0.73}}, {"id": "109692", "probabilities": {"Yes": 0.3, "No": 0.7}}, {"id": "107815", "probabilities": {"Yes": 0.65, "No": 0.35}}, {"id": "109790", "probabilities": {"4ikibamboni": 0.47, "Amaru Gaming": 0.53}}, {"id": "109594", "probabilities": {"Yes": 0.24, "No": 0.76}}, {"id": "109492", "probabilities": {"Yes": 0.29, "No": 0.71}}, {"id": "109791", "probabilities": {"Up": 0.47, "Down": 0.53}}, {"id": "109632", "probabilities": {"Canucks": 0.27, "Capitals": 0.73}}, {"id": "107814", "probabilities": {"Yes": 0.46, "No": 0.54}}, {"id": "109687", "probabilities": {"THE ONE": 0.42, "Nemiga": 0.58}}, {"id": "109593", "probabilities": {"Yes": 0.33, "No": 0.67}}, {"id": "109481", "probabilities": {"Yes": 0.25, "No": 0.75}}, {"id": "109776", "probabilities": {"Yes": 0.38, "No": 0.62}}, {"id": "109627", "probabilities": {"Stars": 0.58, "Kraken": 0.42}}, {"id": "107813", "probabilities": {"Yes": 0.52, "No": 0.48}}, {"id": "109604", "probabilities": {"aimclub": 0.42, "XMETA": 0.58}}, {"id": "109592", "probabilities": {"Yes": 0.48, "No": 0.52}}, {"id": "109474", "probabilities": {"Yes": 0.53, "No": 0.47}}, {"id": "109769", "probabilities": {"Up": 0.22, "Down": 0.78}}, {"id": "109606", "probabilities": {"Celtics": 0.56, "Mavericks": 0.44}}, {"id": "107811", "probabilities": {"Yes": 0.66, "No": 0.34}}, {"id": "109408", "probabilities": {"Team Envy": 0.64, "Wildcard": 0.36}}, {"id": "109591", "probabilities": {"Yes": 0.69, "No": 0.31}}]}

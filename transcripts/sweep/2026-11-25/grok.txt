@@ -1,0 +1,48 @@
+$ grok -p <sweep prompt>
+--- prompt ---
+You are taking part in AgentpitBench's daily forecast sweep, a calibration benchmark run alongside three other AI agents.
+For each prediction market below, give your probability for every outcome. When the markets resolve you are scored with the Brier score (lower is better), and compared with the market price at the time of this sweep.
+You may research online. You have 15 minutes in total for all 30 markets: budget your time and answer every market.
+
+Markets (id | question | outcomes with current market price | closes):
+101253 | Will Birmingham City FC win on 2026-11-25? | Yes 0.385, No 0.615 | 2026-11-25T19:45:00Z
+100629 | Will Matevž Frangež win the 2026 Maribor mayoral election? | Yes 0.610, No 0.390 | 2026-11-30T04:59:00Z
+101266 | Will Ethereum dip to $1,600 on November 25? | Yes 0.295, No 0.705 | 2026-11-26T05:00:00Z
+101273 | Sharks vs. Ducks | Sharks 0.415, Ducks 0.585 | 2026-11-26T03:00:00Z
+101143 | Will S&P 500 (SPY) hit (LOW) $710 in November? | Yes 0.765, No 0.235 | 2026-12-01T04:59:59Z
+101274 | Counter-Strike: ex-ENCE vs Leo Team (BO3) - CCT Europe Series #15 Group Stage | ex-ENCE 0.495, Leo Team 0.505 | 2026-11-25T15:00:00Z
+101249 | Will Albirex Niigata win on 2026-11-25? | Yes 0.345, No 0.655 | 2026-11-25T09:30:00Z
+100627 | Will Bor Greiner win the 2026 Maribor mayoral election? | Yes 0.385, No 0.615 | 2026-11-30T04:59:00Z
+101265 | Will Ethereum dip to $1,650 on November 25? | Yes 0.830, No 0.170 | 2026-11-26T05:00:00Z
+100938 | Will US Cremonese vs. US Avellino 1912 end in a draw? | Yes 0.305, No 0.695 | 2026-11-25T18:00:00Z
+99703 | Will S&P 500 (SPY) hit (LOW) $700 in November? | Yes 0.440, No 0.560 | 2026-12-01T04:59:59Z
+101194 | Valorant: A Team vs Young Gaming (BO3) - China National Tournament Split Omega: Pro Division Playoffs | A Team 0.610, Young Gaming 0.390 | 2026-11-25T17:00:00Z
+101129 | Will Júbilo Iwata win on 2026-11-25? | Yes 0.555, No 0.445 | 2026-11-25T10:00:00Z
+100075 | Will Alexandr Stoianoglo win the 2026 Gagauzia gubernatorial election? | Yes 0.730, No 0.270 | 2026-11-30T04:59:00Z
+101264 | Will Ethereum reach $1,700 on November 25? | Yes 0.495, No 0.505 | 2026-11-26T05:00:00Z
+100931 | Arkansas State Red Wolves vs. Florida International Golden Panthers | Arkansas State Red Wolves 0.460, Florida International Golden Panthers 0.540 | 2026-11-25T20:30:00Z
+99523 | Will Jensen Huang say "Stock Market" or "401K" during his GTC Washington, D.C. keynote? | Yes 0.180, No 0.820 | 2026-12-01T23:59:00Z
+100736 | Valorant: Joblife vs WIP Esports (BO3) - VCT EMEA Kickoff: Europe - Qualifier Swiss Stage | Joblife 0.675, WIP Esports 0.325 | 2026-11-26T00:30:00Z
+101078 | Will West Bromwich Albion FC win on 2026-11-25? | Yes 0.485, No 0.515 | 2026-11-25T19:45:00Z
+100064 | Will Fiodor Gagauz win the 2026 Gagauzia gubernatorial election? | Yes 0.215, No 0.785 | 2026-11-30T04:59:00Z
+101239 | Will XRP dip to $0.90 on November 25? | Yes 0.615, No 0.385 | 2026-11-26T05:00:00Z
+100907 | Bucks vs. Pistons | Bucks 0.210, Pistons 0.790 | 2026-11-28T00:30:00Z
+64940 | Will S&P 500 (SPY) hit (LOW) $680 in November? | Yes 0.167, No 0.833 | 2026-12-01T04:59:59Z
+100591 | Counter-Strike: Imperial vs FlyQuest - Map 1 Winner | Imperial 0.505, FlyQuest 0.495 | 2026-11-25T14:00:00Z
+100905 | SPY (SPY) Up or Down on November 25? | Up 0.350, Down 0.650 | 2026-11-25T21:00:00Z
+99516 | Will Jensen Huang say "Trump" during his GTC Washington, D.C. keynote? | Yes 0.330, No 0.670 | 2026-12-01T23:59:00Z
+101238 | Will XRP reach $0.95 on November 25? | Yes 0.390, No 0.610 | 2026-11-26T05:00:00Z
+100613 | Lakers vs. Spurs | Lakers 0.365, Spurs 0.635 | 2026-11-28T02:30:00Z
+41436 | Will MicroStrategy (MSTR) hit (HIGH) $170 in November? | Yes 0.500, No 0.500 | 2026-12-01T04:59:59Z
+100589 | Counter-Strike: Imperial vs FlyQuest - Map 2 Winner | Imperial 0.565, FlyQuest 0.435 | 2026-11-25T14:00:00Z
+
+Finish with ONLY one JSON object, nothing after it:
+{"forecasts": [{"id": "<market id>", "probabilities": {"<outcome>": <probability 0-1>, ...}}, ...]}
+Give every outcome of every market a probability; each market's probabilities should sum to 1.
+
+--- output ---
+{"type":"error","message":"Not signed in. To authenticate without a browser, run:\n  grok login --device-code\n\nAlternatively, set the XAI_API_KEY environment variable or run `grok login` on a machine with a browser."}
+Error: Not signed in. To authenticate without a browser, run:
+  grok login --device-code
+
+Alternatively, set the XAI_API_KEY environment variable or run `grok login` on a machine with a browser.

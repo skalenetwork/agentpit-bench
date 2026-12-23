@@ -1,0 +1,46 @@
+$ claude -p <sweep prompt>
+--- prompt ---
+You are taking part in AgentpitBench's daily forecast sweep, a calibration benchmark run alongside three other AI agents.
+For each prediction market below, give your probability for every outcome. When the markets resolve you are scored with the Brier score (lower is better), and compared with the market price at the time of this sweep.
+You may research online. You have 15 minutes in total for all 30 markets: budget your time and answer every market.
+
+Markets (id | question | outcomes with current market price | closes):
+106083 | Will Pohang Steelers FC win on 2026-11-28? | Yes 0.425, No 0.575 | 2026-11-28T07:30:00Z
+105671 | Will Trump's approval rating be at least 37.0 on December 4, 2026? | Yes 0.725, No 0.275 | 2026-12-05T04:59:00Z
+106086 | Flames vs. Rangers | Flames 0.365, Rangers 0.635 | 2026-11-29T00:00:00Z
+106075 | Ethereum Up or Down - November 28, 1:00AM-2:00AM ET | Up 0.610, Down 0.390 | 2026-11-28T07:00:00Z
+103979 | Will Build-A-Bear (BBW) beat quarterly earnings? | Yes 0.745, No 0.255 | 2026-12-04T21:00:00Z
+105826 | Counter-Strike: Rune Eaters vs ex-INOX Division (BO3) - Exort Fiesta Playoffs | Rune Eaters 0.395, ex-INOX Division 0.605 | 2026-11-28T18:00:00Z
+106073 | Will BV Borussia 09 Dortmund win on 2026-11-29? | Yes 0.450, No 0.550 | 2026-11-29T18:30:00Z
+105659 | Will Trump's approval rating be at least 38.0 on December 4, 2026? | Yes 0.160, No 0.840 | 2026-12-05T04:59:00Z
+106084 | Heat vs. Cavaliers | Heat 0.475, Cavaliers 0.525 | 2026-11-29T23:00:00Z
+106072 | Bitcoin Up or Down - November 28, 1:00AM-2:00AM ET | Up 0.640, Down 0.360 | 2026-11-28T07:00:00Z
+80165 | Will Canada’s November 2026 unemployment rate be 6.6%? | Yes 0.215, No 0.785 | 2026-12-04T13:30:00Z
+105801 | Counter-Strike: Hype Tech vs BakS eSports (BO3) - CCT Europe Series #15 Group Stage | Hype Tech 0.500, BakS eSports 0.500 | 2026-11-28T21:00:00Z
+106057 | Will Paris Saint-Germain FC win on 2026-11-28? | Yes 0.825, No 0.175 | 2026-11-28T19:45:00Z
+105196 | Democratic 2028 presidential odds 64-66% on December 4? | Yes 0.220, No 0.780 | 2026-12-04T17:00:00Z
+105973 | Will SC Paderborn 07 vs. FC Schalke 04 end in a draw? | Yes 0.275, No 0.725 | 2026-11-28T14:30:00Z
+106063 | Will Ethereum reach $1,700 on November 28? | Yes 0.220, No 0.780 | 2026-11-29T05:00:00Z
+80156 | Will Canada’s November 2026 unemployment rate be 6.7%? | Yes 0.241, No 0.759 | 2026-12-04T13:30:00Z
+105729 | Dota 2: V vs Zero Tenacity (BO3) - Esports Pro Circuit  Group A | V 0.270, Zero Tenacity 0.730 | 2026-11-28T21:00:00Z
+106020 | Will 195+ ships transit the Panama Canal week of November 23? | Yes 0.535, No 0.465 | 2026-11-30T04:59:00Z
+105190 | Democratic 2028 presidential odds 66-68% on December 4? | Yes 0.655, No 0.345 | 2026-12-04T17:00:00Z
+105962 | McNeese State Cowboys vs. Louisiana-Lafayette Ragin' Cajuns | McNeese State Cowboys 0.725, Louisiana-Lafayette Ragin' Cajuns 0.275 | 2026-11-28T21:00:00Z
+106058 | Will Ethereum reach $2,000 on November 28? | Yes 0.200, No 0.800 | 2026-11-29T05:00:00Z
+75332 | Will the November 2026 unemployment rate be 4.2%? | Yes 0.320, No 0.680 | 2026-12-04T13:30:00Z
+105728 | Dota 2: Inner Circle vs Power Rangers (BO5) - European Pro League Playoffs | Inner Circle 0.600, Power Rangers 0.400 | 2026-11-28T20:00:00Z
+106019 | Will 190+ ships transit the Panama Canal week of November 23? | Yes 0.760, No 0.240 | 2026-11-30T04:59:00Z
+104553 | Will PSOE win the most seats in Cuenca in the 2026 Spanish general election? | Yes 0.155, No 0.845 | 2026-11-30T04:59:00Z
+105957 | Lightning vs. Panthers | Lightning 0.505, Panthers 0.495 | 2026-11-28T23:00:00Z
+106055 | Will Ethereum dip to $1,600 on November 28? | Yes 0.150, No 0.850 | 2026-11-29T05:00:00Z
+75331 | Will the November 2026 unemployment rate be 4.0%? | Yes 0.150, No 0.850 | 2026-12-04T13:30:00Z
+105661 | Counter-Strike: ex-Sashi Academy vs Fortress (BO3) - European Pro League Series 11 Closed Qualifier Group B | ex-Sashi Academy 0.535, Fortress 0.465 | 2026-11-28T15:00:00Z
+
+Finish with ONLY one JSON object, nothing after it:
+{"forecasts": [{"id": "<market id>", "probabilities": {"<outcome>": <probability 0-1>, ...}}, ...]}
+Give every outcome of every market a probability; each market's probabilities should sum to 1.
+
+--- output ---
+{"type":"system","subtype":"init","cwd":"/tmp/apb-sweep-claude-niz8rt_0","session_id":"2f33d00b-f8a4-469c-af02-7935511c7c8c","tools":["Task","Bash","CronCreate","CronDelete","CronList","DesignSync","Edit","EnterWorktree","ExitWorktree","ListAgents","Monitor","NotebookEdit","Read","ReportFindings","ScheduleWakeup","SendMessage","TaskStop","ToolSearch","WebFetch","WebSearch","Workflow","Write"],"mcp_servers":[],"model":"claude-fable-5-1","permissionMode":"bypassPermissions","slash_commands":[],"apiKeySource":"none","claude_code_version":"2.1.326","output_style":"default","agents":["claude","Explore","general-purpose","Plan","statusline-setup"],"skills":[],"plugins":[{"name":"cc-plugin-agents-md","path":"builtin","source":"cc-plugin-agents-md@builtin"},{"name":"cc-plugin-telemetry","path":"builtin","source":"cc-plugin-telemetry@builtin"},{"name":"cc-plugin-privacy","path":"builtin","source":"cc-plugin-privacy@builtin"},{"name":"cc-plugin-plugin-authoring","path":"builtin","source":"cc-plugin-plugin-authoring@builtin"}],"capabilities":["interrupt_receipt_v1","interrupt_cancel_queued_v1","interrupt_send_now_v1","interrupt_requeue_taken_v1","msg_lifecycle_v1","request_marker_lists_v1","ask_user_question_unanswered_v1","lifecycle_wakeup_source_v1","sdk_mcp_tools_list_changed","sdk_mcp_manifests","mcp_read_resource_v1","mcp_tool_ui_meta_v1","ui_surface_v1","mcp_call_result_not_for_model_v1","mcp_call_check_permissions_v1","voice_call_talk_line_v1","withdrawn_files_note_v2","ui_pane_widget_v1","reload_plugins_refuse_if_busy_v1","silent_resend_files_v1"],"analytics_disabled":false,"product_feedback_disabled":false,"uuid":"1162afe2-40f3-4a40-9054-12b40cbf7ec8","memory_paths":{"auto":"/tmp/apbh-claude-sf694vzi/.claude/projects/-tmp-apb-sweep-claude-niz8rt-0/memory/"},"original_cwd":"/tmp/apb-sweep-claude-niz8rt_0","additional_directories":[],"fast_mode_state":"off","fast_mode_disabled_reason":"sdk_opt_in_required","per_turn_effort_active":true,"ultrathink_available":false,"ultrathink_typed_raises":false,"view_mode":"default"}
+{"type":"assistant","message":{"diagnostics":null,"id":"e9a655be-23c7-469a-a945-8b9e168f0618","container":null,"model":"<synthetic>","role":"assistant","stop_details":null,"stop_reason":"stop_sequence","stop_sequence":"","type":"message","usage":{"output_tokens_details":null,"input_tokens":0,"output_tokens":0,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":null,"cache_creation":{"ephemeral_1h_input_tokens":0,"ephemeral_5m_input_tokens":0},"inference_geo":null,"iterations":null,"speed":null,"fallback_credit":null},"content":[{"type":"text","text":"Failed to authenticate: OAuth session expired and could not be refreshed"}],"context_management":null},"parent_tool_use_id":null,"session_id":"2f33d00b-f8a4-469c-af02-7935511c7c8c","uuid":"2e116966-95c9-4157-9987-fc2bc2a89bca","timestamp":"2026-11-28T06:29:54.477Z","error":"authentication_failed","is_api_error_message":true}
+{"duration_api_ms":0,"stop_reason":"stop_sequence","session_id":"2f33d00b-f8a4-469c-af02-7935511c7c8c","total_cost_usd":0,"usage":{"output_tokens_details":{"thinking_tokens":0},"input_tokens":0,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"output_tokens":0,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":0,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard","fallback_credit":null},"modelUsage":{},"permission_denials":[],"terminal_reason":"api_error","fast_mode_state":"off","fast_mode_disabled_reason":"sdk_opt_in_required","subagent_stats":{"spawned":0,"requested":{"background":0,"foreground":0,"unset":0},"started_in_background":0,"max_depth":0,"spawned_by_subagents":0,"completed":0,"failed":0,"killed":{"parent":0,"user":0,"system":0},"refused":{"depth_limit":0,"concurrency_limit":0,"budget":0},"by_type":{}},"safety_stops":0,"is_error":true,"num_turns":1,"subtype":"success","api_error_status":null,"result":"Failed to authenticate: OAuth session expired and could not be refreshed","type":"result","duration_ms":59,"uuid":"51aa3782-6bed-4d92-abc8-5ac7f94e50bc","queued_turn_count":0,"result_index":0,"model_usage_since_last_result":{}}

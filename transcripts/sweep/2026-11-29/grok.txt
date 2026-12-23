@@ -1,0 +1,48 @@
+$ grok -p <sweep prompt>
+--- prompt ---
+You are taking part in AgentpitBench's daily forecast sweep, a calibration benchmark run alongside three other AI agents.
+For each prediction market below, give your probability for every outcome. When the markets resolve you are scored with the Brier score (lower is better), and compared with the market price at the time of this sweep.
+You may research online. You have 15 minutes in total for all 30 markets: budget your time and answer every market.
+
+Markets (id | question | outcomes with current market price | closes):
+107910 | Will Crystal Palace FC win on 2026-11-29? | Yes 0.495, No 0.505 | 2026-11-29T14:05:00Z
+107821 | Will Trump say "Manufacture" during his Reagan National Defense Forum keynote? | Yes 0.315, No 0.685 | 2026-12-05T04:59:00Z
+107938 | Will Ethereum dip to $1,600 on November 29? | Yes 0.305, No 0.695 | 2026-11-30T05:00:00Z
+107913 | Will Udinese Calcio vs. ACF Fiorentina end in a draw? | Yes 0.275, No 0.725 | 2026-11-29T11:30:00Z
+107828 | Counter-Strike: FUT Esports vs Astralis - Map 1 Winner | FUT Esports 0.620, Astralis 0.380 | 2026-11-29T16:30:00Z
+80163 | Will Canada’s November 2026 unemployment rate be ≤6.4%? | Yes 0.191, No 0.809 | 2026-12-04T13:30:00Z
+107899 | Will TSG 1899 Hoffenheim win on 2026-11-29? | Yes 0.545, No 0.455 | 2026-11-29T16:30:00Z
+107820 | Will Trump say "Tomahawk" during his Reagan National Defense Forum keynote? | Yes 0.410, No 0.590 | 2026-12-05T04:59:00Z
+107937 | Will Ethereum reach $1,700 on November 29? | Yes 0.335, No 0.665 | 2026-11-30T05:00:00Z
+107842 | Wild vs. Blackhawks | Wild 0.695, Blackhawks 0.305 | 2026-11-29T19:00:00Z
+107673 | Valorant: Team Apanthe vs Beşiktaş Esports (BO3) - VCT EMEA Kickoff: Türkiye - Qualifier Group B | Team Apanthe 0.295, Beşiktaş Esports 0.705 | 2026-11-29T23:30:00Z
+75328 | Will the November 2026 unemployment rate be 4.1%? | Yes 0.370, No 0.630 | 2026-12-04T13:30:00Z
+107898 | Will RB Leipzig win on 2026-11-29? | Yes 0.385, No 0.615 | 2026-11-29T14:30:00Z
+107819 | Will Trump say "Million" or "Billion" or "Trillion" 15+ times during his Reagan National Defense Forum keynote? | Yes 0.460, No 0.540 | 2026-12-05T04:59:00Z
+107927 | Will the price of Ethereum be above $1,700 on December 5? | Yes 0.360, No 0.640 | 2026-12-05T17:00:00Z
+107791 | Will Atromitos Athinon vs. Panathinaikos Athens end in a draw? | Yes 0.195, No 0.805 | 2026-11-29T15:00:00Z
+107612 | Counter-Strike: WRAITH PCIFIC vs STATE (BO3) - United21 Group D | WRAITH PCIFIC 0.395, STATE 0.605 | 2026-11-30T15:00:00Z
+96465 | Will Salesforce say "Braze" during earnings call? | Yes 0.513, No 0.486 | 2026-12-03T04:59:00Z
+107889 | Will Juventus FC win on 2026-11-29? | Yes 0.235, No 0.765 | 2026-11-29T19:45:00Z
+107818 | Will Trump say "Putin" or "Russia" 5+ times during his Reagan National Defense Forum keynote? | Yes 0.580, No 0.420 | 2026-12-05T04:59:00Z
+107926 | Will the price of Ethereum be above $1,600 on December 5? | Yes 0.670, No 0.330 | 2026-12-05T17:00:00Z
+107775 | Lakers vs. Rockets | Lakers 0.345, Rockets 0.655 | 2026-12-01T00:30:00Z
+107590 | Dota 2: Team Yandex vs 1win - Game 1 Winner | Team Yandex 0.595, 1win 0.405 | 2026-11-29T16:00:00Z
+96464 | Will Salesforce say "Headless" during earnings call? | Yes 0.675, No 0.325 | 2026-12-03T04:59:00Z
+107885 | Will CR Flamengo win on 2026-11-29? | Yes 0.600, No 0.400 | 2026-11-29T19:00:00Z
+107817 | Will Trump say "Xi" or "China" 5+ times during his Reagan National Defense Forum keynote? | Yes 0.545, No 0.455 | 2026-12-05T04:59:00Z
+107925 | Will the price of Ethereum be above $1,500 on December 5? | Yes 0.850, No 0.150 | 2026-12-05T17:00:00Z
+107766 | Will Fulham FC vs. AFC Bournemouth end in a draw? | Yes 0.275, No 0.725 | 2026-11-29T14:05:00Z
+107500 | Counter-Strike: Imperial vs PVISION - Map 1 Winner | Imperial 0.355, PVISION 0.645 | 2026-11-29T16:30:00Z
+96463 | Will Salesforce say "Europe" during earnings call? | Yes 0.610, No 0.390 | 2026-12-03T04:59:00Z
+
+Finish with ONLY one JSON object, nothing after it:
+{"forecasts": [{"id": "<market id>", "probabilities": {"<outcome>": <probability 0-1>, ...}}, ...]}
+Give every outcome of every market a probability; each market's probabilities should sum to 1.
+
+--- output ---
+{"type":"error","message":"Not signed in. To authenticate without a browser, run:\n  grok login --device-code\n\nAlternatively, set the XAI_API_KEY environment variable or run `grok login` on a machine with a browser."}
+Error: Not signed in. To authenticate without a browser, run:
+  grok login --device-code
+
+Alternatively, set the XAI_API_KEY environment variable or run `grok login` on a machine with a browser.

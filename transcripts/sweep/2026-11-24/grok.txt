@@ -1,0 +1,48 @@
+$ grok -p <sweep prompt>
+--- prompt ---
+You are taking part in AgentpitBench's daily forecast sweep, a calibration benchmark run alongside three other AI agents.
+For each prediction market below, give your probability for every outcome. When the markets resolve you are scored with the Brier score (lower is better), and compared with the market price at the time of this sweep.
+You may research online. You have 15 minutes in total for all 30 markets: budget your time and answer every market.
+
+Markets (id | question | outcomes with current market price | closes):
+99214 | Will Daejeon Citizen FC win on 2026-11-24? | Yes 0.610, No 0.390 | 2026-11-24T10:00:00Z
+98233 | Will BNG win exactly 3 seats in the 2026 Spanish general election? | Yes 0.255, No 0.745 | 2026-11-30T04:59:00Z
+99285 | Bulls vs. Hornets | Bulls 0.415, Hornets 0.585 | 2026-11-26T00:00:00Z
+99261 | Will Bitcoin dip to $59,000 on November 24? | Yes 0.425, No 0.575 | 2026-11-25T05:00:00Z
+99274 | Valorant: SEC vs Young Gaming (BO3) - China National Tournament Split Omega: Pro Division Playoffs | SEC 0.405, Young Gaming 0.595 | 2026-11-24T17:00:00Z
+97997 | Will S&P 500 (SPY) hit (LOW) $690 in November? | Yes 0.200, No 0.800 | 2026-12-01T04:59:59Z
+99207 | Will Beijing Guoan win on 2026-11-24? | Yes 0.170, No 0.830 | 2026-11-24T10:00:00Z
+98055 | Will PP win 138-143 seats in the 2026 Spanish general election? | Yes 0.150, No 0.850 | 2026-11-30T04:59:00Z
+99278 | Pittsburgh Panthers vs. Oklahoma Sooners | Pittsburgh Panthers 0.570, Oklahoma Sooners 0.430 | 2026-11-24T18:30:00Z
+99260 | Will Bitcoin reach $62,000 on November 24? | Yes 0.395, No 0.605 | 2026-11-25T05:00:00Z
+99201 | Valorant: Any Questions Gaming vs Victory No Limits (BO3) - China National Tournament Split Omega: Pro Division Playoffs | Any Questions Gaming 0.705, Victory No Limits 0.295 | 2026-11-24T13:00:00Z
+93743 | Will S&P 500 (SPY) hit (HIGH) $730 in November? | Yes 0.815, No 0.185 | 2026-12-01T04:59:59Z
+99190 | Will CA Bucaramanga win on 2026-11-24? | Yes 0.160, No 0.840 | 2026-11-24T23:20:00Z
+98054 | Will PP win 132-137 seats in the 2026 Spanish general election? | Yes 0.250, No 0.750 | 2026-11-30T04:59:00Z
+99213 | Ole Miss Rebels vs. BYU Cougars | Ole Miss Rebels 0.525, BYU Cougars 0.475 | 2026-11-24T19:30:00Z
+99255 | Will Bitcoin reach $61,000 on November 24? | Yes 0.785, No 0.215 | 2026-11-25T05:00:00Z
+99175 | Valorant: A Team vs Unsettled Resentment (BO3) - China National Tournament Split Omega: Pro Division Playoffs | A Team 0.545, Unsettled Resentment 0.455 | 2026-11-24T11:00:00Z
+92339 | Will S&P 500 (SPY) hit (HIGH) $740 in November? | Yes 0.345, No 0.655 | 2026-12-01T04:59:59Z
+99183 | Will Kashiwa Reysol win on 2026-11-24? | Yes 0.760, No 0.240 | 2026-11-24T07:45:00Z
+98053 | Will PP win 126-131 seats in the 2026 Spanish general election? | Yes 0.225, No 0.775 | 2026-11-30T04:59:00Z
+99189 | Will Millonarios FC vs. CA Bucaramanga end in a draw? | Yes 0.245, No 0.755 | 2026-11-24T23:20:00Z
+99254 | Will Bitcoin dip to $58,000 on November 24? | Yes 0.205, No 0.795 | 2026-11-25T05:00:00Z
+99110 | Counter-Strike: TROPA DO MICHA vs Mira (BO3) - Gamers Club Liga Série A Playoffs | TROPA DO MICHA 0.340, Mira 0.660 | 2026-11-25T01:00:00Z
+88249 | Will S&P 500 (SPY) hit (HIGH) $750 in November? | Yes 0.175, No 0.825 | 2026-12-01T04:59:59Z
+99108 | Will Everton FC win on 2026-11-29? | Yes 0.225, No 0.775 | 2026-11-29T12:00:00Z
+98052 | Will PP win 120-125 seats in the 2026 Spanish general election? | Yes 0.165, No 0.835 | 2026-11-30T04:59:00Z
+99177 | Will Feyenoord Rotterdam vs. FC Porto end in a draw? | Yes 0.255, No 0.745 | 2026-11-24T20:00:00Z
+99253 | Will Bitcoin dip to $60,000 on November 24? | Yes 0.785, No 0.215 | 2026-11-25T05:00:00Z
+99106 | Counter-Strike: BoyBand vs BOJONG (BO3) - Elisa Open Suomi Group Stage | BoyBand 0.625, BOJONG 0.375 | 2026-11-24T21:30:00Z
+41438 | Will MicroStrategy (MSTR) hit (HIGH) $150 in November? | Yes 0.500, No 0.500 | 2026-12-01T04:59:59Z
+
+Finish with ONLY one JSON object, nothing after it:
+{"forecasts": [{"id": "<market id>", "probabilities": {"<outcome>": <probability 0-1>, ...}}, ...]}
+Give every outcome of every market a probability; each market's probabilities should sum to 1.
+
+--- output ---
+{"type":"error","message":"Not signed in. To authenticate without a browser, run:\n  grok login --device-code\n\nAlternatively, set the XAI_API_KEY environment variable or run `grok login` on a machine with a browser."}
+Error: Not signed in. To authenticate without a browser, run:
+  grok login --device-code
+
+Alternatively, set the XAI_API_KEY environment variable or run `grok login` on a machine with a browser.
