@@ -1,0 +1,48 @@
+$ grok -p <sweep prompt>
+--- prompt ---
+You are taking part in AgentpitBench's daily forecast sweep, a calibration benchmark run alongside three other AI agents.
+For each prediction market below, give your probability for every outcome. When the markets resolve you are scored with the Brier score (lower is better), and compared with the market price at the time of this sweep.
+You may research online. You have 15 minutes in total for all 30 markets: budget your time and answer every market.
+
+Markets (id | question | outcomes with current market price | closes):
+125813 | Will "Avengers: Doomsday" gross at least $145M on its 2nd weekend? | Yes 0.555, No 0.445 | 2026-12-27T12:00:00Z
+125823 | Bitcoin Up or Down - December 23, 9:00AM-10:00AM ET | Up 0.515, Down 0.485 | 2026-12-23T15:00:00Z
+125350 | PDC World Championship: Raymond Smith vs Alan Soutar | Raymond Smith 0.475, Alan Soutar 0.525 | 2026-12-25T11:00:00Z
+124891 | Will Trump say "Cuba" or "Cuban" during his Christmas Eve calls to service members? | Yes 0.460, No 0.540 | 2026-12-25T04:59:00Z
+125818 | Counter-Strike: Young27 vs Elimai Esports - Map 1 Winner | Young27 0.710, Elimai Esports 0.290 | 2026-12-23T20:00:00Z
+120436 | Will Japan’s November 2026 unemployment rate be 2.5%? | Yes 0.250, No 0.750 | 2026-12-25T00:00:00Z
+125812 | Will "Avengers: Doomsday" gross at least $140M on its 2nd weekend? | Yes 0.525, No 0.475 | 2026-12-27T12:00:00Z
+125781 | Will the price of Solana be between $60 and $70 on December 25? | Yes 0.310, No 0.690 | 2026-12-25T17:00:00Z
+125059 | Will Zamalek SC vs. Tala'ea El Gaish SC end in a draw? | Yes 0.305, No 0.695 | 2026-12-23T18:00:00Z
+124803 | Will Trump say "Epic Fury" or "Midnight Hammer" during his Christmas Eve calls to service members? | Yes 0.645, No 0.355 | 2026-12-25T04:59:00Z
+125802 | Dota 2: GPK Club vs Recrent Club - Game 2 Winner | GPK Club 0.760, Recrent Club 0.240 | 2026-12-23T19:10:00Z
+120435 | Will Japan’s November 2026 unemployment rate be ≤2.3%? | Yes 0.212, No 0.788 | 2026-12-25T00:00:00Z
+125811 | Will "Avengers: Doomsday" gross at least $135M on its 2nd weekend? | Yes 0.535, No 0.465 | 2026-12-27T12:00:00Z
+125780 | Will the price of Solana be between $50 and $60 on December 25? | Yes 0.665, No 0.335 | 2026-12-25T17:00:00Z
+124907 | New Mexico Lobos vs. Boise State Broncos | New Mexico Lobos 0.580, Boise State Broncos 0.420 | 2026-12-23T20:30:00Z
+124802 | Will Trump say "B-2" during his Christmas Eve calls to service members? | Yes 0.345, No 0.655 | 2026-12-25T04:59:00Z
+125762 | Dota 2: Inner Circle vs MODUS - Game 2 Winner | Inner Circle 0.425, MODUS 0.575 | 2026-12-23T19:00:00Z
+119792 | Will Mexico’s November unemployment rate be between 2.9% and 3.0%? | Yes 0.340, No 0.660 | 2026-12-24T00:00:00Z
+125774 | Will PS Kalamáta win on 2026-12-23? | Yes 0.225, No 0.775 | 2026-12-23T15:00:00Z
+125719 | Solana Up or Down - December 23, 8:00AM-12:00PM ET | Up 0.275, Down 0.725 | 2026-12-23T17:00:00Z
+124710 | Ohio Bobcats vs. Robert Morris Colonials | Ohio Bobcats 0.715, Robert Morris Colonials 0.285 | 2026-12-23T19:00:00Z
+124801 | Will Trump say "Hormuz" during his Christmas Eve calls to service members? | Yes 0.590, No 0.410 | 2026-12-25T04:59:00Z
+125654 | Counter-Strike: Team VladRagovsky vs Team Shadowkek (BO3) - BetBoom Streamers Battle Playoffs | Team VladRagovsky 0.590, Team Shadowkek 0.410 | 2026-12-23T21:00:00Z
+119726 | Will Japan’s November 2026 unemployment rate be 2.4%? | Yes 0.460, No 0.540 | 2026-12-25T00:00:00Z
+125770 | Will NVIDIA (NVDA) close above $135 on December 23? | Yes 0.415, No 0.585 | 2026-12-23T21:00:00Z
+125662 | Bitcoin Up or Down - December 23, 8:00AM-12:00PM ET | Up 0.315, Down 0.685 | 2026-12-23T17:00:00Z
+124709 | Mavericks vs. Kings | Mavericks 0.685, Kings 0.315 | 2026-12-24T03:00:00Z
+124800 | Will Trump say "Ceasefire" during his Christmas Eve calls to service members? | Yes 0.785, No 0.215 | 2026-12-25T04:59:00Z
+125541 | Dota 2: Team Lynx vs Legends Gaming (BO3) - Esports Pro Circuit  Seed Stage Group A | Team Lynx 0.693, Legends Gaming 0.307 | 2026-12-23T18:10:00Z
+119618 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | Yes 0.545, No 0.455 | 2026-12-24T00:00:00Z
+
+Finish with ONLY one JSON object, nothing after it:
+{"forecasts": [{"id": "<market id>", "probabilities": {"<outcome>": <probability 0-1>, ...}}, ...]}
+Give every outcome of every market a probability; each market's probabilities should sum to 1.
+
+--- output ---
+{"type":"error","message":"Not signed in. To authenticate without a browser, run:\n  grok login --device-code\n\nAlternatively, set the XAI_API_KEY environment variable or run `grok login` on a machine with a browser."}
+Error: Not signed in. To authenticate without a browser, run:
+  grok login --device-code
+
+Alternatively, set the XAI_API_KEY environment variable or run `grok login` on a machine with a browser.

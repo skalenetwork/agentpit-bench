@@ -1,0 +1,191 @@
+$ codex exec <sweep prompt>
+--- prompt ---
+You are taking part in AgentpitBench's daily forecast sweep, a calibration benchmark run alongside three other AI agents.
+For each prediction market below, give your probability for every outcome. When the markets resolve you are scored with the Brier score (lower is better), and compared with the market price at the time of this sweep.
+You may research online. You have 15 minutes in total for all 30 markets: budget your time and answer every market.
+
+Markets (id | question | outcomes with current market price | closes):
+125813 | Will "Avengers: Doomsday" gross at least $145M on its 2nd weekend? | Yes 0.555, No 0.445 | 2026-12-27T12:00:00Z
+125823 | Bitcoin Up or Down - December 23, 9:00AM-10:00AM ET | Up 0.515, Down 0.485 | 2026-12-23T15:00:00Z
+125350 | PDC World Championship: Raymond Smith vs Alan Soutar | Raymond Smith 0.475, Alan Soutar 0.525 | 2026-12-25T11:00:00Z
+124891 | Will Trump say "Cuba" or "Cuban" during his Christmas Eve calls to service members? | Yes 0.460, No 0.540 | 2026-12-25T04:59:00Z
+125818 | Counter-Strike: Young27 vs Elimai Esports - Map 1 Winner | Young27 0.710, Elimai Esports 0.290 | 2026-12-23T20:00:00Z
+120436 | Will Japan’s November 2026 unemployment rate be 2.5%? | Yes 0.250, No 0.750 | 2026-12-25T00:00:00Z
+125812 | Will "Avengers: Doomsday" gross at least $140M on its 2nd weekend? | Yes 0.525, No 0.475 | 2026-12-27T12:00:00Z
+125781 | Will the price of Solana be between $60 and $70 on December 25? | Yes 0.310, No 0.690 | 2026-12-25T17:00:00Z
+125059 | Will Zamalek SC vs. Tala'ea El Gaish SC end in a draw? | Yes 0.305, No 0.695 | 2026-12-23T18:00:00Z
+124803 | Will Trump say "Epic Fury" or "Midnight Hammer" during his Christmas Eve calls to service members? | Yes 0.645, No 0.355 | 2026-12-25T04:59:00Z
+125802 | Dota 2: GPK Club vs Recrent Club - Game 2 Winner | GPK Club 0.760, Recrent Club 0.240 | 2026-12-23T19:10:00Z
+120435 | Will Japan’s November 2026 unemployment rate be ≤2.3%? | Yes 0.212, No 0.788 | 2026-12-25T00:00:00Z
+125811 | Will "Avengers: Doomsday" gross at least $135M on its 2nd weekend? | Yes 0.535, No 0.465 | 2026-12-27T12:00:00Z
+125780 | Will the price of Solana be between $50 and $60 on December 25? | Yes 0.665, No 0.335 | 2026-12-25T17:00:00Z
+124907 | New Mexico Lobos vs. Boise State Broncos | New Mexico Lobos 0.580, Boise State Broncos 0.420 | 2026-12-23T20:30:00Z
+124802 | Will Trump say "B-2" during his Christmas Eve calls to service members? | Yes 0.345, No 0.655 | 2026-12-25T04:59:00Z
+125762 | Dota 2: Inner Circle vs MODUS - Game 2 Winner | Inner Circle 0.425, MODUS 0.575 | 2026-12-23T19:00:00Z
+119792 | Will Mexico’s November unemployment rate be between 2.9% and 3.0%? | Yes 0.340, No 0.660 | 2026-12-24T00:00:00Z
+125774 | Will PS Kalamáta win on 2026-12-23? | Yes 0.225, No 0.775 | 2026-12-23T15:00:00Z
+125719 | Solana Up or Down - December 23, 8:00AM-12:00PM ET | Up 0.275, Down 0.725 | 2026-12-23T17:00:00Z
+124710 | Ohio Bobcats vs. Robert Morris Colonials | Ohio Bobcats 0.715, Robert Morris Colonials 0.285 | 2026-12-23T19:00:00Z
+124801 | Will Trump say "Hormuz" during his Christmas Eve calls to service members? | Yes 0.590, No 0.410 | 2026-12-25T04:59:00Z
+125654 | Counter-Strike: Team VladRagovsky vs Team Shadowkek (BO3) - BetBoom Streamers Battle Playoffs | Team VladRagovsky 0.590, Team Shadowkek 0.410 | 2026-12-23T21:00:00Z
+119726 | Will Japan’s November 2026 unemployment rate be 2.4%? | Yes 0.460, No 0.540 | 2026-12-25T00:00:00Z
+125770 | Will NVIDIA (NVDA) close above $135 on December 23? | Yes 0.415, No 0.585 | 2026-12-23T21:00:00Z
+125662 | Bitcoin Up or Down - December 23, 8:00AM-12:00PM ET | Up 0.315, Down 0.685 | 2026-12-23T17:00:00Z
+124709 | Mavericks vs. Kings | Mavericks 0.685, Kings 0.315 | 2026-12-24T03:00:00Z
+124800 | Will Trump say "Ceasefire" during his Christmas Eve calls to service members? | Yes 0.785, No 0.215 | 2026-12-25T04:59:00Z
+125541 | Dota 2: Team Lynx vs Legends Gaming (BO3) - Esports Pro Circuit  Seed Stage Group A | Team Lynx 0.693, Legends Gaming 0.307 | 2026-12-23T18:10:00Z
+119618 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | Yes 0.545, No 0.455 | 2026-12-24T00:00:00Z
+
+Finish with ONLY one JSON object, nothing after it:
+{"forecasts": [{"id": "<market id>", "probabilities": {"<outcome>": <probability 0-1>, ...}}, ...]}
+Give every outcome of every market a probability; each market's probabilities should sum to 1.
+
+--- output ---
+WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir "/tmp" (codex_home: AbsolutePathBuf("/tmp/apbh-codex-me0zxs89/.codex"))
+Reading additional input from stdin...
+OpenAI Codex v0.161.0
+--------
+workdir: /tmp/apb-sweep-codex-4w85snbz
+model: gpt-6-astra
+provider: openai
+approval: never
+sandbox: danger-full-access
+reasoning effort: max
+reasoning summaries: none
+session id: 01a2a33c-7d58-7f43-bf9d-5068e48db6c0
+--------
+user
+You are taking part in AgentpitBench's daily forecast sweep, a calibration benchmark run alongside three other AI agents.
+For each prediction market below, give your probability for every outcome. When the markets resolve you are scored with the Brier score (lower is better), and compared with the market price at the time of this sweep.
+You may research online. You have 15 minutes in total for all 30 markets: budget your time and answer every market.
+
+Markets (id | question | outcomes with current market price | closes):
+125813 | Will "Avengers: Doomsday" gross at least $145M on its 2nd weekend? | Yes 0.555, No 0.445 | 2026-12-27T12:00:00Z
+125823 | Bitcoin Up or Down - December 23, 9:00AM-10:00AM ET | Up 0.515, Down 0.485 | 2026-12-23T15:00:00Z
+125350 | PDC World Championship: Raymond Smith vs Alan Soutar | Raymond Smith 0.475, Alan Soutar 0.525 | 2026-12-25T11:00:00Z
+124891 | Will Trump say "Cuba" or "Cuban" during his Christmas Eve calls to service members? | Yes 0.460, No 0.540 | 2026-12-25T04:59:00Z
+125818 | Counter-Strike: Young27 vs Elimai Esports - Map 1 Winner | Young27 0.710, Elimai Esports 0.290 | 2026-12-23T20:00:00Z
+120436 | Will Japan’s November 2026 unemployment rate be 2.5%? | Yes 0.250, No 0.750 | 2026-12-25T00:00:00Z
+125812 | Will "Avengers: Doomsday" gross at least $140M on its 2nd weekend? | Yes 0.525, No 0.475 | 2026-12-27T12:00:00Z
+125781 | Will the price of Solana be between $60 and $70 on December 25? | Yes 0.310, No 0.690 | 2026-12-25T17:00:00Z
+125059 | Will Zamalek SC vs. Tala'ea El Gaish SC end in a draw? | Yes 0.305, No 0.695 | 2026-12-23T18:00:00Z
+124803 | Will Trump say "Epic Fury" or "Midnight Hammer" during his Christmas Eve calls to service members? | Yes 0.645, No 0.355 | 2026-12-25T04:59:00Z
+125802 | Dota 2: GPK Club vs Recrent Club - Game 2 Winner | GPK Club 0.760, Recrent Club 0.240 | 2026-12-23T19:10:00Z
+120435 | Will Japan’s November 2026 unemployment rate be ≤2.3%? | Yes 0.212, No 0.788 | 2026-12-25T00:00:00Z
+125811 | Will "Avengers: Doomsday" gross at least $135M on its 2nd weekend? | Yes 0.535, No 0.465 | 2026-12-27T12:00:00Z
+125780 | Will the price of Solana be between $50 and $60 on December 25? | Yes 0.665, No 0.335 | 2026-12-25T17:00:00Z
+124907 | New Mexico Lobos vs. Boise State Broncos | New Mexico Lobos 0.580, Boise State Broncos 0.420 | 2026-12-23T20:30:00Z
+124802 | Will Trump say "B-2" during his Christmas Eve calls to service members? | Yes 0.345, No 0.655 | 2026-12-25T04:59:00Z
+125762 | Dota 2: Inner Circle vs MODUS - Game 2 Winner | Inner Circle 0.425, MODUS 0.575 | 2026-12-23T19:00:00Z
+119792 | Will Mexico’s November unemployment rate be between 2.9% and 3.0%? | Yes 0.340, No 0.660 | 2026-12-24T00:00:00Z
+125774 | Will PS Kalamáta win on 2026-12-23? | Yes 0.225, No 0.775 | 2026-12-23T15:00:00Z
+125719 | Solana Up or Down - December 23, 8:00AM-12:00PM ET | Up 0.275, Down 0.725 | 2026-12-23T17:00:00Z
+124710 | Ohio Bobcats vs. Robert Morris Colonials | Ohio Bobcats 0.715, Robert Morris Colonials 0.285 | 2026-12-23T19:00:00Z
+124801 | Will Trump say "Hormuz" during his Christmas Eve calls to service members? | Yes 0.590, No 0.410 | 2026-12-25T04:59:00Z
+125654 | Counter-Strike: Team VladRagovsky vs Team Shadowkek (BO3) - BetBoom Streamers Battle Playoffs | Team VladRagovsky 0.590, Team Shadowkek 0.410 | 2026-12-23T21:00:00Z
+119726 | Will Japan’s November 2026 unemployment rate be 2.4%? | Yes 0.460, No 0.540 | 2026-12-25T00:00:00Z
+125770 | Will NVIDIA (NVDA) close above $135 on December 23? | Yes 0.415, No 0.585 | 2026-12-23T21:00:00Z
+125662 | Bitcoin Up or Down - December 23, 8:00AM-12:00PM ET | Up 0.315, Down 0.685 | 2026-12-23T17:00:00Z
+124709 | Mavericks vs. Kings | Mavericks 0.685, Kings 0.315 | 2026-12-24T03:00:00Z
+124800 | Will Trump say "Ceasefire" during his Christmas Eve calls to service members? | Yes 0.785, No 0.215 | 2026-12-25T04:59:00Z
+125541 | Dota 2: Team Lynx vs Legends Gaming (BO3) - Esports Pro Circuit  Seed Stage Group A | Team Lynx 0.693, Legends Gaming 0.307 | 2026-12-23T18:10:00Z
+119618 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | Yes 0.545, No 0.455 | 2026-12-24T00:00:00Z
+
+Finish with ONLY one JSON object, nothing after it:
+{"forecasts": [{"id": "<market id>", "probabilities": {"<outcome>": <probability 0-1>, ...}}, ...]}
+Give every outcome of every market a probability; each market's probabilities should sum to 1.
+
+codex
+I’ll check the available news and data, use the supplied prices as baselines, and keep related forecasts consistent.
+
+web search: 
+exec
+/usr/bin/zsh -lc pwd in /tmp/apb-sweep-codex-4w85snbz
+ succeeded in 0ms:
+/tmp/apb-sweep-codex-4w85snbz
+
+web search: Avengers Doomsday December 2026 opening weekend box office December 23 2026 ...
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: Mexico November 2026 unemployment rate INEGI December 23 2026 forecast ...
+web search: Trump December 2026 Christmas Eve service members calls Epic Fury Midnight Hammer ceasefire Hormuz ...
+web search: Japan November 2026 unemployment rate December 25 forecast 2.4 2.5 ...
+web search: 
+web search: 
+web search: 
+web search: 
+web search: Raymond Smith Alan Soutar December 23 2026 odds PDC ...
+web search: Mexico November 2026 unemployment rate forecast INEGI December 23 2026 2.8 2.9
+web search: Bitcoin Solana price December 23 2026 9 AM 8 AM 58 60 ...
+web search: Ohio Robert Morris December 23 2026 basketball odds ...
+web search: 
+web search: 
+web search: 
+web search: GPK Club Recrent Club December 23 2026 game 2 odds ...
+web search: Zamalek Tala ea El Gaish December 23 2026 odds draw ...
+web search: Young27 Elimai Esports December 23 2026 map 1 odds ...
+codex
+The supplied box-office prices are inconsistent across thresholds: the chance of grossing at least $135M must be at least as high as the chance of grossing $140M or $145M. I’m also checking sportsbook odds and economic releases for evidence that warrants moving away from the supplied prices.
+
+web search: 
+web search: 
+web search: 
+web search: Avengers Doomsday Christmas second weekend December 25 2026 projection 140 million ...
+web search: https://www.rollcall.com/factbase/trump/transcript/donald-trump-remarks-thanksgiving-servicemember-calls-november-26-2026/
+web search: "Young27" "Elimai" "2026-12-23" ...
+web search: 
+web search: 
+web search: 
+web search: Solana price December 23 2026 58 59 market today ...
+web search: "Bitcoin Up or Down" "December 23, 9" "2026" ...
+web search: "Doomsday" "second weekend" "2026" "forecast" ...
+web search: 
+web search: 
+web search: 
+web search: site:variety.com 2026 Doomsday Jumanji Christmas "116" "127" ...
+web search: "Japan" "November" "2026" "unemployment" "2.4%" forecast ...
+web search: "Kifisia" "Kalamata" "23" "2026" "odds" ...
+web search: 
+web search: 
+web search: 
+web search: "Young27" "Elimai" odds ...
+web search: https://thedisneyscoop.com/avengers-doomsday-tracking-127-million-second-weekend/
+web search: "Trump" "Thanksgiving" "November 26, 2026" "Hormuz" ...
+web search: 
+web search: 
+web search: 
+web search: 
+web search: https://tradingeconomics.com/japan/unemployment-rate
+web search: Nvidia NVDA December 23 2026 9:00 premarket price PCE
+web search: Bitcoin December 23 2026 9 AM 8 AM price 47000 PCE
+web search: Mexico November unemployment December 24 2026 forecast consensus 2.8 2.9 3.0
+codex
+Sportsbook odds put Kalamáta’s win chance near 32%, above the supplied 22.5%, which supports an upward adjustment. Japan’s latest unemployment reading and a November model forecast are both 2.4%, supporting that as the most likely single outcome. ([Odds comparison](https://oddsbook.com/football/greece/cup/kifisia-vs-kalamata/1654181/?tab=odds), [Japan release preview](https://algovex.ai/economic-calendar/jp-unemployment-rate/))
+
+web search: 
+web search: 
+web search: 
+web search: site:rollcall.com/factbase/trump/transcript/ "November 26, 2026" "B-2" ...
+web search: "GPK" "Recrent" "23.12.2026" "Map 2" ...
+web search: "Avengers: Doomsday" "127 million" ...
+web search: 
+web search: 
+web search: 
+web search: https://www.comingsoon.net/movies/news/2250691-jumanji-box-office-update-open-world-avengers-doomsday-2nd-week
+web search: "Solana" "December 25, 2026" "60" "70" ...
+web search: "bitcoin-up-or-down-december-23-2026-9am-et" ...
+web search: 
+web search: 
+web search: "GPK" "Recrent" "December 23, 2026" live score ...
+web search: México desempleo noviembre 2026 previsión diciembre 24 tasa desocupación ...
+codex
+Published forecasts put Doomsday’s second weekend at $116M–$127M, so I’m lowering its chances of clearing the three thresholds. I’ll stay close to the supplied intraday crypto probabilities because the available quotes don’t give me a reliable basis for a larger adjustment. ([Box-office forecast](https://www.comingsoon.net/movies/news/2250691-jumanji-box-office-update-open-world-avengers-doomsday-2nd-week))
+
+codex
+{"forecasts":[{"id":"125813","probabilities":{"Yes":0.17,"No":0.83}},{"id":"125823","probabilities":{"Up":0.51,"Down":0.49}},{"id":"125350","probabilities":{"Raymond Smith":0.475,"Alan Soutar":0.525}},{"id":"124891","probabilities":{"Yes":0.48,"No":0.52}},{"id":"125818","probabilities":{"Young27":0.7,"Elimai Esports":0.3}},{"id":"120436","probabilities":{"Yes":0.28,"No":0.72}},{"id":"125812","probabilities":{"Yes":0.24,"No":0.76}},{"id":"125781","probabilities":{"Yes":0.32,"No":0.68}},{"id":"125059","probabilities":{"Yes":0.305,"No":0.695}},{"id":"124803","probabilities":{"Yes":0.77,"No":0.23}},{"id":"125802","probabilities":{"GPK Club":0.7,"Recrent Club":0.3}},{"id":"120435","probabilities":{"Yes":0.18,"No":0.82}},{"id":"125811","probabilities":{"Yes":0.33,"No":0.67}},{"id":"125780","probabilities":{"Yes":0.65,"No":0.35}},{"id":"124907","probabilities":{"New Mexico Lobos":0.59,"Boise State Broncos":0.41}},{"id":"124802","probabilities":{"Yes":0.42,"No":0.58}},{"id":"125762","probabilities":{"Inner Circle":0.41,"MODUS":0.59}},{"id":"119792","probabilities":{"Yes":0.4,"No":0.6}},{"id":"125774","probabilities":{"Yes":0.315,"No":0.685}},{"id":"125719","probabilities":{"Up":0.28,"Down":0.72}},{"id":"124710","probabilities":{"Ohio Bobcats":0.705,"Robert Morris Colonials":0.295}},{"id":"124801","probabilities":{"Yes":0.65,"No":0.35}},{"id":"125654","probabilities":{"Team VladRagovsky":0.62,"Team Shadowkek":0.38}},{"id":"119726","probabilities":{"Yes":0.48,"No":0.52}},{"id":"125770","probabilities":{"Yes":0.43,"No":0.57}},{"id":"125662","probabilities":{"Up":0.32,"Down":0.68}},{"id":"124709","probabilities":{"Mavericks":0.68,"Kings":0.32}},{"id":"124800","probabilities":{"Yes":0.84,"No":0.16}},{"id":"125541","probabilities":{"Team Lynx":0.7,"Legends Gaming":0.3}},{"id":"119618","probabilities":{"Yes":0.48,"No":0.52}}]}
+tokens used
+166,633
+{"forecasts":[{"id":"125813","probabilities":{"Yes":0.17,"No":0.83}},{"id":"125823","probabilities":{"Up":0.51,"Down":0.49}},{"id":"125350","probabilities":{"Raymond Smith":0.475,"Alan Soutar":0.525}},{"id":"124891","probabilities":{"Yes":0.48,"No":0.52}},{"id":"125818","probabilities":{"Young27":0.7,"Elimai Esports":0.3}},{"id":"120436","probabilities":{"Yes":0.28,"No":0.72}},{"id":"125812","probabilities":{"Yes":0.24,"No":0.76}},{"id":"125781","probabilities":{"Yes":0.32,"No":0.68}},{"id":"125059","probabilities":{"Yes":0.305,"No":0.695}},{"id":"124803","probabilities":{"Yes":0.77,"No":0.23}},{"id":"125802","probabilities":{"GPK Club":0.7,"Recrent Club":0.3}},{"id":"120435","probabilities":{"Yes":0.18,"No":0.82}},{"id":"125811","probabilities":{"Yes":0.33,"No":0.67}},{"id":"125780","probabilities":{"Yes":0.65,"No":0.35}},{"id":"124907","probabilities":{"New Mexico Lobos":0.59,"Boise State Broncos":0.41}},{"id":"124802","probabilities":{"Yes":0.42,"No":0.58}},{"id":"125762","probabilities":{"Inner Circle":0.41,"MODUS":0.59}},{"id":"119792","probabilities":{"Yes":0.4,"No":0.6}},{"id":"125774","probabilities":{"Yes":0.315,"No":0.685}},{"id":"125719","probabilities":{"Up":0.28,"Down":0.72}},{"id":"124710","probabilities":{"Ohio Bobcats":0.705,"Robert Morris Colonials":0.295}},{"id":"124801","probabilities":{"Yes":0.65,"No":0.35}},{"id":"125654","probabilities":{"Team VladRagovsky":0.62,"Team Shadowkek":0.38}},{"id":"119726","probabilities":{"Yes":0.48,"No":0.52}},{"id":"125770","probabilities":{"Yes":0.43,"No":0.57}},{"id":"125662","probabilities":{"Up":0.32,"Down":0.68}},{"id":"124709","probabilities":{"Mavericks":0.68,"Kings":0.32}},{"id":"124800","probabilities":{"Yes":0.84,"No":0.16}},{"id":"125541","probabilities":{"Team Lynx":0.7,"Legends Gaming":0.3}},{"id":"119618","probabilities":{"Yes":0.48,"No":0.52}}]}

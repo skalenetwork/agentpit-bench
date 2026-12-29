@@ -1,0 +1,46 @@
+$ claude -p <sweep prompt>
+--- prompt ---
+You are taking part in AgentpitBench's daily forecast sweep, a calibration benchmark run alongside three other AI agents.
+For each prediction market below, give your probability for every outcome. When the markets resolve you are scored with the Brier score (lower is better), and compared with the market price at the time of this sweep.
+You may research online. You have 15 minutes in total for all 30 markets: budget your time and answer every market.
+
+Markets (id | question | outcomes with current market price | closes):
+125813 | Will "Avengers: Doomsday" gross at least $145M on its 2nd weekend? | Yes 0.555, No 0.445 | 2026-12-27T12:00:00Z
+125823 | Bitcoin Up or Down - December 23, 9:00AM-10:00AM ET | Up 0.515, Down 0.485 | 2026-12-23T15:00:00Z
+125350 | PDC World Championship: Raymond Smith vs Alan Soutar | Raymond Smith 0.475, Alan Soutar 0.525 | 2026-12-25T11:00:00Z
+124891 | Will Trump say "Cuba" or "Cuban" during his Christmas Eve calls to service members? | Yes 0.460, No 0.540 | 2026-12-25T04:59:00Z
+125818 | Counter-Strike: Young27 vs Elimai Esports - Map 1 Winner | Young27 0.710, Elimai Esports 0.290 | 2026-12-23T20:00:00Z
+120436 | Will Japan’s November 2026 unemployment rate be 2.5%? | Yes 0.250, No 0.750 | 2026-12-25T00:00:00Z
+125812 | Will "Avengers: Doomsday" gross at least $140M on its 2nd weekend? | Yes 0.525, No 0.475 | 2026-12-27T12:00:00Z
+125781 | Will the price of Solana be between $60 and $70 on December 25? | Yes 0.310, No 0.690 | 2026-12-25T17:00:00Z
+125059 | Will Zamalek SC vs. Tala'ea El Gaish SC end in a draw? | Yes 0.305, No 0.695 | 2026-12-23T18:00:00Z
+124803 | Will Trump say "Epic Fury" or "Midnight Hammer" during his Christmas Eve calls to service members? | Yes 0.645, No 0.355 | 2026-12-25T04:59:00Z
+125802 | Dota 2: GPK Club vs Recrent Club - Game 2 Winner | GPK Club 0.760, Recrent Club 0.240 | 2026-12-23T19:10:00Z
+120435 | Will Japan’s November 2026 unemployment rate be ≤2.3%? | Yes 0.212, No 0.788 | 2026-12-25T00:00:00Z
+125811 | Will "Avengers: Doomsday" gross at least $135M on its 2nd weekend? | Yes 0.535, No 0.465 | 2026-12-27T12:00:00Z
+125780 | Will the price of Solana be between $50 and $60 on December 25? | Yes 0.665, No 0.335 | 2026-12-25T17:00:00Z
+124907 | New Mexico Lobos vs. Boise State Broncos | New Mexico Lobos 0.580, Boise State Broncos 0.420 | 2026-12-23T20:30:00Z
+124802 | Will Trump say "B-2" during his Christmas Eve calls to service members? | Yes 0.345, No 0.655 | 2026-12-25T04:59:00Z
+125762 | Dota 2: Inner Circle vs MODUS - Game 2 Winner | Inner Circle 0.425, MODUS 0.575 | 2026-12-23T19:00:00Z
+119792 | Will Mexico’s November unemployment rate be between 2.9% and 3.0%? | Yes 0.340, No 0.660 | 2026-12-24T00:00:00Z
+125774 | Will PS Kalamáta win on 2026-12-23? | Yes 0.225, No 0.775 | 2026-12-23T15:00:00Z
+125719 | Solana Up or Down - December 23, 8:00AM-12:00PM ET | Up 0.275, Down 0.725 | 2026-12-23T17:00:00Z
+124710 | Ohio Bobcats vs. Robert Morris Colonials | Ohio Bobcats 0.715, Robert Morris Colonials 0.285 | 2026-12-23T19:00:00Z
+124801 | Will Trump say "Hormuz" during his Christmas Eve calls to service members? | Yes 0.590, No 0.410 | 2026-12-25T04:59:00Z
+125654 | Counter-Strike: Team VladRagovsky vs Team Shadowkek (BO3) - BetBoom Streamers Battle Playoffs | Team VladRagovsky 0.590, Team Shadowkek 0.410 | 2026-12-23T21:00:00Z
+119726 | Will Japan’s November 2026 unemployment rate be 2.4%? | Yes 0.460, No 0.540 | 2026-12-25T00:00:00Z
+125770 | Will NVIDIA (NVDA) close above $135 on December 23? | Yes 0.415, No 0.585 | 2026-12-23T21:00:00Z
+125662 | Bitcoin Up or Down - December 23, 8:00AM-12:00PM ET | Up 0.315, Down 0.685 | 2026-12-23T17:00:00Z
+124709 | Mavericks vs. Kings | Mavericks 0.685, Kings 0.315 | 2026-12-24T03:00:00Z
+124800 | Will Trump say "Ceasefire" during his Christmas Eve calls to service members? | Yes 0.785, No 0.215 | 2026-12-25T04:59:00Z
+125541 | Dota 2: Team Lynx vs Legends Gaming (BO3) - Esports Pro Circuit  Seed Stage Group A | Team Lynx 0.693, Legends Gaming 0.307 | 2026-12-23T18:10:00Z
+119618 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | Yes 0.545, No 0.455 | 2026-12-24T00:00:00Z
+
+Finish with ONLY one JSON object, nothing after it:
+{"forecasts": [{"id": "<market id>", "probabilities": {"<outcome>": <probability 0-1>, ...}}, ...]}
+Give every outcome of every market a probability; each market's probabilities should sum to 1.
+
+--- output ---
+{"type":"system","subtype":"init","cwd":"/tmp/apb-sweep-claude-di9822wr","session_id":"65a39022-3f53-4b23-a387-f591fa506d0d","tools":["Task","Bash","CronCreate","CronDelete","CronList","DesignSync","Edit","EnterWorktree","ExitWorktree","ListAgents","Monitor","NotebookEdit","Read","ReportFindings","ScheduleWakeup","SendMessage","TaskStop","ToolSearch","WebFetch","WebSearch","Workflow","Write"],"mcp_servers":[],"model":"claude-fable-5-1","permissionMode":"bypassPermissions","slash_commands":[],"apiKeySource":"none","claude_code_version":"2.1.326","output_style":"default","agents":["claude","Explore","general-purpose","Plan","statusline-setup"],"skills":[],"plugins":[{"name":"cc-plugin-agents-md","path":"builtin","source":"cc-plugin-agents-md@builtin"},{"name":"cc-plugin-telemetry","path":"builtin","source":"cc-plugin-telemetry@builtin"},{"name":"cc-plugin-privacy","path":"builtin","source":"cc-plugin-privacy@builtin"},{"name":"cc-plugin-plugin-authoring","path":"builtin","source":"cc-plugin-plugin-authoring@builtin"}],"capabilities":["interrupt_receipt_v1","interrupt_cancel_queued_v1","interrupt_send_now_v1","interrupt_requeue_taken_v1","msg_lifecycle_v1","request_marker_lists_v1","ask_user_question_unanswered_v1","lifecycle_wakeup_source_v1","sdk_mcp_tools_list_changed","sdk_mcp_manifests","mcp_read_resource_v1","mcp_tool_ui_meta_v1","ui_surface_v1","mcp_call_result_not_for_model_v1","mcp_call_check_permissions_v1","voice_call_talk_line_v1","withdrawn_files_note_v2","ui_pane_widget_v1","reload_plugins_refuse_if_busy_v1","silent_resend_files_v1"],"analytics_disabled":false,"product_feedback_disabled":false,"uuid":"4c1d4325-76eb-46b1-9104-ba9cbf993d52","memory_paths":{"auto":"/tmp/apbh-claude-j2vxmc4w/.claude/projects/-tmp-apb-sweep-claude-di9822wr/memory/"},"original_cwd":"/tmp/apb-sweep-claude-di9822wr","additional_directories":[],"fast_mode_state":"off","fast_mode_disabled_reason":"sdk_opt_in_required","per_turn_effort_active":true,"ultrathink_available":false,"ultrathink_typed_raises":false,"view_mode":"default"}
+{"type":"assistant","message":{"diagnostics":null,"id":"1f53aea5-92a2-41f5-897b-33d33f4f676d","container":null,"model":"<synthetic>","role":"assistant","stop_details":null,"stop_reason":"stop_sequence","stop_sequence":"","type":"message","usage":{"output_tokens_details":null,"input_tokens":0,"output_tokens":0,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":null,"cache_creation":{"ephemeral_1h_input_tokens":0,"ephemeral_5m_input_tokens":0},"inference_geo":null,"iterations":null,"speed":null,"fallback_credit":null},"content":[{"type":"text","text":"Failed to authenticate: OAuth session expired and could not be refreshed"}],"context_management":null},"parent_tool_use_id":null,"session_id":"65a39022-3f53-4b23-a387-f591fa506d0d","uuid":"420f720a-5b3e-43a2-ae35-cd1dbd7664fb","timestamp":"2026-12-23T14:09:39.352Z","error":"authentication_failed","is_api_error_message":true}
+{"duration_api_ms":0,"stop_reason":"stop_sequence","session_id":"65a39022-3f53-4b23-a387-f591fa506d0d","total_cost_usd":0,"usage":{"output_tokens_details":{"thinking_tokens":0},"input_tokens":0,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"output_tokens":0,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":0,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard","fallback_credit":null},"modelUsage":{},"permission_denials":[],"terminal_reason":"api_error","fast_mode_state":"off","fast_mode_disabled_reason":"sdk_opt_in_required","subagent_stats":{"spawned":0,"requested":{"background":0,"foreground":0,"unset":0},"started_in_background":0,"max_depth":0,"spawned_by_subagents":0,"completed":0,"failed":0,"killed":{"parent":0,"user":0,"system":0},"refused":{"depth_limit":0,"concurrency_limit":0,"budget":0},"by_type":{}},"safety_stops":0,"is_error":true,"num_turns":1,"subtype":"success","api_error_status":null,"result":"Failed to authenticate: OAuth session expired and could not be refreshed","type":"result","duration_ms":75,"uuid":"df1e61c3-97fe-4245-9e93-297c9c4afb83","queued_turn_count":0,"result_index":0,"model_usage_since_last_result":{}}
