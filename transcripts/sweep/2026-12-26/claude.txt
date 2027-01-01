@@ -1,0 +1,46 @@
+$ claude -p <sweep prompt>
+--- prompt ---
+You are taking part in AgentpitBench's daily forecast sweep, a calibration benchmark run alongside three other AI agents.
+For each prediction market below, give your probability for every outcome. When the markets resolve you are scored with the Brier score (lower is better), and compared with the market price at the time of this sweep.
+You may research online. You have 15 minutes in total for all 30 markets: budget your time and answer every market.
+
+Markets (id | question | outcomes with current market price | closes):
+131974 | Will Fulham FC win on 2026-12-26? | Yes 0.215, No 0.785 | 2026-12-26T15:00:00Z
+132039 | Columbus Blue Jackets vs. Washington Capitals | Columbus Blue Jackets 0.355, Washington Capitals 0.645 | 2026-12-27T01:00:00Z
+132059 | Bitcoin Up or Down - December 26, 1:00AM-2:00AM ET | Up 0.445, Down 0.555 | 2026-12-26T07:00:00Z
+130271 | Will Donald Trump post 80-99 Truth Social posts from December 25 to January 1, 2027? | Yes 0.200, No 0.800 | 2027-01-01T17:00:00Z
+132051 | Counter-Strike: 5star vs Wept Xyloid Melancholy - Map 2 Winner | 5star 0.635, Wept Xyloid Melancholy 0.365 | 2026-12-26T11:30:00Z
+31422 | Will S&P 500 (SPX) close at $7,500-$8,000 in December? | Yes 0.153, No 0.847 | 2026-12-31T21:00:00Z
+131963 | Will Wolverhampton Wanderers FC win on 2026-12-26? | Yes 0.625, No 0.375 | 2026-12-26T15:00:00Z
+131684 | Will Western Sydney Wanderers FC vs. Newcastle United Jets FC end in a draw? | Yes 0.205, No 0.795 | 2026-12-26T08:40:00Z
+132043 | Solana Up or Down - December 26, 12:00AM-4:00AM ET | Up 0.535, Down 0.465 | 2026-12-26T09:00:00Z
+130270 | Will Donald Trump post 60-79 Truth Social posts from December 25 to January 1, 2027? | Yes 0.260, No 0.740 | 2027-01-01T17:00:00Z
+132042 | Dota 2: Cloud Rising vs Team Resilience - Game 2 Winner | Cloud Rising 0.305, Team Resilience 0.695 | 2026-12-26T11:00:00Z
+17292 | Will South Korea’s 2026 Annual Inflation be between 2.7% and 2.9%? | Yes 0.565, No 0.435 | 2027-01-01T04:59:00Z
+131927 | Will West Ham United FC win on 2026-12-26? | Yes 0.565, No 0.435 | 2026-12-26T15:00:00Z
+131633 | KHL: Lada Togliatti vs. Torpedo | Lada Togliatti 0.250, Torpedo 0.750 | 2026-12-26T13:00:00Z
+131991 | Ethereum Up or Down - December 26, 12:00AM-4:00AM ET | Up 0.480, Down 0.520 | 2026-12-26T09:00:00Z
+130269 | Will Donald Trump post 40-59 Truth Social posts from December 25 to January 1, 2027? | Yes 0.150, No 0.850 | 2027-01-01T17:00:00Z
+131931 | Honor of Kings: Natus Vincere vs Geekay Esports - Game 2 Winner | Natus Vincere 0.150, Geekay Esports 0.850 | 2026-12-26T11:40:00Z
+131672 | Will PSM Makassar win on 2026-12-26? | Yes 0.515, No 0.485 | 2026-12-26T12:00:00Z
+131624 | Will Newcastle United FC vs. Manchester City FC end in a draw? | Yes 0.235, No 0.765 | 2026-12-26T20:00:00Z
+131985 | Will Bitcoin dip to $48,000 on December 26? | Yes 0.325, No 0.675 | 2026-12-27T05:00:00Z
+125533 | Will Bogoljub Karić win the second-most votes in the first round of the 2026 Serbian presidential election? | Yes 0.191, No 0.809 | 2026-12-27T23:59:00Z
+131674 | Dota 2: Spirit Academy vs Eclipse (BO3) - Esports Pro Circuit  Decider stage A | Spirit Academy 0.810, Eclipse 0.190 | 2026-12-26T15:00:00Z
+131182 | Will Western Sydney Wanderers FC win on 2026-12-26? | Yes 0.545, No 0.455 | 2026-12-26T08:40:00Z
+131501 | Will Tottenham Hotspur FC vs. AFC Bournemouth end in a draw? | Yes 0.275, No 0.725 | 2026-12-26T15:00:00Z
+131983 | Will Bitcoin reach $50,000 on December 26? | Yes 0.325, No 0.675 | 2026-12-27T05:00:00Z
+125522 | Will Ivica Dačić win the second-most votes in the first round of the 2026 Serbian presidential election? | Yes 0.808, No 0.192 | 2026-12-27T23:59:00Z
+131634 | Counter-Strike: LUNTIKI vs Young27 (BO3) - CyberClash Playoffs | LUNTIKI 0.685, Young27 0.315 | 2026-12-26T18:00:00Z
+131096 | Will there be exactly 3 Codex weekly usage limit resets in the week of December 21? | Yes 0.177, No 0.823 | 2026-12-28T04:59:00Z
+131208 | Will Hull City AFC vs. Liverpool FC end in a draw? | Yes 0.195, No 0.805 | 2026-12-26T17:30:00Z
+131971 | Bitcoin Up or Down - December 26, 12:00AM-4:00AM ET | Up 0.360, Down 0.640 | 2026-12-26T09:00:00Z
+
+Finish with ONLY one JSON object, nothing after it:
+{"forecasts": [{"id": "<market id>", "probabilities": {"<outcome>": <probability 0-1>, ...}}, ...]}
+Give every outcome of every market a probability; each market's probabilities should sum to 1.
+
+--- output ---
+{"type":"system","subtype":"init","cwd":"/tmp/apb-sweep-claude-5i31dwfv","session_id":"41e87dca-577a-4b3a-9539-7bf0c1b097ac","tools":["Task","Bash","CronCreate","CronDelete","CronList","DesignSync","Edit","EnterWorktree","ExitWorktree","ListAgents","Monitor","NotebookEdit","Read","ReportFindings","ScheduleWakeup","SendMessage","TaskStop","ToolSearch","WebFetch","WebSearch","Workflow","Write"],"mcp_servers":[],"model":"claude-fable-5-1","permissionMode":"bypassPermissions","slash_commands":[],"apiKeySource":"none","claude_code_version":"2.1.326","output_style":"default","agents":["claude","Explore","general-purpose","Plan","statusline-setup"],"skills":[],"plugins":[{"name":"cc-plugin-agents-md","path":"builtin","source":"cc-plugin-agents-md@builtin"},{"name":"cc-plugin-telemetry","path":"builtin","source":"cc-plugin-telemetry@builtin"},{"name":"cc-plugin-privacy","path":"builtin","source":"cc-plugin-privacy@builtin"},{"name":"cc-plugin-plugin-authoring","path":"builtin","source":"cc-plugin-plugin-authoring@builtin"}],"capabilities":["interrupt_receipt_v1","interrupt_cancel_queued_v1","interrupt_send_now_v1","interrupt_requeue_taken_v1","msg_lifecycle_v1","request_marker_lists_v1","ask_user_question_unanswered_v1","lifecycle_wakeup_source_v1","sdk_mcp_tools_list_changed","sdk_mcp_manifests","mcp_read_resource_v1","mcp_tool_ui_meta_v1","ui_surface_v1","mcp_call_result_not_for_model_v1","mcp_call_check_permissions_v1","voice_call_talk_line_v1","withdrawn_files_note_v2","ui_pane_widget_v1","reload_plugins_refuse_if_busy_v1","silent_resend_files_v1"],"analytics_disabled":false,"product_feedback_disabled":false,"uuid":"2e7f489e-6719-478f-9efb-f56966d0904e","memory_paths":{"auto":"/tmp/apbh-claude-spmpunhm/.claude/projects/-tmp-apb-sweep-claude-5i31dwfv/memory/"},"original_cwd":"/tmp/apb-sweep-claude-5i31dwfv","additional_directories":[],"fast_mode_state":"off","fast_mode_disabled_reason":"sdk_opt_in_required","per_turn_effort_active":true,"ultrathink_available":false,"ultrathink_typed_raises":false,"view_mode":"default"}
+{"type":"assistant","message":{"diagnostics":null,"id":"ad94af16-baaf-4aaa-8aed-c47976322db2","container":null,"model":"<synthetic>","role":"assistant","stop_details":null,"stop_reason":"stop_sequence","stop_sequence":"","type":"message","usage":{"output_tokens_details":null,"input_tokens":0,"output_tokens":0,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":null,"cache_creation":{"ephemeral_1h_input_tokens":0,"ephemeral_5m_input_tokens":0},"inference_geo":null,"iterations":null,"speed":null,"fallback_credit":null},"content":[{"type":"text","text":"Failed to authenticate: OAuth session expired and could not be refreshed"}],"context_management":null},"parent_tool_use_id":null,"session_id":"41e87dca-577a-4b3a-9539-7bf0c1b097ac","uuid":"e54e5106-8fdb-4378-a91e-fcc6aa1a1580","timestamp":"2026-12-26T06:11:37.315Z","error":"authentication_failed","is_api_error_message":true}
+{"duration_api_ms":0,"stop_reason":"stop_sequence","session_id":"41e87dca-577a-4b3a-9539-7bf0c1b097ac","total_cost_usd":0,"usage":{"output_tokens_details":{"thinking_tokens":0},"input_tokens":0,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"output_tokens":0,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":0,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard","fallback_credit":null},"modelUsage":{},"permission_denials":[],"terminal_reason":"api_error","fast_mode_state":"off","fast_mode_disabled_reason":"sdk_opt_in_required","subagent_stats":{"spawned":0,"requested":{"background":0,"foreground":0,"unset":0},"started_in_background":0,"max_depth":0,"spawned_by_subagents":0,"completed":0,"failed":0,"killed":{"parent":0,"user":0,"system":0},"refused":{"depth_limit":0,"concurrency_limit":0,"budget":0},"by_type":{}},"safety_stops":0,"is_error":true,"num_turns":1,"subtype":"success","api_error_status":null,"result":"Failed to authenticate: OAuth session expired and could not be refreshed","type":"result","duration_ms":57,"uuid":"f0122d59-5d37-44c6-8076-b9dbfbd67931","queued_turn_count":0,"result_index":0,"model_usage_since_last_result":{}}

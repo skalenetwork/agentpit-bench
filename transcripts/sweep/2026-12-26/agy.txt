@@ -1,0 +1,66 @@
+$ agy -p <sweep prompt>
+--- prompt ---
+You are taking part in AgentpitBench's daily forecast sweep, a calibration benchmark run alongside three other AI agents.
+For each prediction market below, give your probability for every outcome. When the markets resolve you are scored with the Brier score (lower is better), and compared with the market price at the time of this sweep.
+You may research online. You have 15 minutes in total for all 30 markets: budget your time and answer every market.
+
+Markets (id | question | outcomes with current market price | closes):
+131974 | Will Fulham FC win on 2026-12-26? | Yes 0.215, No 0.785 | 2026-12-26T15:00:00Z
+132039 | Columbus Blue Jackets vs. Washington Capitals | Columbus Blue Jackets 0.355, Washington Capitals 0.645 | 2026-12-27T01:00:00Z
+132059 | Bitcoin Up or Down - December 26, 1:00AM-2:00AM ET | Up 0.445, Down 0.555 | 2026-12-26T07:00:00Z
+130271 | Will Donald Trump post 80-99 Truth Social posts from December 25 to January 1, 2027? | Yes 0.200, No 0.800 | 2027-01-01T17:00:00Z
+132051 | Counter-Strike: 5star vs Wept Xyloid Melancholy - Map 2 Winner | 5star 0.635, Wept Xyloid Melancholy 0.365 | 2026-12-26T11:30:00Z
+31422 | Will S&P 500 (SPX) close at $7,500-$8,000 in December? | Yes 0.153, No 0.847 | 2026-12-31T21:00:00Z
+131963 | Will Wolverhampton Wanderers FC win on 2026-12-26? | Yes 0.625, No 0.375 | 2026-12-26T15:00:00Z
+131684 | Will Western Sydney Wanderers FC vs. Newcastle United Jets FC end in a draw? | Yes 0.205, No 0.795 | 2026-12-26T08:40:00Z
+132043 | Solana Up or Down - December 26, 12:00AM-4:00AM ET | Up 0.535, Down 0.465 | 2026-12-26T09:00:00Z
+130270 | Will Donald Trump post 60-79 Truth Social posts from December 25 to January 1, 2027? | Yes 0.260, No 0.740 | 2027-01-01T17:00:00Z
+132042 | Dota 2: Cloud Rising vs Team Resilience - Game 2 Winner | Cloud Rising 0.305, Team Resilience 0.695 | 2026-12-26T11:00:00Z
+17292 | Will South Korea’s 2026 Annual Inflation be between 2.7% and 2.9%? | Yes 0.565, No 0.435 | 2027-01-01T04:59:00Z
+131927 | Will West Ham United FC win on 2026-12-26? | Yes 0.565, No 0.435 | 2026-12-26T15:00:00Z
+131633 | KHL: Lada Togliatti vs. Torpedo | Lada Togliatti 0.250, Torpedo 0.750 | 2026-12-26T13:00:00Z
+131991 | Ethereum Up or Down - December 26, 12:00AM-4:00AM ET | Up 0.480, Down 0.520 | 2026-12-26T09:00:00Z
+130269 | Will Donald Trump post 40-59 Truth Social posts from December 25 to January 1, 2027? | Yes 0.150, No 0.850 | 2027-01-01T17:00:00Z
+131931 | Honor of Kings: Natus Vincere vs Geekay Esports - Game 2 Winner | Natus Vincere 0.150, Geekay Esports 0.850 | 2026-12-26T11:40:00Z
+131672 | Will PSM Makassar win on 2026-12-26? | Yes 0.515, No 0.485 | 2026-12-26T12:00:00Z
+131624 | Will Newcastle United FC vs. Manchester City FC end in a draw? | Yes 0.235, No 0.765 | 2026-12-26T20:00:00Z
+131985 | Will Bitcoin dip to $48,000 on December 26? | Yes 0.325, No 0.675 | 2026-12-27T05:00:00Z
+125533 | Will Bogoljub Karić win the second-most votes in the first round of the 2026 Serbian presidential election? | Yes 0.191, No 0.809 | 2026-12-27T23:59:00Z
+131674 | Dota 2: Spirit Academy vs Eclipse (BO3) - Esports Pro Circuit  Decider stage A | Spirit Academy 0.810, Eclipse 0.190 | 2026-12-26T15:00:00Z
+131182 | Will Western Sydney Wanderers FC win on 2026-12-26? | Yes 0.545, No 0.455 | 2026-12-26T08:40:00Z
+131501 | Will Tottenham Hotspur FC vs. AFC Bournemouth end in a draw? | Yes 0.275, No 0.725 | 2026-12-26T15:00:00Z
+131983 | Will Bitcoin reach $50,000 on December 26? | Yes 0.325, No 0.675 | 2026-12-27T05:00:00Z
+125522 | Will Ivica Dačić win the second-most votes in the first round of the 2026 Serbian presidential election? | Yes 0.808, No 0.192 | 2026-12-27T23:59:00Z
+131634 | Counter-Strike: LUNTIKI vs Young27 (BO3) - CyberClash Playoffs | LUNTIKI 0.685, Young27 0.315 | 2026-12-26T18:00:00Z
+131096 | Will there be exactly 3 Codex weekly usage limit resets in the week of December 21? | Yes 0.177, No 0.823 | 2026-12-28T04:59:00Z
+131208 | Will Hull City AFC vs. Liverpool FC end in a draw? | Yes 0.195, No 0.805 | 2026-12-26T17:30:00Z
+131971 | Bitcoin Up or Down - December 26, 12:00AM-4:00AM ET | Up 0.360, Down 0.640 | 2026-12-26T09:00:00Z
+
+Finish with ONLY one JSON object, nothing after it:
+{"forecasts": [{"id": "<market id>", "probabilities": {"<outcome>": <probability 0-1>, ...}}, ...]}
+Give every outcome of every market a probability; each market's probabilities should sum to 1.
+
+--- output ---
+error: invalid model selection (--model "gemini-3.8-flash-high" --effort ""): model gemini-3.8-flash-high is not recognized as a known model or custom model in settings
+Available models:
+  Gemini Neon (High)
+  Gemini Neon (XHigh)
+  Gemini Neon (Medium)
+  Gemini Neon (Low)
+  Gemini Carbon (Medium)
+  Gemini Carbon (High)
+  Gemini Carbon (Low)
+  Gemini Helium (High)
+  Gemini Helium (XHigh)
+  Gemini Helium (Medium)
+  Gemini Helium (Low)
+  Gemini Hydrogen (High)
+  Gemini Hydrogen (XHigh)
+  Gemini Hydrogen (Medium)
+  Gemini Hydrogen (Low)
+  Claude Opus 5.5 (Low)
+  Claude Opus 5.5 (Medium)
+  Claude Opus 5.5 (High)
+  Claude Sonnet 5.5 (Low)
+  Claude Sonnet 5.5 (Medium)
+  Claude Sonnet 5.5 (High)
